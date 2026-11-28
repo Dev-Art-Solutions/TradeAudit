@@ -412,7 +412,7 @@ async function viewDashboard() {
     ${filterToolbarHtml}
 
     <div class="grid grid-4">
-      <div class="kpi"><div class="kpi-label">Win Rate</div><div class="kpi-value">${fmtPct(m.win_rate)}</div><div class="kpi-sub">${m.winning_trades}W / ${m.losing_trades}L / ${m.breakeven_trades}BE</div></div>
+      <div class="kpi"><div class="kpi-label">Win Rate</div><div class="kpi-value">${fmtPct(m.win_rate)}</div><div class="kpi-sub">${m.winning_trades}W / ${m.losing_trades}L / ${m.breakeven_trades}BE${m.breakeven_win_rate !== null && m.breakeven_win_rate !== undefined ? ` · BE: <b>${fmtPct(m.breakeven_win_rate)}</b>` : ""}</div></div>
       <div class="kpi"><div class="kpi-label">Net Profit</div><div class="kpi-value ${m.net_profit >= 0 ? "win" : "loss"}">${fmtNum(m.net_profit)}</div><div class="kpi-sub">${m.total_trades} total trades</div></div>
       <div class="kpi"><div class="kpi-label">Expectancy (R)</div><div class="kpi-value ${m.expectancy_r >= 0 ? "win" : "loss"}">${fmtNum(m.expectancy_r, 3)}</div><div class="kpi-sub">${m.trades_with_r} trades with known R</div></div>
       <div class="kpi"><div class="kpi-label">Profit Factor & SQN</div><div class="kpi-value">${m.profit_factor === null ? "\u221E" : fmtNum(m.profit_factor)}</div><div class="kpi-sub">${m.sqn !== null && m.sqn !== undefined ? `SQN: <b>${fmtNum(m.sqn, 2)}</b> (${m.sqn_rating || '—'})` : `Verdict: ${m.verdict.replace(/_/g, " ")}`}</div></div>
@@ -3164,6 +3164,7 @@ function breakdownTable(title, dict, categoryClass = "") {
     .filter(([, m]) => m.total_trades > 0)
     .map(([key, m]) => {
       const pf = m.profit_factor !== null && m.profit_factor !== undefined ? fmtNum(m.profit_factor, 2) : "—";
+      const payoff = m.payoff_ratio !== null && m.payoff_ratio !== undefined ? `${fmtNum(m.payoff_ratio, 2)}:1` : "—";
       const winPct = Math.round((m.win_rate || 0) * 100);
       return `
         <tr>
@@ -3175,6 +3176,7 @@ function breakdownTable(title, dict, categoryClass = "") {
               <span class="mono">${fmtPct(m.win_rate)}</span>
             </div>
           </td>
+          <td class="mono">${payoff}</td>
           <td class="mono">${pf}</td>
           <td class="mono ${m.expectancy_r >= 0 ? "text-win" : "text-loss"}">${fmtNum(m.expectancy_r, 3)}R</td>
           <td class="mono ${m.net_profit >= 0 ? "text-win" : "text-loss"}"><b>${fmtNum(m.net_profit)}</b></td>
@@ -3187,7 +3189,7 @@ function breakdownTable(title, dict, categoryClass = "") {
       <div class="card-title">${title}</div>
       <div class="table-wrap" style="max-height:280px">
         <table>
-          <thead><tr><th>Category</th><th>Trades</th><th>Win Rate</th><th>Profit Factor</th><th>Expectancy</th><th>Net P/L</th></tr></thead>
+          <thead><tr><th>Category</th><th>Trades</th><th>Win Rate</th><th>Payoff (R:R)</th><th>Profit Factor</th><th>Expectancy</th><th>Net P/L</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>

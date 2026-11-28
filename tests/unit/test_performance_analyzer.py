@@ -81,6 +81,8 @@ def test_core_metrics_calculation():
 
     assert metrics.avg_win_monetary == 125.0
     assert metrics.avg_loss_monetary == 50.0
+    assert metrics.payoff_ratio == 2.5
+    assert metrics.breakeven_win_rate == 0.2857
     assert metrics.expectancy_monetary == 30.0
 
     assert metrics.trades_with_r == 5
@@ -88,6 +90,8 @@ def test_core_metrics_calculation():
     assert metrics.avg_win_r == 2.5
     assert metrics.avg_loss_r == 1.0
     assert metrics.expectancy_r == 0.6
+    assert metrics.payoff_ratio == 2.5
+    assert metrics.breakeven_win_rate == 0.2857
 
 
 def test_drawdown_curve_r_and_monetary():

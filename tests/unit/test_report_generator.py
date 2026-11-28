@@ -191,6 +191,7 @@ def test_generate_summary_report(sample_trades, sample_account, sample_strategie
     # Check Sections
     assert "# 📊 TradeAudit Performance & Execution Intelligence — Summary Audit Report" in report
     assert "## 1. Executive Summary" in report
+    assert "Payoff Ratio & BE Win Rate" in report
     assert "Audit Data Quality" in report
     assert "Evidence Fingerprint" in report
     assert "## 2. Strategy Edge vs. Trader Execution" in report
@@ -224,6 +225,7 @@ def test_generate_standard_report(sample_trades, sample_account, sample_strategi
     assert "export_type: Standard" in report
     assert "broker: 'MetaQuotes Ltd / MetaQuotes-Demo'" in report
     assert "## 7. Multi-Dimensional Performance Breakdowns" in report
+    assert "Payoff Ratio & BE Win Rate" in report
     assert "### A. By Symbol" in report
     assert "### B. By Trade Direction" in report
     assert "### C. By Trading Session" in report

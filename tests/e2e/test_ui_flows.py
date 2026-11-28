@@ -399,6 +399,7 @@ def test_breakdowns_view_dimensions_and_hourly_chart(page, live_server, seeded_t
     assert page.is_visible(".bd-insights-grid")
     assert page.is_visible(".dimension-filter-bar")
     assert page.is_visible("text=By Symbol")
+    assert page.is_visible("text=Payoff (R:R)")
     assert page.is_visible("text=Contextual Trade Sequence")
 
     # Global Trading Sessions Performance Matrix and live clock hub

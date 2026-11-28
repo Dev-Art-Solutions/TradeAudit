@@ -67,6 +67,12 @@ class PerformanceAnalyzer:
         avg_loss_monetary = round(gross_loss / loss_count, 2) if loss_count > 0 else 0.0
         expectancy_monetary = round(net_profit / total_trades, 2)
 
+        payoff_ratio: Optional[float] = None
+        breakeven_win_rate: Optional[float] = None
+        if avg_loss_monetary > 0:
+            payoff_ratio = round(avg_win_monetary / avg_loss_monetary, 2)
+            breakeven_win_rate = round(1.0 / (1.0 + payoff_ratio), 4)
+
         durations = [
             (t.close_time - t.open_time).total_seconds() / 60.0
             for t in closed_trades
@@ -239,6 +245,8 @@ class PerformanceAnalyzer:
             avg_win_r=avg_win_r,
             avg_loss_r=avg_loss_r,
             avg_r=avg_r,
+            payoff_ratio=payoff_ratio,
+            breakeven_win_rate=breakeven_win_rate,
             avg_risk_percentage=avg_risk_percentage,
             expectancy_r=expectancy_r,
             expectancy_monetary=expectancy_monetary,

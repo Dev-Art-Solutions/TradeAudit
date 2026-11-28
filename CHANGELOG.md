@@ -4,6 +4,10 @@
 
 ### Added
 
+- Payoff Ratio (`payoff_ratio`) and Mathematical Breakeven Win Rate (`breakeven_win_rate`) metrics in `PerformanceAnalyzer`, displayed on the Dashboard Win Rate KPI card (`BE: X%`), as a `Payoff (R:R)` column across all multi-dimensional Breakdowns tables, and in generated Audit Report executive summaries.
+
+- Payoff Ratio (`payoff_ratio`) and Mathematical Breakeven Win Rate (`breakeven_win_rate`) analytics in `PerformanceAnalyzer`, Dashboard Win Rate KPI card, Breakdowns table (`Payoff (R:R)` column), and generated Audit Reports (`Payoff Ratio & BE Win Rate`), quantifying the minimum win rate required to break even given average win/loss asymmetry.
+
 - Avoidable Bad Loss Drag Percentage (`bad_loss_drag_pct`) and Overall Process Adherence Rate (`rule_adherence_rate`) metrics in `StrategyTraderComparator`, Strategy vs. Trader execution view (`#strategy-vs-trader`), and Four-Quadrant report generation (`_build_four_quadrant_section`), quantifying the exact percentage of gross loss capital wasted on unforced rule deviations.
 
 - Multi-dimensional Strategy Compliance Status Breakdown (`by_compliance`) in `BreakdownAnalyzer`, Breakdowns View (`#breakdowns`), and generated Audit Reports (`_build_breakdown_sections`), analyzing performance differences (win rate, net profit, R expectancy, profit factor) between Fully Compliant, Deviation / Rule Violations, Partial Compliance, and Unchecked trades, along with dedicated navigation category filtering and a Compliant Discipline insight card.

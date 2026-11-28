@@ -35,6 +35,8 @@ class PerformanceMetrics:
     avg_win_r: float = 0.0
     avg_loss_r: float = 0.0
     avg_r: float = 0.0
+    payoff_ratio: Optional[float] = None
+    breakeven_win_rate: Optional[float] = None
     avg_risk_percentage: float = 0.0
     expectancy_r: float = 0.0
     expectancy_monetary: float = 0.0
