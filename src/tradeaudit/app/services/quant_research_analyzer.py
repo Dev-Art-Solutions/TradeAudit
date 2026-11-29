@@ -695,6 +695,9 @@ class QuantResearchAnalyzer:
         calmar_r = None
         kelly_pct = None
         half_kelly_pct = None
+        ulcer_index_r = None
+        martin_ratio_r = None
+        gain_to_pain_ratio = None
 
         if closed_with_r:
             r_vals = sorted([float(t.realized_r) for t in closed_with_r])
@@ -723,15 +726,17 @@ class QuantResearchAnalyzer:
             else:
                 sortino_r = 99.9 if mean_r > 0 else 0.0
 
-            # Calmar Ratio (Net R / Historical Max Drawdown R)
+            # Calmar Ratio (Net R / Historical Max Drawdown R) & Ulcer Index (RMS drawdown stress)
             cum_r = 0.0
             peak_r = 0.0
             hist_mdd_r = 0.0
+            drawdowns_r: List[float] = []
             for r in r_vals_chron:
                 cum_r += r
                 if cum_r > peak_r:
                     peak_r = cum_r
                 dd = peak_r - cum_r
+                drawdowns_r.append(dd)
                 if dd > hist_mdd_r:
                     hist_mdd_r = dd
             net_r = sum(r_vals_chron)
@@ -739,6 +744,25 @@ class QuantResearchAnalyzer:
                 calmar_r = round(net_r / hist_mdd_r, 3)
             else:
                 calmar_r = round(net_r, 3) if net_r > 0 else 0.0
+
+            if drawdowns_r:
+                mean_sq_dd = sum(d ** 2 for d in drawdowns_r) / len(drawdowns_r)
+                ulcer_index_r = round(math.sqrt(mean_sq_dd), 3)
+                if ulcer_index_r > 1e-4:
+                    martin_ratio_r = round(net_r / ulcer_index_r, 3)
+                else:
+                    martin_ratio_r = round(net_r, 3) if net_r > 0 else 0.0
+
+            # Jack Schwager Gain-to-Pain Ratio (Net Profit / Total Absolute Losses)
+            losses_monetary = sum(abs(t.profit) for t in closed_with_r if t.profit and t.profit < 0)
+            net_profit_monetary = sum(t.profit for t in closed_with_r if t.profit is not None)
+            losses_r = sum(abs(r) for r in neg_r)
+            if losses_monetary > 1e-4:
+                gain_to_pain_ratio = round(net_profit_monetary / losses_monetary, 2)
+            elif losses_r > 1e-4:
+                gain_to_pain_ratio = round(net_r / losses_r, 2)
+            else:
+                gain_to_pain_ratio = 99.9 if (net_profit_monetary > 0 or net_r > 0) else 0.0
 
             # Kelly Criterion & Half-Kelly
             pos_r = [r for r in r_vals_chron if r > 0]
@@ -777,6 +801,9 @@ class QuantResearchAnalyzer:
             calmar_ratio_r=calmar_r,
             kelly_criterion_pct=kelly_pct,
             half_kelly_pct=half_kelly_pct,
+            ulcer_index_r=ulcer_index_r,
+            martin_ratio_r=martin_ratio_r,
+            gain_to_pain_ratio=gain_to_pain_ratio,
             ruin_matrix=ruin_matrix
         )
 

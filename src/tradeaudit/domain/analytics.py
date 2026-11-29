@@ -226,6 +226,9 @@ class QuantResearchResult:
     calmar_ratio_r: Optional[float] = None
     kelly_criterion_pct: Optional[float] = None
     half_kelly_pct: Optional[float] = None
+    ulcer_index_r: Optional[float] = None
+    martin_ratio_r: Optional[float] = None
+    gain_to_pain_ratio: Optional[float] = None
     ruin_matrix: Optional[RiskOfRuinMatrix] = None
 
 

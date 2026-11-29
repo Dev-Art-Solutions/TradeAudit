@@ -4843,6 +4843,9 @@ function renderRiskAdjustedRatiosCard(q) {
   const calmar = q.calmar_ratio_r;
   const kelly = q.kelly_criterion_pct;
   const halfKelly = q.half_kelly_pct;
+  const ulcer = q.ulcer_index_r;
+  const martin = q.martin_ratio_r;
+  const gtp = q.gain_to_pain_ratio;
 
   const edgeQuality = (sharpe !== null && sharpe >= 0.20)
     ? { tag: "⭐ Institutional Edge", cls: "win" }
@@ -4891,6 +4894,36 @@ function renderRiskAdjustedRatiosCard(q) {
             ${halfKelly !== null ? fmtNum(halfKelly, 1) + '%' : '—'}
           </div>
           <div class="kpi-sub">Institutional risk-safe allocation</div>
+        </div>
+      </div>
+      <div class="grid grid-4 quant-ratios-grid" style="margin-top:12px;border-top:1px solid var(--border-subtle);padding-top:12px">
+        <div class="kpi">
+          <div class="kpi-label">Ulcer Index (R)</div>
+          <div class="kpi-value ${ulcer !== null && ulcer <= 2.0 ? 'win' : ''}">
+            ${ulcer !== null ? fmtNum(ulcer, 2) + ' R' : '—'}
+          </div>
+          <div class="kpi-sub">RMS drawdown stress & depth</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Martin Ratio (UPI)</div>
+          <div class="kpi-value ${martin !== null && martin > 0 ? 'win' : (martin !== null && martin < 0 ? 'loss' : '')}">
+            ${martin !== null ? fmtNum(martin, 2) : '—'}
+          </div>
+          <div class="kpi-sub">Net R / Ulcer Index (recovery efficiency)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Gain-to-Pain Ratio</div>
+          <div class="kpi-value ${gtp !== null && gtp >= 1.5 ? 'win' : (gtp !== null && gtp > 0 ? '' : 'loss')}">
+            ${gtp !== null ? fmtNum(gtp, 2) : '—'}
+          </div>
+          <div class="kpi-sub">Jack Schwager hedge fund metric (Net P/L / Losses)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Drawdown Pain Rating</div>
+          <div class="kpi-value ${ulcer !== null && ulcer < 1.5 ? 'win' : (ulcer !== null && ulcer < 3.0 ? '' : 'warn')}">
+            ${ulcer !== null ? (ulcer < 1.5 ? 'Low Stress' : ulcer < 3.0 ? 'Moderate' : 'High Stress') : '—'}
+          </div>
+          <div class="kpi-sub">Peter Martin drawdown ulcer severity tier</div>
         </div>
       </div>
       <div class="kpi-sub" style="margin-top:10px;font-size:11.5px">

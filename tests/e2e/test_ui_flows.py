@@ -377,6 +377,9 @@ def test_quant_view_monte_carlo_cone_and_confidence_intervals(page, live_server,
     assert page.is_visible("text=Institutional Risk-Adjusted Ratios & Kelly Allocation")
     assert page.is_visible("text=Sharpe Ratio (R)")
     assert page.is_visible("text=Recommended Half-Kelly")
+    assert page.is_visible("text=Ulcer Index (R)")
+    assert page.is_visible("text=Martin Ratio (UPI)")
+    assert page.is_visible("text=Gain-to-Pain Ratio")
 
     # Verify Rolling Window Edge & Expectancy Progression Canvas and switcher
     assert page.is_visible("#rolling-edge-canvas")

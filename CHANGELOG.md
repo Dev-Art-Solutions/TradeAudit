@@ -4,9 +4,9 @@
 
 ### Added
 
-- Payoff Ratio (`payoff_ratio`) and Mathematical Breakeven Win Rate (`breakeven_win_rate`) metrics in `PerformanceAnalyzer`, displayed on the Dashboard Win Rate KPI card (`BE: X%`), as a `Payoff (R:R)` column across all multi-dimensional Breakdowns tables, and in generated Audit Report executive summaries.
+- Peter Martin Ulcer Index (`ulcer_index_r`), Martin Ratio / Ulcer Performance Index (`martin_ratio_r`), and Jack Schwager Gain-to-Pain Ratio (`gain_to_pain_ratio`) in `QuantResearchAnalyzer`, Institutional Risk-Adjusted Ratios & Kelly Allocation card (`#quant`), and generated Audit Reports (`_build_quant_section`), quantifying downside drawdown path stress, recovery efficiency per unit of drawdown ulcer, and gross loss recovery multiples.
 
-- Payoff Ratio (`payoff_ratio`) and Mathematical Breakeven Win Rate (`breakeven_win_rate`) analytics in `PerformanceAnalyzer`, Dashboard Win Rate KPI card, Breakdowns table (`Payoff (R:R)` column), and generated Audit Reports (`Payoff Ratio & BE Win Rate`), quantifying the minimum win rate required to break even given average win/loss asymmetry.
+- Payoff Ratio (`payoff_ratio`) and Mathematical Breakeven Win Rate (`breakeven_win_rate`) metrics in `PerformanceAnalyzer`, displayed on the Dashboard Win Rate KPI card (`BE: X%`), as a `Payoff (R:R)` column across all multi-dimensional Breakdowns tables, and in generated Audit Report executive summaries.
 
 - Avoidable Bad Loss Drag Percentage (`bad_loss_drag_pct`) and Overall Process Adherence Rate (`rule_adherence_rate`) metrics in `StrategyTraderComparator`, Strategy vs. Trader execution view (`#strategy-vs-trader`), and Four-Quadrant report generation (`_build_four_quadrant_section`), quantifying the exact percentage of gross loss capital wasted on unforced rule deviations.
 

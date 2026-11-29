@@ -514,6 +514,9 @@ def test_quant_endpoint_returns_monte_carlo_and_confidence_intervals(client, exi
     assert "monte_carlo" in data
     assert "risk_of_ruin" in data
     assert "confidence_intervals" in data
+    assert "ulcer_index_r" in data
+    assert "martin_ratio_r" in data
+    assert "gain_to_pain_ratio" in data
     assert data["trades_with_r_count"] >= 1
 
     mc = data["monte_carlo"]
