@@ -253,6 +253,8 @@ filters_applied:
             f"| **Max Drawdown Duration** | `{m.max_drawdown_duration_trades} trades` ({m.max_drawdown_duration_days:.1f}d) | Peak-to-recovery horizon |",
             f"| **Max Drawdown ($)** | `${m.max_drawdown_monetary:,.2f}` | Peak-to-trough monetary drawdown |",
             f"| **Recovery Factor** | `{m.recovery_factor if m.recovery_factor is not None else 'N/A'}` | Net profit / absolute maximum monetary drawdown |",
+            f"| **Calmar Ratio (R)** | `{f'{m.calmar_ratio:.2f}' if m.calmar_ratio is not None else 'N/A'}` | Net R / maximum peak-to-trough drawdown in R |",
+            f"| **Gain-to-Pain Ratio** | `{f'{m.gain_to_pain_ratio:.2f}' if m.gain_to_pain_ratio is not None else 'N/A'}` | Net profit / total gross loss (Schwager benchmark) |",
             f"| **Trade Duration** | `{m.avg_duration_minutes if m.avg_duration_minutes is not None else 'N/A'} min avg` | {m.trades_with_duration}/{m.total_trades} closed trades have valid timestamps |",
             f"| **Consecutive Streaks** | `{m.max_consecutive_wins} Wins` / `{m.max_consecutive_losses} Losses` | Max streak duration |",
         ]

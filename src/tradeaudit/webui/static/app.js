@@ -437,10 +437,10 @@ async function viewDashboard() {
         <div class="kpi-sub">${fmtNum(m.max_drawdown_monetary)} monetary</div>
         <div class="kpi-sub" style="margin-top:8px">Max DD Horizon: <b>${m.max_drawdown_duration_trades || 0} trades</b> · ${m.max_drawdown_duration_days !== undefined ? m.max_drawdown_duration_days + 'd' : '—'}</div>
       </div>
-      <div class="card"><div class="card-title">Recovery / Duration</div>
+      <div class="card"><div class="card-title">Recovery & Calmar</div>
         <div class="kpi-value">${m.recovery_factor === null ? "N/A" : fmtNum(m.recovery_factor, 2)}</div>
-        <div class="kpi-sub">Recovery factor</div>
-        <div class="kpi-sub" style="margin-top:8px">${m.avg_duration_minutes === null ? "N/A" : `${fmtNum(m.avg_duration_minutes, 1)} min avg`} (${m.trades_with_duration}/${m.total_trades})</div></div>
+        <div class="kpi-sub">Recovery factor (${m.calmar_ratio !== null && m.calmar_ratio !== undefined ? `${fmtNum(m.calmar_ratio, 2)} Calmar R` : "—"})</div>
+        <div class="kpi-sub" style="margin-top:8px">${m.gain_to_pain_ratio !== null && m.gain_to_pain_ratio !== undefined ? `Gain-to-Pain: <b>${fmtNum(m.gain_to_pain_ratio, 2)}</b> · ` : ""}${m.avg_duration_minutes === null ? "N/A" : `${fmtNum(m.avg_duration_minutes, 1)} min avg`} (${m.trades_with_duration}/${m.total_trades})</div></div>
       <div class="card"><div class="card-title">Avg Win / Loss & Payout</div>
         <div class="kpi-value win" style="display:inline">${fmtNum(m.avg_win_r, 3)} R</div> / <div class="kpi-value loss" style="display:inline">${fmtNum(m.avg_loss_r, 3)} R</div>
         <div class="kpi-sub" style="margin-top:8px">Payout Ratio: <b>${adv && adv.win_loss_payout_ratio !== null ? adv.win_loss_payout_ratio + ":1" : "N/A"}</b></div>
@@ -1177,6 +1177,10 @@ function renderTradesTable() {
       <div class="kpi-mini-card"><span class="kpi-mini-label">Net Realized R:</span><b class="${totalR >= 0 ? 'win' : 'loss'}">${countR ? fmtNum(totalR, 2) + 'R' : '—'}</b></div>
       <div class="kpi-divider"></div>
       <div class="kpi-mini-card"><span class="kpi-mini-label">Profit Factor:</span><b>${profitFactor.toFixed(2)}</b></div>
+      <div class="kpi-divider"></div>
+      <div class="kpi-mini-card"><span class="kpi-mini-label">Expectancy:</span><b class="${(countR && totalR / countR >= 0) ? 'win' : 'loss'}">${countR ? ((totalR / countR) >= 0 ? '+' : '') + fmtNum(totalR / countR, 2) + 'R' : '—'}</b></div>
+      <div class="kpi-divider"></div>
+      <div class="kpi-mini-card"><span class="kpi-mini-label">Expectancy:</span><b class="${countR ? (totalR >= 0 ? 'win' : 'loss') : ''}">${countR ? (totalR / countR >= 0 ? '+' : '') + fmtNum(totalR / countR, 2) + 'R' : '—'}</b></div>
       ${hasActiveFilters ? '<div style="margin-left:auto"><button class="btn btn-sm" id="btn-clear-filters">✕ Clear Filters</button></div>' : ''}
     </div>
   `;

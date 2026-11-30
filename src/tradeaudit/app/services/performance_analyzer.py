@@ -256,6 +256,14 @@ class PerformanceAnalyzer:
                 round(net_profit / max_drawdown_monetary, 4)
                 if max_drawdown_monetary > 0 else None
             ),
+            calmar_ratio=(
+                round(net_r / max_drawdown_r, 4)
+                if max_drawdown_r > 0 and trades_with_r > 0 else None
+            ),
+            gain_to_pain_ratio=(
+                round(net_profit / gross_loss, 4)
+                if gross_loss > 0 else None
+            ),
             avg_duration_minutes=(round(sum(durations) / len(durations), 2) if durations else None),
             median_duration_minutes=(round(statistics.median(durations), 2) if durations else None),
             trades_with_duration=len(durations),

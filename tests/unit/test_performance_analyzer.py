@@ -92,6 +92,7 @@ def test_core_metrics_calculation():
     assert metrics.expectancy_r == 0.6
     assert metrics.payoff_ratio == 2.5
     assert metrics.breakeven_win_rate == 0.2857
+    assert metrics.gain_to_pain_ratio == 1.5
 
 
 def test_drawdown_curve_r_and_monetary():
@@ -114,6 +115,8 @@ def test_drawdown_curve_r_and_monetary():
     assert metrics.cumulative_r_series == [2.0, -1.0, 0.0, -2.0]
     assert metrics.drawdown_r_series == [0.0, 3.0, 2.0, 4.0]
     assert metrics.max_drawdown_r == 4.0
+    assert metrics.calmar_ratio == -0.5
+    assert metrics.gain_to_pain_ratio == -0.4
 
 
 def test_duration_metrics_and_undefined_recovery_factor():
@@ -123,6 +126,8 @@ def test_duration_metrics_and_undefined_recovery_factor():
     assert metrics.median_duration_minutes == 30.0
     assert metrics.trades_with_duration == 1
     assert metrics.recovery_factor is None
+    assert metrics.calmar_ratio is None
+    assert metrics.gain_to_pain_ratio is None
 
 
 def test_streak_counters():

@@ -47,6 +47,8 @@ class PerformanceMetrics:
     sqn: Optional[float] = None
     sqn_rating: Optional[str] = None
     recovery_factor: Optional[float] = None
+    calmar_ratio: Optional[float] = None
+    gain_to_pain_ratio: Optional[float] = None
     avg_duration_minutes: Optional[float] = None
     median_duration_minutes: Optional[float] = None
     trades_with_duration: int = 0
