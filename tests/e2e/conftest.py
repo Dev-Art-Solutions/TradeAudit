@@ -55,3 +55,6 @@ def live_server(tmp_path: Path, monkeypatch):
 
     server.should_exit = True
     thread.join(timeout=5)
+    db_manager.close()
+    from tradeaudit.app.logging import close_logging
+    close_logging()
