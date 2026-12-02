@@ -4850,6 +4850,9 @@ function renderRiskAdjustedRatiosCard(q) {
   const ulcer = q.ulcer_index_r;
   const martin = q.martin_ratio_r;
   const gtp = q.gain_to_pain_ratio;
+  const omega = q.omega_ratio_r;
+  const skew = q.skewness_r;
+  const kurt = q.excess_kurtosis_r;
 
   const edgeQuality = (sharpe !== null && sharpe >= 0.20)
     ? { tag: "⭐ Institutional Edge", cls: "win" }
@@ -4928,6 +4931,29 @@ function renderRiskAdjustedRatiosCard(q) {
             ${ulcer !== null ? (ulcer < 1.5 ? 'Low Stress' : ulcer < 3.0 ? 'Moderate' : 'High Stress') : '—'}
           </div>
           <div class="kpi-sub">Peter Martin drawdown ulcer severity tier</div>
+        </div>
+      </div>
+      <div class="grid grid-3 quant-ratios-grid" style="margin-top:12px;border-top:1px solid var(--border-subtle);padding-top:12px">
+        <div class="kpi">
+          <div class="kpi-label">Omega Ratio (0R)</div>
+          <div class="kpi-value ${omega !== null && omega !== undefined && omega >= 1 ? 'win' : (omega !== null && omega !== undefined ? 'loss' : '')}">
+            ${omega !== null && omega !== undefined ? fmtNum(omega, 2) : '—'}
+          </div>
+          <div class="kpi-sub">Sum of gains / sum of losses in R</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Skewness (R)</div>
+          <div class="kpi-value ${skew !== null && skew !== undefined && skew > 0 ? 'win' : (skew !== null && skew !== undefined && skew < 0 ? 'loss' : '')}">
+            ${skew !== null && skew !== undefined ? fmtNum(skew, 2) : '—'}
+          </div>
+          <div class="kpi-sub">Positive = big-winner right tail</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Excess Kurtosis (R)</div>
+          <div class="kpi-value">
+            ${kurt !== null && kurt !== undefined ? fmtNum(kurt, 2) : '—'}
+          </div>
+          <div class="kpi-sub">Tail heaviness vs. normal (0 = normal)</div>
         </div>
       </div>
       <div class="kpi-sub" style="margin-top:10px;font-size:11.5px">

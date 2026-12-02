@@ -698,6 +698,9 @@ class QuantResearchAnalyzer:
         ulcer_index_r = None
         martin_ratio_r = None
         gain_to_pain_ratio = None
+        omega_ratio_r = None
+        skewness_r = None
+        excess_kurtosis_r = None
 
         if closed_with_r:
             r_vals = sorted([float(t.realized_r) for t in closed_with_r])
@@ -764,6 +767,22 @@ class QuantResearchAnalyzer:
             else:
                 gain_to_pain_ratio = 99.9 if (net_profit_monetary > 0 or net_r > 0) else 0.0
 
+            # Omega Ratio (threshold 0R): sum of gains / sum of absolute losses
+            gains_r_total = sum(r for r in r_vals_chron if r > 0)
+            if losses_r > 1e-9:
+                omega_ratio_r = round(gains_r_total / losses_r, 3)
+
+            # Distribution shape: skewness and excess kurtosis (population moments)
+            n_r = len(r_vals_chron)
+            if n_r >= 3:
+                m2 = sum((r - mean_r) ** 2 for r in r_vals_chron) / n_r
+                if m2 > 1e-12:
+                    m3 = sum((r - mean_r) ** 3 for r in r_vals_chron) / n_r
+                    skewness_r = round(m3 / (m2 ** 1.5), 3)
+                    if n_r >= 4:
+                        m4 = sum((r - mean_r) ** 4 for r in r_vals_chron) / n_r
+                        excess_kurtosis_r = round(m4 / (m2 ** 2) - 3.0, 3)
+
             # Kelly Criterion & Half-Kelly
             pos_r = [r for r in r_vals_chron if r > 0]
             if pos_r and neg_r:
@@ -804,6 +823,9 @@ class QuantResearchAnalyzer:
             ulcer_index_r=ulcer_index_r,
             martin_ratio_r=martin_ratio_r,
             gain_to_pain_ratio=gain_to_pain_ratio,
+            omega_ratio_r=omega_ratio_r,
+            skewness_r=skewness_r,
+            excess_kurtosis_r=excess_kurtosis_r,
             ruin_matrix=ruin_matrix
         )
 

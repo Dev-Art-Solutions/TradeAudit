@@ -4,6 +4,8 @@
 
 ### Added
 
+- Omega Ratio (`omega_ratio_r`), Skewness (`skewness_r`) and Excess Kurtosis (`excess_kurtosis_r`) of R-multiples in `QuantResearchAnalyzer`, a new distribution-shape row in the Quant & Risk ratios card (`#quant`), and the generated Audit Report quant table, exposing gain/loss asymmetry and fat-tail risk that Sharpe-style ratios hide.
+
 - Calmar Ratio (`calmar_ratio`) and Jack Schwager Gain-to-Pain Ratio (`gain_to_pain_ratio`) in `PerformanceMetrics`, Dashboard `Recovery & Calmar` KPI card, and generated Audit Reports (`_build_core_metrics_table`), quantifying R-multiple drawdown recovery and gross loss recovery multiples across all high-level and dimensional breakdowns.
 
 - Peter Martin Ulcer Index (`ulcer_index_r`), Martin Ratio / Ulcer Performance Index (`martin_ratio_r`), and Jack Schwager Gain-to-Pain Ratio (`gain_to_pain_ratio`) in `QuantResearchAnalyzer`, Institutional Risk-Adjusted Ratios & Kelly Allocation card (`#quant`), and generated Audit Reports (`_build_quant_section`), quantifying downside drawdown path stress, recovery efficiency per unit of drawdown ulcer, and gross loss recovery multiples.

@@ -231,6 +231,9 @@ class QuantResearchResult:
     ulcer_index_r: Optional[float] = None
     martin_ratio_r: Optional[float] = None
     gain_to_pain_ratio: Optional[float] = None
+    omega_ratio_r: Optional[float] = None
+    skewness_r: Optional[float] = None
+    excess_kurtosis_r: Optional[float] = None
     ruin_matrix: Optional[RiskOfRuinMatrix] = None
 
 

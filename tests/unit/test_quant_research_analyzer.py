@@ -229,6 +229,11 @@ def test_quant_research_risk_adjusted_ratios_and_kelly(analyzer, sample_winning_
     assert winning_master.gain_to_pain_ratio > 0.0
     assert winning_master.kelly_criterion_pct == 40.0
     assert winning_master.half_kelly_pct == 20.0
+    # 18 wins x 2R = 36R gains vs 12 losses x 1R = 12R -> Omega 3.0
+    assert winning_master.omega_ratio_r == 3.0
+    assert winning_master.skewness_r is not None
+    assert winning_master.skewness_r < 0.0  # 60% at +2R, 40% at -1R -> left-skewed
+    assert winning_master.excess_kurtosis_r is not None
 
     losing_master = analyzer.analyze_quant_research(
         sample_losing_trades,
