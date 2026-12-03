@@ -234,6 +234,7 @@ class QuantResearchResult:
     omega_ratio_r: Optional[float] = None
     skewness_r: Optional[float] = None
     excess_kurtosis_r: Optional[float] = None
+    tail_ratio_r: Optional[float] = None
     ruin_matrix: Optional[RiskOfRuinMatrix] = None
 
 

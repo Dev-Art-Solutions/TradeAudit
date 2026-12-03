@@ -4,6 +4,8 @@
 
 ### Added
 
+- Tail Ratio (`tail_ratio_r`, 95th percentile gain / absolute 5th percentile loss) in `QuantResearchAnalyzer`, the Quant & Risk distribution-shape row (`#quant`), and the generated Audit Report quant table, showing whether the right tail of winners outweighs the left tail of losers.
+
 - Omega Ratio (`omega_ratio_r`), Skewness (`skewness_r`) and Excess Kurtosis (`excess_kurtosis_r`) of R-multiples in `QuantResearchAnalyzer`, a new distribution-shape row in the Quant & Risk ratios card (`#quant`), and the generated Audit Report quant table, exposing gain/loss asymmetry and fat-tail risk that Sharpe-style ratios hide.
 
 - Calmar Ratio (`calmar_ratio`) and Jack Schwager Gain-to-Pain Ratio (`gain_to_pain_ratio`) in `PerformanceMetrics`, Dashboard `Recovery & Calmar` KPI card, and generated Audit Reports (`_build_core_metrics_table`), quantifying R-multiple drawdown recovery and gross loss recovery multiples across all high-level and dimensional breakdowns.

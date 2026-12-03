@@ -4853,6 +4853,7 @@ function renderRiskAdjustedRatiosCard(q) {
   const omega = q.omega_ratio_r;
   const skew = q.skewness_r;
   const kurt = q.excess_kurtosis_r;
+  const tail = q.tail_ratio_r;
 
   const edgeQuality = (sharpe !== null && sharpe >= 0.20)
     ? { tag: "⭐ Institutional Edge", cls: "win" }
@@ -4933,7 +4934,14 @@ function renderRiskAdjustedRatiosCard(q) {
           <div class="kpi-sub">Peter Martin drawdown ulcer severity tier</div>
         </div>
       </div>
-      <div class="grid grid-3 quant-ratios-grid" style="margin-top:12px;border-top:1px solid var(--border-subtle);padding-top:12px">
+      <div class="grid grid-4 quant-ratios-grid" style="margin-top:12px;border-top:1px solid var(--border-subtle);padding-top:12px">
+        <div class="kpi">
+          <div class="kpi-label">Tail Ratio</div>
+          <div class="kpi-value ${tail !== null && tail !== undefined && tail >= 1 ? 'win' : (tail !== null && tail !== undefined ? 'loss' : '')}">
+            ${tail !== null && tail !== undefined ? fmtNum(tail, 2) : '—'}
+          </div>
+          <div class="kpi-sub">P95 gain / |P5 loss|</div>
+        </div>
         <div class="kpi">
           <div class="kpi-label">Omega Ratio (0R)</div>
           <div class="kpi-value ${omega !== null && omega !== undefined && omega >= 1 ? 'win' : (omega !== null && omega !== undefined ? 'loss' : '')}">

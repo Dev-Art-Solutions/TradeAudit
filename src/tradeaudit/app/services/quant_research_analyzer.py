@@ -701,6 +701,7 @@ class QuantResearchAnalyzer:
         omega_ratio_r = None
         skewness_r = None
         excess_kurtosis_r = None
+        tail_ratio_r = None
 
         if closed_with_r:
             r_vals = sorted([float(t.realized_r) for t in closed_with_r])
@@ -710,6 +711,11 @@ class QuantResearchAnalyzer:
             cvar_95 = round(sum(cvar_95_vals) / len(cvar_95_vals), 3) if cvar_95_vals else var_95
             cvar_99_vals = [r for r in r_vals if r <= var_99]
             cvar_99 = round(sum(cvar_99_vals) / len(cvar_99_vals), 3) if cvar_99_vals else var_99
+
+            # Tail Ratio: 95th percentile gain / absolute 5th percentile loss
+            p95_r = self._percentile(r_vals, 95.0)
+            if var_95 < -1e-9:
+                tail_ratio_r = round(max(p95_r, 0.0) / abs(var_95), 3)
 
             r_vals_chron = [float(t.realized_r) for t in closed_with_r]
             mean_r = sum(r_vals_chron) / len(r_vals_chron)
@@ -826,6 +832,7 @@ class QuantResearchAnalyzer:
             omega_ratio_r=omega_ratio_r,
             skewness_r=skewness_r,
             excess_kurtosis_r=excess_kurtosis_r,
+            tail_ratio_r=tail_ratio_r,
             ruin_matrix=ruin_matrix
         )
 

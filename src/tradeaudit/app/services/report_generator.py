@@ -462,6 +462,7 @@ filters_applied:
             f"| **Omega Ratio (0R)** | `{f'{q.omega_ratio_r:.2f}' if q.omega_ratio_r is not None else 'N/A'}` | Sum of gains / sum of losses in R (threshold 0R) |",
             f"| **Skewness (R)** | `{f'{q.skewness_r:.2f}' if q.skewness_r is not None else 'N/A'}` | Positive = right tail of big winners; negative = fat loss tail |",
             f"| **Excess Kurtosis (R)** | `{f'{q.excess_kurtosis_r:.2f}' if q.excess_kurtosis_r is not None else 'N/A'}` | Tail heaviness vs. normal distribution (0 = normal) |",
+            f"| **Tail Ratio** | `{f'{q.tail_ratio_r:.2f}' if q.tail_ratio_r is not None else 'N/A'}` | 95th percentile gain / absolute 5th percentile loss (above 1 = fatter right tail) |",
             f"| **Historical VaR (95%)** | `{q.var_95_r:.2f}R` | 95% single-trade Value at Risk |",
             f"| **Expected Shortfall (CVaR 95%)** | `{q.cvar_95_r:.2f}R` | Average tail loss beyond 95% VaR |",
             f"| **Full Kelly Optimal Growth (f*)** | `{q.kelly_criterion_pct:.1f}%` | Theoretical optimal position sizing |",
