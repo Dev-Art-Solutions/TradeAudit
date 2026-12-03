@@ -54,6 +54,8 @@ class PerformanceMetrics:
     trades_with_duration: int = 0
     max_consecutive_wins: int = 0
     max_consecutive_losses: int = 0
+    worst_losing_streak_loss: float = 0.0
+    worst_losing_streak_r: float = 0.0
     verdict: ProfitabilityVerdict = ProfitabilityVerdict.INSUFFICIENT_DATA
     min_sample_size: int = 30
     is_sample_sufficient: bool = False

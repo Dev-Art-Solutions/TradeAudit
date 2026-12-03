@@ -139,6 +139,21 @@ def test_streak_counters():
 
     assert metrics.max_consecutive_wins == 3
     assert metrics.max_consecutive_losses == 4
+    # Longest streak (4 x -5 = -20) is cheaper than the 2-loss streak (-10 + -20 = -30)
+    assert metrics.worst_losing_streak_loss == 30.0
+
+
+def test_worst_losing_streak_cost_in_r():
+    trades = [
+        create_sample_trade(profit=100.0, realized_r=2.0, close_minutes_offset=1),
+        create_sample_trade(profit=-150.0, realized_r=-3.0, close_minutes_offset=2),
+        create_sample_trade(profit=-50.0, realized_r=-1.0, close_minutes_offset=3),
+        create_sample_trade(profit=50.0, realized_r=1.0, close_minutes_offset=4),
+        create_sample_trade(profit=-100.0, realized_r=-2.0, close_minutes_offset=5),
+    ]
+    metrics = PerformanceAnalyzer.analyze(trades, min_sample_size=5)
+    assert metrics.worst_losing_streak_loss == 200.0
+    assert metrics.worst_losing_streak_r == 4.0
 
 
 def test_profitability_verdicts():

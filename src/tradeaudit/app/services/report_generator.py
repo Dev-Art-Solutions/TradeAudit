@@ -257,6 +257,7 @@ filters_applied:
             f"| **Gain-to-Pain Ratio** | `{f'{m.gain_to_pain_ratio:.2f}' if m.gain_to_pain_ratio is not None else 'N/A'}` | Net profit / total gross loss (Schwager benchmark) |",
             f"| **Trade Duration** | `{m.avg_duration_minutes if m.avg_duration_minutes is not None else 'N/A'} min avg` | {m.trades_with_duration}/{m.total_trades} closed trades have valid timestamps |",
             f"| **Consecutive Streaks** | `{m.max_consecutive_wins} Wins` / `{m.max_consecutive_losses} Losses` | Max streak duration |",
+            f"| **Worst Losing Streak Cost** | `-{m.worst_losing_streak_loss:,.2f}` / `-{m.worst_losing_streak_r:.2f}R` | Largest cumulative loss across one consecutive losing streak |",
         ]
         if quality:
             lines.append(f"| **Audit Data Quality** | `{quality.score}/100 ({quality.grade})` | {quality.summary} |")

@@ -158,20 +158,37 @@ class PerformanceAnalyzer:
         max_consecutive_losses = 0
         curr_consecutive_losses = 0
 
+        # Capital cost of the most expensive consecutive losing streak
+        curr_streak_loss_monetary = 0.0
+        curr_streak_loss_r = 0.0
+        worst_losing_streak_loss = 0.0
+        worst_losing_streak_r = 0.0
+
         for t in closed_trades:
             if t.net_profit > 0:
                 curr_consecutive_wins += 1
                 if curr_consecutive_wins > max_consecutive_wins:
                     max_consecutive_wins = curr_consecutive_wins
                 curr_consecutive_losses = 0
+                curr_streak_loss_monetary = 0.0
+                curr_streak_loss_r = 0.0
             elif t.net_profit < 0:
                 curr_consecutive_losses += 1
                 if curr_consecutive_losses > max_consecutive_losses:
                     max_consecutive_losses = curr_consecutive_losses
                 curr_consecutive_wins = 0
+                curr_streak_loss_monetary += abs(t.net_profit)
+                if t.realized_r is not None:
+                    curr_streak_loss_r += abs(t.realized_r)
+                if curr_streak_loss_monetary > worst_losing_streak_loss:
+                    worst_losing_streak_loss = curr_streak_loss_monetary
+                if curr_streak_loss_r > worst_losing_streak_r:
+                    worst_losing_streak_r = curr_streak_loss_r
             else:
                 curr_consecutive_wins = 0
                 curr_consecutive_losses = 0
+                curr_streak_loss_monetary = 0.0
+                curr_streak_loss_r = 0.0
 
         avg_r = round(net_r / trades_with_r, 4) if trades_with_r > 0 else 0.0
 
@@ -269,6 +286,8 @@ class PerformanceAnalyzer:
             trades_with_duration=len(durations),
             max_consecutive_wins=max_consecutive_wins,
             max_consecutive_losses=max_consecutive_losses,
+            worst_losing_streak_loss=round(worst_losing_streak_loss, 2),
+            worst_losing_streak_r=round(worst_losing_streak_r, 4),
             max_drawdown_duration_trades=max_dd_duration_trades,
             max_drawdown_duration_days=max_dd_duration_days,
             sqn=sqn,

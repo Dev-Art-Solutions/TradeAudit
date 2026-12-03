@@ -451,6 +451,7 @@ async function viewDashboard() {
         <div class="kpi-value win" style="display:inline">${m.max_consecutive_wins}W</div> / <div class="kpi-value loss" style="display:inline">${m.max_consecutive_losses}L</div>
         <div class="kpi-sub" style="margin-top:8px">Largest Win: <b class="win">+${fmtNum(adv ? adv.largest_win : 0)}</b></div>
         <div class="kpi-sub">Largest Loss: <b class="loss">${fmtNum(adv ? adv.largest_loss : 0)}</b></div>
+        <div class="kpi-sub" id="worst-losing-streak">Worst Losing Streak: <b class="loss">-${fmtNum(m.worst_losing_streak_loss || 0)}</b> (${fmtNum(m.worst_losing_streak_r || 0, 2)} R)</div>
       </div>
     </div>
     <section class="card calendar-card" id="trading-calendar-section" aria-labelledby="calendar-heading">

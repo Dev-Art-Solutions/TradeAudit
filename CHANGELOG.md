@@ -4,6 +4,8 @@
 
 ### Added
 
+- Worst Losing Streak Cost (`worst_losing_streak_loss` and `worst_losing_streak_r`) in `PerformanceAnalyzer` and the generated Audit Report core KPI table, measuring the largest cumulative monetary and R loss across a single consecutive losing streak (which is not always the longest streak).
+
 - Tail Ratio (`tail_ratio_r`, 95th percentile gain / absolute 5th percentile loss) in `QuantResearchAnalyzer`, the Quant & Risk distribution-shape row (`#quant`), and the generated Audit Report quant table, showing whether the right tail of winners outweighs the left tail of losers.
 
 - Omega Ratio (`omega_ratio_r`), Skewness (`skewness_r`) and Excess Kurtosis (`excess_kurtosis_r`) of R-multiples in `QuantResearchAnalyzer`, a new distribution-shape row in the Quant & Risk ratios card (`#quant`), and the generated Audit Report quant table, exposing gain/loss asymmetry and fat-tail risk that Sharpe-style ratios hide.
