@@ -40,6 +40,8 @@ class PerformanceMetrics:
     avg_risk_percentage: float = 0.0
     expectancy_r: float = 0.0
     expectancy_monetary: float = 0.0
+    best_trade_profit_share: Optional[float] = None
+    net_profit_ex_best: Optional[float] = None
     max_drawdown_r: float = 0.0
     max_drawdown_monetary: float = 0.0
     max_drawdown_duration_trades: int = 0

@@ -67,6 +67,14 @@ class PerformanceAnalyzer:
         avg_loss_monetary = round(gross_loss / loss_count, 2) if loss_count > 0 else 0.0
         expectancy_monetary = round(net_profit / total_trades, 2)
 
+        # Outlier dependence: how much of the edge rests on the single best trade
+        best_trade_profit_share: Optional[float] = None
+        net_profit_ex_best: Optional[float] = None
+        if win_count > 0 and gross_profit > 0:
+            best_profit = max(t.net_profit for t in winning_trades)
+            best_trade_profit_share = round(best_profit / gross_profit * 100.0, 2)
+            net_profit_ex_best = round(net_profit - best_profit, 2)
+
         payoff_ratio: Optional[float] = None
         breakeven_win_rate: Optional[float] = None
         if avg_loss_monetary > 0:
@@ -267,6 +275,8 @@ class PerformanceAnalyzer:
             avg_risk_percentage=avg_risk_percentage,
             expectancy_r=expectancy_r,
             expectancy_monetary=expectancy_monetary,
+            best_trade_profit_share=best_trade_profit_share,
+            net_profit_ex_best=net_profit_ex_best,
             max_drawdown_r=round(max_drawdown_r, 4),
             max_drawdown_monetary=round(max_drawdown_monetary, 2),
             recovery_factor=(

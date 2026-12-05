@@ -25,6 +25,7 @@ def test_seeded_dashboard_has_portfolio_snapshot_and_accessible_nav(page, live_s
     assert page.is_visible("text=Max DD Horizon")
     assert page.is_visible("text=Recovery & Calmar")
     assert page.is_visible("#worst-losing-streak")
+    assert page.is_visible("#outlier-dependence")
     assert page.get_attribute('.quality-row:first-child [role="progressbar"]', "aria-valuemax") == "100"
     assert page.is_visible(".evidence-strip")
     assert page.is_enabled("#btn-export-snapshot")

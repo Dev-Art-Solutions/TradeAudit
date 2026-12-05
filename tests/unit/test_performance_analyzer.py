@@ -143,6 +143,23 @@ def test_streak_counters():
     assert metrics.worst_losing_streak_loss == 30.0
 
 
+def test_outlier_dependence_metrics():
+    trades = [
+        create_sample_trade(profit=100.0, realized_r=2.0, close_minutes_offset=1),
+        create_sample_trade(profit=50.0, realized_r=1.0, close_minutes_offset=2),
+        create_sample_trade(profit=-30.0, realized_r=-1.0, close_minutes_offset=3),
+    ]
+    metrics = PerformanceAnalyzer.analyze(trades, min_sample_size=3)
+    assert metrics.best_trade_profit_share == 66.67
+    assert metrics.net_profit_ex_best == 20.0
+
+    losing = PerformanceAnalyzer.analyze(
+        [create_sample_trade(profit=-30.0, realized_r=-1.0)], min_sample_size=1
+    )
+    assert losing.best_trade_profit_share is None
+    assert losing.net_profit_ex_best is None
+
+
 def test_worst_losing_streak_cost_in_r():
     trades = [
         create_sample_trade(profit=100.0, realized_r=2.0, close_minutes_offset=1),

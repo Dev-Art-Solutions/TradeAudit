@@ -4,6 +4,8 @@
 
 ### Added
 
+- Outlier dependence diagnostics (`best_trade_profit_share` and `net_profit_ex_best`) in `PerformanceAnalyzer`, the Dashboard "Streaks & Extremes" card, and the generated Audit Report core KPI table, showing what share of gross profit comes from the single best trade and what net profit remains without it.
+
 - Worst Losing Streak Cost (`worst_losing_streak_loss` and `worst_losing_streak_r`) in `PerformanceAnalyzer` and the generated Audit Report core KPI table, measuring the largest cumulative monetary and R loss across a single consecutive losing streak (which is not always the longest streak).
 
 - Tail Ratio (`tail_ratio_r`, 95th percentile gain / absolute 5th percentile loss) in `QuantResearchAnalyzer`, the Quant & Risk distribution-shape row (`#quant`), and the generated Audit Report quant table, showing whether the right tail of winners outweighs the left tail of losers.
