@@ -59,6 +59,14 @@ class PerformanceAnalyzer:
         gross_profit = round(sum(t.net_profit for t in winning_trades), 2)
         gross_loss = round(sum(abs(t.net_profit) for t in losing_trades), 2)
 
+        total_commission = round(sum(t.commission for t in closed_trades), 2)
+        total_swap = round(sum(t.swap for t in closed_trades), 2)
+        total_fees = round(sum(t.fee for t in closed_trades), 2)
+        total_execution_costs = round(total_commission + total_swap + total_fees, 2)
+        cost_drag_pct: Optional[float] = None
+        if gross_profit > 0:
+            cost_drag_pct = round(max(0.0, -total_execution_costs) / gross_profit * 100.0, 2)
+
         profit_factor: Optional[float] = None
         if gross_loss > 0:
             profit_factor = round(gross_profit / gross_loss, 4)
@@ -262,6 +270,11 @@ class PerformanceAnalyzer:
             net_profit=net_profit,
             gross_profit=gross_profit,
             gross_loss=gross_loss,
+            total_commission=total_commission,
+            total_swap=total_swap,
+            total_fees=total_fees,
+            total_execution_costs=total_execution_costs,
+            cost_drag_pct=cost_drag_pct,
             profit_factor=profit_factor,
             net_r=net_r,
             trades_with_r=trades_with_r,

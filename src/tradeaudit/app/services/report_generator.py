@@ -240,6 +240,7 @@ filters_applied:
             "| Core KPI | Value | Status / Note |",
             "| :--- | :--- | :--- |",
             f"| **Net Profit / Loss** | `${m.net_profit:,.2f}` | Gross Profit: `${m.gross_profit:,.2f}`, Gross Loss: `${m.gross_loss:,.2f}` |",
+            f"| **Execution Costs (Comm / Swap / Fee)** | `${m.total_execution_costs:,.2f}` (Drag: `{f'{m.cost_drag_pct:.1f}%' if m.cost_drag_pct is not None else 'N/A'}`) | Comm: `${m.total_commission:,.2f}`, Swap: `${m.total_swap:,.2f}`, Fee: `${m.total_fees:,.2f}` |",
             f"| **Net Realized R** | `{m.net_r:+.2f}R` | Based on initial Stop-Loss monetary risk |",
             f"| **Win Rate** | `{m.win_rate * 100:.1f}%` | {m.winning_trades} Wins / {m.losing_trades} Losses / {m.breakeven_trades} BE |",
             f"| **Profit Factor** | `{m.profit_factor if m.profit_factor is not None else 'N/A'}` | Ideal benchmark: > 1.50 |",

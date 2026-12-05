@@ -143,6 +143,26 @@ def test_streak_counters():
     assert metrics.worst_losing_streak_loss == 30.0
 
 
+def test_execution_cost_and_fee_drag_metrics():
+    t1 = create_sample_trade(profit=200.0, realized_r=2.0, close_minutes_offset=1)
+    t1.commission = -10.0
+    t1.swap = -5.0
+    t1.fee = -5.0  # net_profit = 180.0
+
+    t2 = create_sample_trade(profit=-80.0, realized_r=-1.0, close_minutes_offset=2)
+    t2.commission = -10.0
+    t2.swap = 0.0
+    t2.fee = 0.0   # net_profit = -90.0
+
+    metrics = PerformanceAnalyzer.analyze([t1, t2], min_sample_size=2)
+    assert metrics.total_commission == -20.0
+    assert metrics.total_swap == -5.0
+    assert metrics.total_fees == -5.0
+    assert metrics.total_execution_costs == -30.0
+    # gross_profit = 180.0, total_execution_costs = -30.0 -> 30 / 180 * 100 = 16.67%
+    assert metrics.cost_drag_pct == 16.67
+
+
 def test_outlier_dependence_metrics():
     trades = [
         create_sample_trade(profit=100.0, realized_r=2.0, close_minutes_offset=1),

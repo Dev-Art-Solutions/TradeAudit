@@ -27,6 +27,11 @@ class PerformanceMetrics:
     net_profit: float = 0.0
     gross_profit: float = 0.0
     gross_loss: float = 0.0
+    total_commission: float = 0.0
+    total_swap: float = 0.0
+    total_fees: float = 0.0
+    total_execution_costs: float = 0.0
+    cost_drag_pct: Optional[float] = None
     profit_factor: Optional[float] = None
     net_r: float = 0.0
     trades_with_r: int = 0
