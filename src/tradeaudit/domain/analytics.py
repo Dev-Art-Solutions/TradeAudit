@@ -42,6 +42,9 @@ class PerformanceMetrics:
     avg_r: float = 0.0
     payoff_ratio: Optional[float] = None
     breakeven_win_rate: Optional[float] = None
+    avg_planned_rr: Optional[float] = None
+    winner_rr_capture_pct: Optional[float] = None
+    trades_with_planned_rr: int = 0
     avg_risk_percentage: float = 0.0
     expectancy_r: float = 0.0
     expectancy_monetary: float = 0.0

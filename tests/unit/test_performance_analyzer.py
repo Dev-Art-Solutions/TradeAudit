@@ -143,6 +143,23 @@ def test_streak_counters():
     assert metrics.worst_losing_streak_loss == 30.0
 
 
+def test_planned_rr_and_winner_capture_efficiency():
+    t1 = create_sample_trade(profit=150.0, realized_r=1.5, close_minutes_offset=1)
+    t1.planned_rr = 2.0  # captured 1.5 / 2.0 = 75%
+
+    t2 = create_sample_trade(profit=300.0, realized_r=3.0, close_minutes_offset=2)
+    t2.planned_rr = 3.0  # captured 3.0 / 3.0 = 100%
+
+    t3 = create_sample_trade(profit=-100.0, realized_r=-1.0, close_minutes_offset=3)
+    t3.planned_rr = 4.0  # loser; included in avg_planned_rr, excluded from winner capture
+
+    metrics = PerformanceAnalyzer.analyze([t1, t2, t3], min_sample_size=3)
+    assert metrics.trades_with_planned_rr == 3
+    assert metrics.avg_planned_rr == 3.0
+    # winners sum realized_r = 4.5, sum planned_rr = 5.0 -> 90.0%
+    assert metrics.winner_rr_capture_pct == 90.0
+
+
 def test_execution_cost_and_fee_drag_metrics():
     t1 = create_sample_trade(profit=200.0, realized_r=2.0, close_minutes_offset=1)
     t1.commission = -10.0

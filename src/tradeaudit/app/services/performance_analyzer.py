@@ -111,6 +111,27 @@ class PerformanceAnalyzer:
         else:
             expectancy_r = 0.0
 
+        # Planned R:R and Winner Target Capture Efficiency
+        planned_rr_trades = [
+            t for t in closed_trades
+            if t.planned_rr is not None and t.planned_rr > 0
+        ]
+        trades_with_planned_rr = len(planned_rr_trades)
+        avg_planned_rr: Optional[float] = (
+            round(sum(t.planned_rr for t in planned_rr_trades if t.planned_rr is not None) / trades_with_planned_rr, 2)
+            if trades_with_planned_rr > 0 else None
+        )
+        winner_capture_trades = [
+            t for t in winning_trades
+            if t.planned_rr is not None and t.planned_rr > 0 and t.realized_r is not None
+        ]
+        winner_rr_capture_pct: Optional[float] = None
+        if winner_capture_trades:
+            sum_planned = sum(t.planned_rr for t in winner_capture_trades if t.planned_rr is not None)
+            sum_realized = sum(t.realized_r for t in winner_capture_trades if t.realized_r is not None)
+            if sum_planned > 0:
+                winner_rr_capture_pct = round((sum_realized / sum_planned) * 100.0, 1)
+
         # Cumulative and Drawdown series
         cumulative_monetary_series: List[float] = []
         cumulative_r_series: List[float] = []
@@ -285,6 +306,9 @@ class PerformanceAnalyzer:
             avg_r=avg_r,
             payoff_ratio=payoff_ratio,
             breakeven_win_rate=breakeven_win_rate,
+            avg_planned_rr=avg_planned_rr,
+            winner_rr_capture_pct=winner_rr_capture_pct,
+            trades_with_planned_rr=trades_with_planned_rr,
             avg_risk_percentage=avg_risk_percentage,
             expectancy_r=expectancy_r,
             expectancy_monetary=expectancy_monetary,

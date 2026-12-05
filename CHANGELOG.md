@@ -4,6 +4,8 @@
 
 ### Added
 
+- Planned R:R & Winner Target Capture Efficiency (`avg_planned_rr`, `winner_rr_capture_pct`, `trades_with_planned_rr`) in `PerformanceAnalyzer`, the Dashboard `Avg Win / Loss & Payout` card, and the generated Audit Report core KPI table, measuring whether winning trades capture their full planned Take-Profit targets or are closed early.
+
 - Execution Cost & Fee Drag analytics (`total_commission`, `total_swap`, `total_fees`, `total_execution_costs`, `cost_drag_pct`) in `PerformanceAnalyzer`, the Dashboard `Net Profit` KPI card, and the generated Audit Report core KPI table, quantifying how much gross winning profit is consumed by broker commissions, swaps, and fees.
 
 - Outlier dependence diagnostics (`best_trade_profit_share` and `net_profit_ex_best`) in `PerformanceAnalyzer`, the Dashboard "Streaks & Extremes" card, and the generated Audit Report core KPI table, showing what share of gross profit comes from the single best trade and what net profit remains without it.

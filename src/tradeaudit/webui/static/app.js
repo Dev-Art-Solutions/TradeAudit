@@ -444,6 +444,7 @@ async function viewDashboard() {
       <div class="card"><div class="card-title">Avg Win / Loss & Payout</div>
         <div class="kpi-value win" style="display:inline">${fmtNum(m.avg_win_r, 3)} R</div> / <div class="kpi-value loss" style="display:inline">${fmtNum(m.avg_loss_r, 3)} R</div>
         <div class="kpi-sub" style="margin-top:8px">Payout Ratio: <b>${adv && adv.win_loss_payout_ratio !== null ? adv.win_loss_payout_ratio + ":1" : "N/A"}</b></div>
+        <div class="kpi-sub" id="planned-rr-capture" style="margin-top:4px">Planned R:R: <b>${m.avg_planned_rr !== null && m.avg_planned_rr !== undefined ? fmtNum(m.avg_planned_rr, 2) + ":1" : "—"}</b> · Win Capture: <b>${m.winner_rr_capture_pct !== null && m.winner_rr_capture_pct !== undefined ? fmtNum(m.winner_rr_capture_pct, 1) + "%" : "—"}</b></div>
         <div class="kpi-sub" style="margin-top:4px">Longs: ${adv ? adv.long_trades_count : 0} (${adv && adv.long_win_rate !== null ? Math.round(adv.long_win_rate * 100) + "% W" : "—"}) · Shorts: ${adv ? adv.short_trades_count : 0} (${adv && adv.short_win_rate !== null ? Math.round(adv.short_win_rate * 100) + "% W" : "—"})</div>
       </div>
       <div class="card"><div class="card-title">Streaks & Extremes</div>
