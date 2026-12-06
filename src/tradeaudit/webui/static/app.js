@@ -4857,6 +4857,8 @@ function renderRiskAdjustedRatiosCard(q) {
   const skew = q.skewness_r;
   const kurt = q.excess_kurtosis_r;
   const tail = q.tail_ratio_r;
+  const kRatio = q.k_ratio;
+  const eqR2 = q.equity_r_squared;
 
   const edgeQuality = (sharpe !== null && sharpe >= 0.20)
     ? { tag: "⭐ Institutional Edge", cls: "win" }
@@ -4937,7 +4939,14 @@ function renderRiskAdjustedRatiosCard(q) {
           <div class="kpi-sub">Peter Martin drawdown ulcer severity tier</div>
         </div>
       </div>
-      <div class="grid grid-4 quant-ratios-grid" style="margin-top:12px;border-top:1px solid var(--border-subtle);padding-top:12px">
+      <div class="grid grid-5 quant-ratios-grid" style="margin-top:12px;border-top:1px solid var(--border-subtle);padding-top:12px">
+        <div class="kpi">
+          <div class="kpi-label">K-Ratio (Consistency)</div>
+          <div class="kpi-value ${kRatio !== null && kRatio !== undefined && kRatio > 0 ? 'win' : (kRatio !== null && kRatio !== undefined && kRatio < 0 ? 'loss' : '')}">
+            ${kRatio !== null && kRatio !== undefined ? fmtNum(kRatio, 2) : '—'}
+          </div>
+          <div class="kpi-sub">Equity R²: <b>${eqR2 !== null && eqR2 !== undefined ? fmtNum(eqR2, 3) : '—'}</b></div>
+        </div>
         <div class="kpi">
           <div class="kpi-label">Tail Ratio</div>
           <div class="kpi-value ${tail !== null && tail !== undefined && tail >= 1 ? 'win' : (tail !== null && tail !== undefined ? 'loss' : '')}">

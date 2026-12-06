@@ -4,6 +4,9 @@
 
 ### Added
 
+- Lars Kestner K-Ratio (`k_ratio`) and Equity Curve Linearity (`equity_r_squared`) in `QuantResearchAnalyzer`, the Quant & Risk ratios card (`#quant`), and the generated Audit Report quant table, quantifying how smoothly and consistently the cumulative R equity curve compounds over time.
+
+
 - Planned R:R & Winner Target Capture Efficiency (`avg_planned_rr`, `winner_rr_capture_pct`, `trades_with_planned_rr`) in `PerformanceAnalyzer`, the Dashboard `Avg Win / Loss & Payout` card, and the generated Audit Report core KPI table, measuring whether winning trades capture their full planned Take-Profit targets or are closed early.
 
 - Execution Cost & Fee Drag analytics (`total_commission`, `total_swap`, `total_fees`, `total_execution_costs`, `cost_drag_pct`) in `PerformanceAnalyzer`, the Dashboard `Net Profit` KPI card, and the generated Audit Report core KPI table, quantifying how much gross winning profit is consumed by broker commissions, swaps, and fees.

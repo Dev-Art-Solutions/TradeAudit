@@ -247,6 +247,8 @@ class QuantResearchResult:
     skewness_r: Optional[float] = None
     excess_kurtosis_r: Optional[float] = None
     tail_ratio_r: Optional[float] = None
+    k_ratio: Optional[float] = None
+    equity_r_squared: Optional[float] = None
     ruin_matrix: Optional[RiskOfRuinMatrix] = None
 
 

@@ -702,6 +702,8 @@ class QuantResearchAnalyzer:
         skewness_r = None
         excess_kurtosis_r = None
         tail_ratio_r = None
+        k_ratio = None
+        equity_r_squared = None
 
         if closed_with_r:
             r_vals = sorted([float(t.realized_r) for t in closed_with_r])
@@ -789,6 +791,30 @@ class QuantResearchAnalyzer:
                         m4 = sum((r - mean_r) ** 4 for r in r_vals_chron) / n_r
                         excess_kurtosis_r = round(m4 / (m2 ** 2) - 3.0, 3)
 
+            # Equity Curve Consistency: K-Ratio & R^2 Linearity
+            if n_r >= 5:
+                cum_r_curve: List[float] = []
+                running_r = 0.0
+                for r in r_vals_chron:
+                    running_r += r
+                    cum_r_curve.append(running_r)
+                x_mean = (n_r + 1) / 2.0
+                y_mean = sum(cum_r_curve) / n_r
+                s_xx = sum((i - x_mean) ** 2 for i in range(1, n_r + 1))
+                s_xy = sum((i - x_mean) * (y - y_mean) for i, y in enumerate(cum_r_curve, start=1))
+                s_yy = sum((y - y_mean) ** 2 for y in cum_r_curve)
+                if s_xx > 1e-12:
+                    slope = s_xy / s_xx
+                    intercept = y_mean - slope * x_mean
+                    ssr = sum((y - (intercept + slope * i)) ** 2 for i, y in enumerate(cum_r_curve, start=1))
+                    equity_r_squared = (
+                        round(max(0.0, min(1.0, 1.0 - (ssr / s_yy))), 3)
+                        if s_yy > 1e-12 else 0.0
+                    )
+                    se_slope = math.sqrt((ssr / (n_r - 2)) / s_xx) if n_r > 2 else 0.0
+                    if se_slope > 1e-12:
+                        k_ratio = round(slope / (se_slope * math.sqrt(n_r)), 3)
+
             # Kelly Criterion & Half-Kelly
             pos_r = [r for r in r_vals_chron if r > 0]
             if pos_r and neg_r:
@@ -833,6 +859,8 @@ class QuantResearchAnalyzer:
             skewness_r=skewness_r,
             excess_kurtosis_r=excess_kurtosis_r,
             tail_ratio_r=tail_ratio_r,
+            k_ratio=k_ratio,
+            equity_r_squared=equity_r_squared,
             ruin_matrix=ruin_matrix
         )
 

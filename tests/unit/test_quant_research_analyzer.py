@@ -236,6 +236,10 @@ def test_quant_research_risk_adjusted_ratios_and_kelly(analyzer, sample_winning_
     assert winning_master.skewness_r is not None
     assert winning_master.skewness_r < 0.0  # 60% at +2R, 40% at -1R -> left-skewed
     assert winning_master.excess_kurtosis_r is not None
+    assert winning_master.k_ratio is not None
+    assert winning_master.k_ratio > 1.0
+    assert winning_master.equity_r_squared is not None
+    assert winning_master.equity_r_squared > 0.85
 
     losing_master = analyzer.analyze_quant_research(
         sample_losing_trades,
@@ -249,6 +253,8 @@ def test_quant_research_risk_adjusted_ratios_and_kelly(analyzer, sample_winning_
     assert losing_master.gain_to_pain_ratio <= 0.0
     assert losing_master.kelly_criterion_pct == 0.0
     assert losing_master.half_kelly_pct == 0.0
+    assert losing_master.k_ratio is not None
+    assert losing_master.k_ratio < -1.0
 
 
 def test_quant_research_risk_of_ruin_matrix(analyzer, sample_winning_trades, sample_losing_trades):
