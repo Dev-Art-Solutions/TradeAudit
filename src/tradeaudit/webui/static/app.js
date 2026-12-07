@@ -454,6 +454,7 @@ async function viewDashboard() {
         <div class="kpi-sub">Largest Loss: <b class="loss">${fmtNum(adv ? adv.largest_loss : 0)}</b></div>
         <div class="kpi-sub" id="worst-losing-streak">Worst Losing Streak: <b class="loss">-${fmtNum(m.worst_losing_streak_loss || 0)}</b> (${fmtNum(m.worst_losing_streak_r || 0, 2)} R)</div>
         <div class="kpi-sub" id="outlier-dependence">Best Trade Share: <b>${m.best_trade_profit_share !== null && m.best_trade_profit_share !== undefined ? fmtNum(m.best_trade_profit_share, 1) + '%' : '—'}</b> of gross profit · Net ex-best: <b class="${m.net_profit_ex_best !== null && m.net_profit_ex_best !== undefined && m.net_profit_ex_best < 0 ? 'loss' : ''}">${m.net_profit_ex_best !== null && m.net_profit_ex_best !== undefined ? fmtNum(m.net_profit_ex_best) : '—'}</b></div>
+        <div class="kpi-sub" id="daily-consistency">Days: <b>${m.trading_days_count || 0}</b> (${m.profitable_days_pct !== null && m.profitable_days_pct !== undefined ? fmtNum(m.profitable_days_pct, 1) + '% green' : '—'}) · Best Day Share: <b class="${m.best_day_profit_share !== null && m.best_day_profit_share !== undefined && m.best_day_profit_share > 40 ? 'warn' : ''}">${m.best_day_profit_share !== null && m.best_day_profit_share !== undefined ? fmtNum(m.best_day_profit_share, 1) + '%' : '—'}</b></div>
       </div>
     </div>
     <section class="card calendar-card" id="trading-calendar-section" aria-labelledby="calendar-heading">

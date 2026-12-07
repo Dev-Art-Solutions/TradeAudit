@@ -262,6 +262,7 @@ filters_applied:
             f"| **Worst Losing Streak Cost** | `-{m.worst_losing_streak_loss:,.2f}` / `-{m.worst_losing_streak_r:.2f}R` | Largest cumulative loss across one consecutive losing streak |",
             f"| **Best Trade Share of Gross Profit** | `{f'{m.best_trade_profit_share:.1f}%' if m.best_trade_profit_share is not None else 'N/A'}` | Outlier dependence: share of all winnings from the single best trade |",
             f"| **Net Profit Excluding Best Trade** | `{f'{m.net_profit_ex_best:,.2f}' if m.net_profit_ex_best is not None else 'N/A'}` | Edge robustness check without the luckiest trade |",
+            f"| **Daily Consistency (Prop Rule)** | `{m.trading_days_count} days` (`{f'{m.profitable_days_pct:.1f}%' if m.profitable_days_pct is not None else 'N/A'}` green) | Best Day Share: `{f'{m.best_day_profit_share:.1f}%' if m.best_day_profit_share is not None else 'N/A'}` of Net Profit |",
         ]
         if quality:
             lines.append(f"| **Audit Data Quality** | `{quality.score}/100 ({quality.grade})` | {quality.summary} |")

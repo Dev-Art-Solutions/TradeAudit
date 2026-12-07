@@ -4,6 +4,9 @@
 
 ### Added
 
+- Daily Consistency & Prop Firm Profit Concentration metrics (`trading_days_count`, `profitable_days_pct`, `best_day_profit_share`) in `PerformanceAnalyzer`, the Dashboard `Streaks & Extremes` card, and the generated Audit Report core KPI table, tracking active trading days, green-day win rate, and single-day profit concentration against prop firm consistency rules.
+
+
 - Lars Kestner K-Ratio (`k_ratio`) and Equity Curve Linearity (`equity_r_squared`) in `QuantResearchAnalyzer`, the Quant & Risk ratios card (`#quant`), and the generated Audit Report quant table, quantifying how smoothly and consistently the cumulative R equity curve compounds over time.
 
 

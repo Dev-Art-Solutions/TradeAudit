@@ -28,6 +28,7 @@ def test_seeded_dashboard_has_portfolio_snapshot_and_accessible_nav(page, live_s
     assert page.is_visible("#outlier-dependence")
     assert page.is_visible("#net-execution-costs")
     assert page.is_visible("#planned-rr-capture")
+    assert page.is_visible("#daily-consistency")
     assert page.get_attribute('.quality-row:first-child [role="progressbar"]', "aria-valuemax") == "100"
     assert page.is_visible(".evidence-strip")
     assert page.is_enabled("#btn-export-snapshot")

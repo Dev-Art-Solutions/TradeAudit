@@ -83,6 +83,23 @@ class PerformanceAnalyzer:
             best_trade_profit_share = round(best_profit / gross_profit * 100.0, 2)
             net_profit_ex_best = round(net_profit - best_profit, 2)
 
+        # Daily consistency & Prop Firm concentration metrics
+        daily_pnl_map: dict = {}
+        for t in closed_trades:
+            dt_ref = t.close_time or t.open_time
+            if dt_ref is not None:
+                d_key = dt_ref.date()
+                daily_pnl_map[d_key] = daily_pnl_map.get(d_key, 0.0) + t.net_profit
+        trading_days_count = len(daily_pnl_map)
+        profitable_days_pct: Optional[float] = None
+        best_day_profit_share: Optional[float] = None
+        if trading_days_count > 0:
+            profitable_days = sum(1 for v in daily_pnl_map.values() if v > 0)
+            profitable_days_pct = round((profitable_days / trading_days_count) * 100.0, 1)
+            max_day_pnl = max(daily_pnl_map.values())
+            if net_profit > 0 and max_day_pnl > 0:
+                best_day_profit_share = round((max_day_pnl / net_profit) * 100.0, 1)
+
         payoff_ratio: Optional[float] = None
         breakeven_win_rate: Optional[float] = None
         if avg_loss_monetary > 0:
@@ -314,6 +331,9 @@ class PerformanceAnalyzer:
             expectancy_monetary=expectancy_monetary,
             best_trade_profit_share=best_trade_profit_share,
             net_profit_ex_best=net_profit_ex_best,
+            trading_days_count=trading_days_count,
+            profitable_days_pct=profitable_days_pct,
+            best_day_profit_share=best_day_profit_share,
             max_drawdown_r=round(max_drawdown_r, 4),
             max_drawdown_monetary=round(max_drawdown_monetary, 2),
             recovery_factor=(

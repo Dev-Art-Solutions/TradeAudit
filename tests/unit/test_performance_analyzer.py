@@ -143,6 +143,19 @@ def test_streak_counters():
     assert metrics.worst_losing_streak_loss == 30.0
 
 
+def test_daily_consistency_and_prop_firm_concentration():
+    # Day 1: +300, Day 2: +100, Day 3: -100 -> Net = 300, 3 trading days, 2 green (66.7%), best day = 300/300 = 100.0%
+    t1 = create_sample_trade(profit=200.0, realized_r=2.0, close_minutes_offset=10)
+    t2 = create_sample_trade(profit=100.0, realized_r=1.0, close_minutes_offset=20)
+    t3 = create_sample_trade(profit=100.0, realized_r=1.0, close_minutes_offset=1440 + 10)
+    t4 = create_sample_trade(profit=-100.0, realized_r=-1.0, close_minutes_offset=2880 + 10)
+
+    metrics = PerformanceAnalyzer.analyze([t1, t2, t3, t4], min_sample_size=4)
+    assert metrics.trading_days_count == 3
+    assert metrics.profitable_days_pct == 66.7
+    assert metrics.best_day_profit_share == 100.0
+
+
 def test_planned_rr_and_winner_capture_efficiency():
     t1 = create_sample_trade(profit=150.0, realized_r=1.5, close_minutes_offset=1)
     t1.planned_rr = 2.0  # captured 1.5 / 2.0 = 75%
