@@ -436,6 +436,9 @@ async function viewDashboard() {
         <div class="kpi-value loss">${fmtNum(m.max_drawdown_r, 2)} R</div>
         <div class="kpi-sub">${fmtNum(m.max_drawdown_monetary)} monetary</div>
         <div class="kpi-sub" style="margin-top:8px">Max DD Horizon: <b>${m.max_drawdown_duration_trades || 0} trades</b> · ${m.max_drawdown_duration_days !== undefined ? m.max_drawdown_duration_days + 'd' : '—'}</div>
+        <div class="kpi-sub" id="sl-risk-discipline" style="margin-top:4px">SL Protected: <b class="${m.sl_protection_rate !== null && m.sl_protection_rate !== undefined && m.sl_protection_rate < 90 ? 'warn' : ''}">${m.sl_protection_rate !== null && m.sl_protection_rate !== undefined ? fmtNum(m.sl_protection_rate, 1) + '%' : '—'}</b> · Oversized (&lt;-1.25R): <b class="${(m.oversized_losses_count || 0) > 0 ? 'loss' : ''}">${m.oversized_losses_count || 0}</b></div>
+        <div class="kpi-sub" id="sl-risk-discipline" style="margin-top:4px">SL Protected: <b class="${m.sl_protection_rate !== null && m.sl_protection_rate !== undefined && m.sl_protection_rate < 90 ? 'warn' : ''}">${m.sl_protection_rate !== null && m.sl_protection_rate !== undefined ? fmtNum(m.sl_protection_rate, 1) + '%' : '—'}</b> · Oversized (&lt;-1.25R): <b class="${(m.oversized_losses_count || 0) > 0 ? 'loss' : ''}">${m.oversized_losses_count || 0}</b></div>
+        <div class="kpi-sub" id="sl-discipline" style="margin-top:4px">SL Protection: <b class="${(m.sl_protection_rate || 0) < 90 ? 'warn' : 'win'}">${fmtNum(m.sl_protection_rate || 0, 1)}%</b> · Oversized (&lt;-1.25R): <b class="${(m.oversized_losses_count || 0) > 0 ? 'loss' : ''}">${m.oversized_losses_count || 0}</b></div>
       </div>
       <div class="card"><div class="card-title">Recovery & Calmar</div>
         <div class="kpi-value">${m.recovery_factor === null ? "N/A" : fmtNum(m.recovery_factor, 2)}</div>

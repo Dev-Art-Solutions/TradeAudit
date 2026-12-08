@@ -263,6 +263,9 @@ filters_applied:
             f"| **Best Trade Share of Gross Profit** | `{f'{m.best_trade_profit_share:.1f}%' if m.best_trade_profit_share is not None else 'N/A'}` | Outlier dependence: share of all winnings from the single best trade |",
             f"| **Net Profit Excluding Best Trade** | `{f'{m.net_profit_ex_best:,.2f}' if m.net_profit_ex_best is not None else 'N/A'}` | Edge robustness check without the luckiest trade |",
             f"| **Daily Consistency (Prop Rule)** | `{m.trading_days_count} days` (`{f'{m.profitable_days_pct:.1f}%' if m.profitable_days_pct is not None else 'N/A'}` green) | Best Day Share: `{f'{m.best_day_profit_share:.1f}%' if m.best_day_profit_share is not None else 'N/A'}` of Net Profit |",
+            f"| **SL Protection & Tail Breaches** | `{f'{m.sl_protection_rate:.1f}%' if m.sl_protection_rate is not None else 'N/A'}` (`{m.unprotected_trades_count}` no-SL) | Oversized losses (<-1.25R): `{m.oversized_losses_count}` (`-${m.oversized_losses_cost:,.2f}`) |",
+            f"| **SL Protection & Tail Breaches** | `{f'{m.sl_protection_rate:.1f}%' if m.sl_protection_rate is not None else 'N/A'}` (`{m.unprotected_trades_count}` no-SL) | Oversized losses (<-1.25R): `{m.oversized_losses_count}` (`-${m.oversized_losses_cost:,.2f}`) |",
+            f"| **SL Protection & Oversized Losses** | `{m.sl_protection_rate:.1f}%` SL (`{m.unprotected_trades_count}` naked) | `{m.oversized_losses_count}` losses < -1.25R (`-${m.oversized_losses_cost:,.2f}`) |",
         ]
         if quality:
             lines.append(f"| **Audit Data Quality** | `{quality.score}/100 ({quality.grade})` | {quality.summary} |")

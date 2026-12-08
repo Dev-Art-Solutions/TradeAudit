@@ -276,12 +276,34 @@ class PerformanceAnalyzer:
                 sqn = round(math.sqrt(len(r_list)) * (1.0 if mean_r > 0 else -1.0), 2)
                 sqn_rating = "Good" if mean_r > 0 else "Poor"
 
-        # Risk Percentage
+        # Risk Percentage & Stop-Loss Protection / Oversized Loss Tail Breaches
         trades_with_risk = [t for t in closed_trades if t.risk_percentage is not None]
         avg_risk_percentage = (
             round(sum(t.risk_percentage for t in trades_with_risk) / len(trades_with_risk), 2)
             if trades_with_risk else 0.0
         )
+        sl_protected_count = sum(
+            1 for t in closed_trades if t.initial_sl is not None and t.initial_sl > 0
+        )
+        unprotected_trades_count = total_trades - sl_protected_count
+        sl_protection_rate: Optional[float] = round((sl_protected_count / total_trades) * 100.0, 1)
+        oversized_losses = [
+            t for t in losing_trades
+            if t.realized_r is not None and t.realized_r < -1.25
+        ]
+        oversized_losses_count = len(oversized_losses)
+        oversized_losses_cost = round(sum(abs(t.net_profit) for t in oversized_losses), 2)
+
+        # Stop-Loss Protection & Oversized Loss Tail Breach
+        sl_protected_count = sum(1 for t in closed_trades if t.initial_sl is not None and t.initial_sl > 0)
+        unprotected_trades_count = total_trades - sl_protected_count
+        sl_protection_rate = round((sl_protected_count / total_trades) * 100.0, 1) if total_trades > 0 else 0.0
+        oversized_losses = [
+            t for t in losing_trades
+            if t.realized_r is not None and t.realized_r < -1.25
+        ]
+        oversized_losses_count = len(oversized_losses)
+        oversized_losses_cost = round(sum(abs(t.net_profit) for t in oversized_losses), 2)
 
         # Verdict calculation
         if not is_sample_sufficient:
@@ -334,6 +356,10 @@ class PerformanceAnalyzer:
             trading_days_count=trading_days_count,
             profitable_days_pct=profitable_days_pct,
             best_day_profit_share=best_day_profit_share,
+            sl_protection_rate=sl_protection_rate,
+            unprotected_trades_count=unprotected_trades_count,
+            oversized_losses_count=oversized_losses_count,
+            oversized_losses_cost=oversized_losses_cost,
             max_drawdown_r=round(max_drawdown_r, 4),
             max_drawdown_monetary=round(max_drawdown_monetary, 2),
             recovery_factor=(

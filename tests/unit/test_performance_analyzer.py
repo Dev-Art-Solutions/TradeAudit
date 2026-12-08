@@ -143,6 +143,66 @@ def test_streak_counters():
     assert metrics.worst_losing_streak_loss == 30.0
 
 
+def test_sl_protection_and_oversized_losses():
+    t1 = create_sample_trade(profit=100.0, realized_r=1.0, close_minutes_offset=1)
+    t1.initial_sl = 1.0950
+
+    t2 = create_sample_trade(profit=-200.0, realized_r=-2.0, close_minutes_offset=2)
+    t2.initial_sl = 1.0950  # oversized loss (< -1.25R)
+
+    t3 = create_sample_trade(profit=-100.0, realized_r=-1.0, close_minutes_offset=3)
+    t3.initial_sl = None  # unprotected trade
+
+    t4 = create_sample_trade(profit=-150.0, realized_r=-1.5, close_minutes_offset=4)
+    t4.initial_sl = 1.0950  # oversized loss (< -1.25R)
+
+    metrics = PerformanceAnalyzer.analyze([t1, t2, t3, t4], min_sample_size=4)
+    assert metrics.sl_protection_rate == 75.0
+    assert metrics.unprotected_trades_count == 1
+    assert metrics.oversized_losses_count == 2
+    assert metrics.oversized_losses_cost == 350.0
+
+
+def test_sl_protection_and_oversized_loss_breaches():
+    t1 = create_sample_trade(profit=100.0, realized_r=1.0, close_minutes_offset=1)
+    t1.initial_sl = 1.0950
+
+    t2 = create_sample_trade(profit=-100.0, realized_r=-1.0, close_minutes_offset=2)
+    t2.initial_sl = 1.0950  # normal -1R loss
+
+    t3 = create_sample_trade(profit=-180.0, realized_r=-1.8, close_minutes_offset=3)
+    t3.initial_sl = 1.0950  # oversized loss (<-1.25R)
+
+    t4 = create_sample_trade(profit=-50.0, realized_r=None, close_minutes_offset=4)
+    t4.initial_sl = None  # unprotected trade
+
+    metrics = PerformanceAnalyzer.analyze([t1, t2, t3, t4], min_sample_size=4)
+    assert metrics.sl_protection_rate == 75.0
+    assert metrics.unprotected_trades_count == 1
+    assert metrics.oversized_losses_count == 1
+    assert metrics.oversized_losses_cost == 180.0
+
+
+def test_sl_protection_and_oversized_loss_breaches():
+    t1 = create_sample_trade(profit=100.0, realized_r=1.0, close_minutes_offset=1)
+    t1.initial_sl = 1.0950
+
+    t2 = create_sample_trade(profit=-100.0, realized_r=-1.0, close_minutes_offset=2)
+    t2.initial_sl = 1.0950  # normal -1R loss
+
+    t3 = create_sample_trade(profit=-180.0, realized_r=-1.8, close_minutes_offset=3)
+    t3.initial_sl = 1.0950  # oversized loss (<-1.25R)
+
+    t4 = create_sample_trade(profit=-50.0, realized_r=None, close_minutes_offset=4)
+    t4.initial_sl = None  # unprotected trade
+
+    metrics = PerformanceAnalyzer.analyze([t1, t2, t3, t4], min_sample_size=4)
+    assert metrics.sl_protection_rate == 75.0
+    assert metrics.unprotected_trades_count == 1
+    assert metrics.oversized_losses_count == 1
+    assert metrics.oversized_losses_cost == 180.0
+
+
 def test_daily_consistency_and_prop_firm_concentration():
     # Day 1: +300, Day 2: +100, Day 3: -100 -> Net = 300, 3 trading days, 2 green (66.7%), best day = 300/300 = 100.0%
     t1 = create_sample_trade(profit=200.0, realized_r=2.0, close_minutes_offset=10)

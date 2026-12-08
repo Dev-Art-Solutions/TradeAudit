@@ -4,6 +4,15 @@
 
 ### Added
 
+- Stop-Loss Protection & Oversized Loss Tail Breach metrics (`sl_protection_rate`, `unprotected_trades_count`, `oversized_losses_count`, `oversized_losses_cost`) in `PerformanceAnalyzer`, the Dashboard `Max Drawdown` card, and the generated Audit Report core KPI table, exposing naked/unprotected positions and losses that exceed -1.25R planned risk.
+
+
+- Stop-Loss Protection & Oversized Loss Tail Breach metrics (`sl_protection_rate`, `unprotected_trades_count`, `oversized_losses_count`, `oversized_losses_cost`) in `PerformanceAnalyzer`, the Dashboard `Max Drawdown` card, and the generated Audit Report core KPI table, exposing naked/unprotected positions and losses that exceed -1.25R planned risk.
+
+
+- Stop-Loss Protection & Loss Tail Discipline metrics (`sl_protection_rate`, `unprotected_trades_count`, `oversized_losses_count`, `oversized_losses_cost`) in `PerformanceAnalyzer`, the Dashboard `Max Drawdown` card, and the generated Audit Report core KPI table, exposing unprotected trades and losses exceeding `-1.25R`.
+
+
 - Daily Consistency & Prop Firm Profit Concentration metrics (`trading_days_count`, `profitable_days_pct`, `best_day_profit_share`) in `PerformanceAnalyzer`, the Dashboard `Streaks & Extremes` card, and the generated Audit Report core KPI table, tracking active trading days, green-day win rate, and single-day profit concentration against prop firm consistency rules.
 
 

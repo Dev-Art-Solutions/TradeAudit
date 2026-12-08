@@ -53,6 +53,14 @@ class PerformanceMetrics:
     trading_days_count: int = 0
     profitable_days_pct: Optional[float] = None
     best_day_profit_share: Optional[float] = None
+    sl_protection_rate: Optional[float] = None
+    unprotected_trades_count: int = 0
+    oversized_losses_count: int = 0
+    oversized_losses_cost: float = 0.0
+    sl_protection_rate: float = 0.0
+    unprotected_trades_count: int = 0
+    oversized_losses_count: int = 0
+    oversized_losses_cost: float = 0.0
     max_drawdown_r: float = 0.0
     max_drawdown_monetary: float = 0.0
     max_drawdown_duration_trades: int = 0
