@@ -2917,10 +2917,11 @@ async function viewStrategyVsTrader() {
     <!-- Cohort Comparison Strip: Compliant vs Deviation vs Emotional -->
     <div class="card" style="margin-top: 16px;">
       <div class="card-title">Execution Cohort Deep-Dive</div>
-      <div class="card-sub" style="margin-bottom: 12px;">Contrasting strategy rules against manual overrides and emotional trades</div>
+      <div class="card-sub" style="margin-bottom: 12px;">Contrasting strategy rules against manual overrides and emotional trades · Emotional Rate: <b>${fmtNum(c.emotional_trade_rate || 0, 1)}%</b>${c.calm_vs_emotional_expectancy_gap_r !== null && c.calm_vs_emotional_expectancy_gap_r !== undefined ? ` · Calm vs Emotional Gap: <b class="${c.calm_vs_emotional_expectancy_gap_r >= 0 ? 'win' : 'loss'}">${c.calm_vs_emotional_expectancy_gap_r >= 0 ? '+' : ''}${fmtNum(c.calm_vs_emotional_expectancy_gap_r, 2)} R</b>` : ''}</div>
       <div class="svt-cohort-grid">
         ${renderCohortCard("Compliant (Strategy Edge)", c.compliant_performance, "cohort-compliant", "Rules followed 100%")}
         ${renderCohortCard("Deviation (Discipline Leaks)", c.deviation_performance, "cohort-deviation", "Manual overrides & partial setups")}
+        ${renderCohortCard("Calm (Disciplined Mindset)", c.calm_performance, "cohort-calm", "No tilt or behavioral flags")}
         ${renderCohortCard("Emotional (Psychology Drag)", c.emotional_performance, "cohort-emotional", "FOMO, Revenge, Fear or Greed tags")}
       </div>
     </div>

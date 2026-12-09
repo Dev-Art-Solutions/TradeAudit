@@ -19,6 +19,9 @@ def test_empty_trades_list():
     assert comparison.deviation_cost_r == 0.0
     assert comparison.rule_adherence_rate == 0.0
     assert comparison.bad_loss_drag_pct == 0.0
+    assert comparison.calm_performance.total_trades == 0
+    assert comparison.emotional_trade_rate == 0.0
+    assert comparison.calm_vs_emotional_expectancy_gap_r is None
 
 
 def test_strategy_vs_trader_comparison_subsets():
@@ -100,6 +103,11 @@ def test_strategy_vs_trader_comparison_subsets():
     assert comparison.rule_adherence_rate == 50.0
     assert comparison.bad_loss_drag_pct == 66.7
 
+    # Calm (Trades 1, 2, 4 -> avg R = (2 - 1 + 1)/3 = 0.6667) vs Emotional (Trade 3 -> -2.0)
+    assert comparison.calm_performance.total_trades == 3
+    assert comparison.emotional_trade_rate == 25.0
+    assert comparison.calm_vs_emotional_expectancy_gap_r == 2.6667
+
 
 
 def test_high_discipline_verdict():
@@ -141,6 +149,9 @@ def test_no_strategy_assigned_does_not_fabricate_deviation_cost():
     assert comparison.deviation_cost_r == 0.0
     assert comparison.rule_adherence_rate == 0.0
     assert comparison.bad_loss_drag_pct == 0.0
+    assert comparison.calm_performance.total_trades == 2
+    assert comparison.emotional_trade_rate == 0.0
+    assert comparison.calm_vs_emotional_expectancy_gap_r is None
     assert comparison.deviation_cost_monetary == 0.0
     assert comparison.quality_verdict == "NO_STRATEGY_ASSIGNED"
 

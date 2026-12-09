@@ -115,6 +115,7 @@ class StrategyVsTraderComparison:
     compliant_performance: PerformanceMetrics = field(default_factory=PerformanceMetrics)
     deviation_performance: PerformanceMetrics = field(default_factory=PerformanceMetrics)
     emotional_performance: PerformanceMetrics = field(default_factory=PerformanceMetrics)
+    calm_performance: PerformanceMetrics = field(default_factory=PerformanceMetrics)
     four_quadrants: FourQuadrantCounts = field(default_factory=FourQuadrantCounts)
     deviation_cost_r: float = 0.0
     deviation_cost_monetary: float = 0.0
@@ -128,6 +129,8 @@ class StrategyVsTraderComparison:
     discipline_alpha_monetary: float = 0.0
     rule_adherence_rate: float = 0.0
     bad_loss_drag_pct: float = 0.0
+    emotional_trade_rate: float = 0.0
+    calm_vs_emotional_expectancy_gap_r: Optional[float] = None
 
 
 @dataclass

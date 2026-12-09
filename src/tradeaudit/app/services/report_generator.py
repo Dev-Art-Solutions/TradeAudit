@@ -279,6 +279,7 @@ filters_applied:
         comp = c.compliant_performance
         dev = c.deviation_performance
         emo = c.emotional_performance
+        calm = c.calm_performance
 
         verdict_descriptions = {
             "HIGH_DISCIPLINE": "✅ **High Discipline**: Deviations are minimal and do not hurt overall profitability.",
@@ -296,7 +297,7 @@ filters_applied:
             "",
             f"**Execution Diagnostic**: {diag}",
             "",
-            f"> **💸 Cost of Deviations**: `{c.deviation_cost_r:+.2f}R` (`${c.deviation_cost_monetary:+,.2f}`)",
+            f"> **💸 Cost of Deviations**: `{c.deviation_cost_r:+.2f}R` (`${c.deviation_cost_monetary:+,.2f}`) · **Emotional Trade Rate**: `{c.emotional_trade_rate:.1f}%`{f' · **Calm vs Emotional Expectancy Gap**: `{c.calm_vs_emotional_expectancy_gap_r:+.2f}R`' if c.calm_vs_emotional_expectancy_gap_r is not None else ''}",
             "> *(Difference in performance between pure rule compliance and actual realized outcome)*",
             "",
             "| Execution Subset | Trades | Win Rate | Net P/L ($) | Net R | Expectancy (R) | Profit Factor | Max DD (R) |",
@@ -304,6 +305,7 @@ filters_applied:
             f"| **Overall Actual** | {tot.total_trades} | {tot.win_rate*100:.1f}% | ${tot.net_profit:,.2f} | {tot.net_r:+.2f}R | {tot.expectancy_r:+.2f}R | {tot.profit_factor if tot.profit_factor is not None else 'N/A'} | {tot.max_drawdown_r:.2f}R |",
             f"| 🟢 **Compliant Trades** | {comp.total_trades} | {comp.win_rate*100:.1f}% | ${comp.net_profit:,.2f} | {comp.net_r:+.2f}R | {comp.expectancy_r:+.2f}R | {comp.profit_factor if comp.profit_factor is not None else 'N/A'} | {comp.max_drawdown_r:.2f}R |",
             f"| 🔴 **Deviation Trades** | {dev.total_trades} | {dev.win_rate*100:.1f}% | ${dev.net_profit:,.2f} | {dev.net_r:+.2f}R | {dev.expectancy_r:+.2f}R | {dev.profit_factor if dev.profit_factor is not None else 'N/A'} | {dev.max_drawdown_r:.2f}R |",
+            f"| 🧘 **Calm / Non-Emotional** | {calm.total_trades} | {calm.win_rate*100:.1f}% | ${calm.net_profit:,.2f} | {calm.net_r:+.2f}R | {calm.expectancy_r:+.2f}R | {calm.profit_factor if calm.profit_factor is not None else 'N/A'} | {calm.max_drawdown_r:.2f}R |",
             f"| 🧠 **Emotional / Flagged** | {emo.total_trades} | {emo.win_rate*100:.1f}% | ${emo.net_profit:,.2f} | {emo.net_r:+.2f}R | {emo.expectancy_r:+.2f}R | {emo.profit_factor if emo.profit_factor is not None else 'N/A'} | {emo.max_drawdown_r:.2f}R |"
         ]
         return "\n".join(lines)

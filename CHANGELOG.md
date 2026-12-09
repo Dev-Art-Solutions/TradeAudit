@@ -4,6 +4,9 @@
 
 ### Added
 
+- Calm vs. Emotional Mindset Cohort analytics (`calm_performance`, `emotional_trade_rate`, `calm_vs_emotional_expectancy_gap_r`) in `StrategyTraderComparator`, the Strategy vs. Trader Execution Cohort Deep-Dive (`#strategy-vs-trader`), and generated Audit Reports (`_build_strategy_trader_section`), quantifying the exact R-expectancy gap between calm and emotionally flagged executions.
+
+
 - Best / Worst Trading Day P&L & Average Daily P&L (`best_day_profit`, `worst_day_loss`, `avg_daily_pnl`) in `PerformanceAnalyzer`, the Dashboard `Streaks & Extremes` card, and the generated Audit Report core KPI table, complementing Prop Firm daily consistency checks with daily loss limit visibility.
 
 

@@ -41,6 +41,7 @@ class StrategyTraderComparator:
                 compliant_performance=PerformanceMetrics(min_sample_size=min_sample_size),
                 deviation_performance=PerformanceMetrics(min_sample_size=min_sample_size),
                 emotional_performance=PerformanceMetrics(min_sample_size=min_sample_size),
+                calm_performance=PerformanceMetrics(min_sample_size=min_sample_size),
                 four_quadrants=FourQuadrantCounts(),
                 deviation_cost_r=0.0,
                 deviation_cost_monetary=0.0,
@@ -54,6 +55,8 @@ class StrategyTraderComparator:
                 discipline_alpha_monetary=0.0,
                 rule_adherence_rate=0.0,
                 bad_loss_drag_pct=0.0,
+                emotional_trade_rate=0.0,
+                calm_vs_emotional_expectancy_gap_r=None,
             )
 
         # Categorize trade subsets
@@ -67,17 +70,21 @@ class StrategyTraderComparator:
             if t.compliance_status in (ComplianceStatus.DEVIATION.value, ComplianceStatus.PARTIAL.value)
         ]
 
-        emotional_trades = [
-            t for t in closed_trades
-            if (t.emotion_tag and t.emotion_tag != EmotionTag.CALM.value)
-            or t.user_behavior_action == UserBehaviorAction.CONFIRMED.value
-            or len(t.auto_behavior_flags) > 0
-        ]
+        def _is_emotional(t: Trade) -> bool:
+            return bool(
+                (t.emotion_tag and t.emotion_tag != EmotionTag.CALM.value)
+                or t.user_behavior_action == UserBehaviorAction.CONFIRMED.value
+                or len(t.auto_behavior_flags) > 0
+            )
+
+        emotional_trades = [t for t in closed_trades if _is_emotional(t)]
+        calm_trades = [t for t in closed_trades if not _is_emotional(t)]
 
         # Calculate metrics for each subset
         compliant_perf = PerformanceAnalyzer.analyze(compliant_trades, min_sample_size=min_sample_size)
         deviation_perf = PerformanceAnalyzer.analyze(deviation_trades, min_sample_size=min_sample_size)
         emotional_perf = PerformanceAnalyzer.analyze(emotional_trades, min_sample_size=min_sample_size)
+        calm_perf = PerformanceAnalyzer.analyze(calm_trades, min_sample_size=min_sample_size)
 
         # Compute Four Quadrant Statistics
         quadrants = FourQuadrantCounts()
@@ -207,11 +214,19 @@ class StrategyTraderComparator:
         total_gross_loss_abs = abs(total_perf.gross_loss) if total_perf.gross_loss else 0.0
         bad_loss_drag_pct = round((abs(quadrants.bad_losses_profit) / total_gross_loss_abs) * 100.0, 1) if total_gross_loss_abs > 0.0 else 0.0
 
+        emotional_trade_rate = round((len(emotional_trades) / len(closed_trades)) * 100.0, 1)
+        calm_vs_emotional_expectancy_gap_r = (
+            round(calm_perf.expectancy_r - emotional_perf.expectancy_r, 4)
+            if (calm_perf.trades_with_r > 0 and emotional_perf.trades_with_r > 0)
+            else None
+        )
+
         return StrategyVsTraderComparison(
             total_performance=total_perf,
             compliant_performance=compliant_perf,
             deviation_performance=deviation_perf,
             emotional_performance=emotional_perf,
+            calm_performance=calm_perf,
             four_quadrants=quadrants,
             deviation_cost_r=deviation_cost_r,
             deviation_cost_monetary=deviation_cost_monetary,
@@ -225,4 +240,6 @@ class StrategyTraderComparator:
             discipline_alpha_monetary=discipline_alpha_monetary,
             rule_adherence_rate=rule_adherence_rate,
             bad_loss_drag_pct=bad_loss_drag_pct,
+            emotional_trade_rate=emotional_trade_rate,
+            calm_vs_emotional_expectancy_gap_r=calm_vs_emotional_expectancy_gap_r,
         )
