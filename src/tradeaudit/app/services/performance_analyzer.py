@@ -93,10 +93,17 @@ class PerformanceAnalyzer:
         trading_days_count = len(daily_pnl_map)
         profitable_days_pct: Optional[float] = None
         best_day_profit_share: Optional[float] = None
+        best_day_profit: Optional[float] = None
+        worst_day_loss: Optional[float] = None
+        avg_daily_pnl: Optional[float] = None
         if trading_days_count > 0:
             profitable_days = sum(1 for v in daily_pnl_map.values() if v > 0)
             profitable_days_pct = round((profitable_days / trading_days_count) * 100.0, 1)
             max_day_pnl = max(daily_pnl_map.values())
+            min_day_pnl = min(daily_pnl_map.values())
+            best_day_profit = round(max_day_pnl, 2)
+            worst_day_loss = round(min_day_pnl, 2)
+            avg_daily_pnl = round(net_profit / trading_days_count, 2)
             if net_profit > 0 and max_day_pnl > 0:
                 best_day_profit_share = round((max_day_pnl / net_profit) * 100.0, 1)
 
@@ -356,6 +363,9 @@ class PerformanceAnalyzer:
             trading_days_count=trading_days_count,
             profitable_days_pct=profitable_days_pct,
             best_day_profit_share=best_day_profit_share,
+            best_day_profit=best_day_profit,
+            worst_day_loss=worst_day_loss,
+            avg_daily_pnl=avg_daily_pnl,
             sl_protection_rate=sl_protection_rate,
             unprotected_trades_count=unprotected_trades_count,
             oversized_losses_count=oversized_losses_count,

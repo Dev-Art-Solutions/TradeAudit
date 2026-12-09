@@ -214,6 +214,9 @@ def test_daily_consistency_and_prop_firm_concentration():
     assert metrics.trading_days_count == 3
     assert metrics.profitable_days_pct == 66.7
     assert metrics.best_day_profit_share == 100.0
+    assert metrics.best_day_profit == 300.0
+    assert metrics.worst_day_loss == -100.0
+    assert metrics.avg_daily_pnl == 100.0
 
 
 def test_planned_rr_and_winner_capture_efficiency():

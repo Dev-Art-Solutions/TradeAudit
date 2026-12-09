@@ -30,7 +30,7 @@ def test_seeded_dashboard_has_portfolio_snapshot_and_accessible_nav(page, live_s
     assert page.is_visible("#planned-rr-capture")
     assert page.is_visible("#daily-consistency")
     assert page.is_visible("#sl-risk-discipline")
-    assert page.is_visible("#sl-risk-discipline")
+    assert page.is_visible("#daily-extremes")
     assert page.is_visible("#sl-discipline")
     assert page.get_attribute('.quality-row:first-child [role="progressbar"]', "aria-valuemax") == "100"
     assert page.is_visible(".evidence-strip")

@@ -4,6 +4,9 @@
 
 ### Added
 
+- Best / Worst Trading Day P&L & Average Daily P&L (`best_day_profit`, `worst_day_loss`, `avg_daily_pnl`) in `PerformanceAnalyzer`, the Dashboard `Streaks & Extremes` card, and the generated Audit Report core KPI table, complementing Prop Firm daily consistency checks with daily loss limit visibility.
+
+
 - Stop-Loss Protection & Oversized Loss Tail Breach metrics (`sl_protection_rate`, `unprotected_trades_count`, `oversized_losses_count`, `oversized_losses_cost`) in `PerformanceAnalyzer`, the Dashboard `Max Drawdown` card, and the generated Audit Report core KPI table, exposing naked/unprotected positions and losses that exceed -1.25R planned risk.
 
 
