@@ -3368,6 +3368,7 @@ async function viewBreakdowns() {
           <canvas id="hourly-bar-canvas" class="hourly-bar-canvas"></canvas>
         </div>
         ${renderSessionMatrix(b.by_session)}
+        ${breakdownTable("By Calendar Month (YYYY-MM)", b.by_month, "cat-month-card")}
         ${breakdownTable("By Trading Session", b.by_session)}
         ${breakdownTable("By Day of Week", b.by_weekday)}
       </div>

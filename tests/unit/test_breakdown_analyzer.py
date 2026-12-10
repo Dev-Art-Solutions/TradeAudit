@@ -213,3 +213,17 @@ def test_analyze_by_strategy(sample_breakdown_trades):
     assert results["Trend Following"].total_trades == 1
     assert results["London Breakout"].total_trades == 1
     assert results["Unassigned"].total_trades == 2
+
+
+def test_analyze_by_month(sample_breakdown_trades):
+    sample_breakdown_trades[0].close_time = datetime(2024, 1, 10, 12, 0)
+    sample_breakdown_trades[1].close_time = datetime(2024, 1, 20, 12, 0)
+    sample_breakdown_trades[2].close_time = datetime(2024, 2, 5, 12, 0)
+    sample_breakdown_trades[3].close_time = datetime(2024, 2, 18, 12, 0)
+
+    results = BreakdownAnalyzer.analyze_by_month(sample_breakdown_trades)
+    assert list(results.keys()) == ["2024-01", "2024-02"]
+    assert results["2024-01"].total_trades == 2
+    assert results["2024-02"].total_trades == 2
+    assert results["2024-01"].net_profit == 50.0
+    assert results["2024-02"].net_profit == 100.0

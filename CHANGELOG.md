@@ -4,6 +4,9 @@
 
 ### Added
 
+- Calendar Month Breakdown (`by_month`, `YYYY-MM`) in `BreakdownAnalyzer`, the Breakdowns view (`#breakdowns` under Time & Sessions), and generated Audit Reports (`_build_breakdown_sections`), providing month-by-month win rate, net P/L, net R, expectancy, and profit factor tracking.
+
+
 - Calm vs. Emotional Mindset Cohort analytics (`calm_performance`, `emotional_trade_rate`, `calm_vs_emotional_expectancy_gap_r`) in `StrategyTraderComparator`, the Strategy vs. Trader Execution Cohort Deep-Dive (`#strategy-vs-trader`), and generated Audit Reports (`_build_strategy_trader_section`), quantifying the exact R-expectancy gap between calm and emotionally flagged executions.
 
 

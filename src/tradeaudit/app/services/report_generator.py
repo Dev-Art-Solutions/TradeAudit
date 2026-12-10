@@ -627,6 +627,22 @@ filters_applied:
                         f"| **{lbl}** | {c_m.total_trades} | {c_m.win_rate*100:.1f}% | ${c_m.net_profit:,.2f} | {c_m.net_r:+.2f}R | {c_m.expectancy_r:+.2f}R | {pf} |"
                     )
 
+        if getattr(b, "by_month", None):
+            active_months = {k: v for k, v in b.by_month.items() if v.total_trades > 0}
+            if active_months:
+                lines.extend([
+                    "",
+                    "### H. By Calendar Month (YYYY-MM)",
+                    "",
+                    "| Month | Trades | Win Rate | Net P/L ($) | Net R | Expectancy (R) | Profit Factor |",
+                    "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |"
+                ])
+                for m_k, m_m in active_months.items():
+                    pf = f"{m_m.profit_factor:.2f}" if m_m.profit_factor is not None else "N/A"
+                    lines.append(
+                        f"| **{m_k}** | {m_m.total_trades} | {m_m.win_rate*100:.1f}% | ${m_m.net_profit:,.2f} | {m_m.net_r:+.2f}R | {m_m.expectancy_r:+.2f}R | {pf} |"
+                    )
+
         return "\n".join(lines)
 
     def _build_deviations_section(

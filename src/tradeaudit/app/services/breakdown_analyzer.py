@@ -34,6 +34,7 @@ class AdvancedBreakdownResults:
     by_strategy: Dict[str, PerformanceMetrics] = field(default_factory=dict)
     by_duration: Dict[str, PerformanceMetrics] = field(default_factory=dict)
     by_compliance: Dict[str, PerformanceMetrics] = field(default_factory=dict)
+    by_month: Dict[str, PerformanceMetrics] = field(default_factory=dict)
 
 
 class BreakdownAnalyzer:
@@ -316,6 +317,22 @@ class BreakdownAnalyzer:
         }
 
     @classmethod
+    def analyze_by_month(cls, trades: List[Trade]) -> Dict[str, PerformanceMetrics]:
+        """Group closed trades by calendar month (YYYY-MM) in chronological order."""
+        month_map: Dict[str, List[Trade]] = {}
+        closed_trades = [t for t in trades if t.status and t.status.upper() == "CLOSED"]
+
+        for t in closed_trades:
+            dt_ref = t.close_time or t.open_time
+            if dt_ref is not None:
+                key = dt_ref.strftime("%Y-%m")
+                if key not in month_map:
+                    month_map[key] = []
+                month_map[key].append(t)
+
+        return {k: PerformanceAnalyzer.analyze(month_map[k]) for k in sorted(month_map.keys())}
+
+    @classmethod
     def analyze_all(
         cls, trades: List[Trade], strategies: Optional[Dict[int, str]] = None
     ) -> AdvancedBreakdownResults:
@@ -331,5 +348,6 @@ class BreakdownAnalyzer:
             by_emotion=cls.analyze_by_emotion(trades),
             by_strategy=cls.analyze_by_strategy(trades, strategies=strategies),
             by_duration=cls.analyze_by_duration(trades),
-            by_compliance=cls.analyze_by_compliance(trades)
+            by_compliance=cls.analyze_by_compliance(trades),
+            by_month=cls.analyze_by_month(trades),
         )
