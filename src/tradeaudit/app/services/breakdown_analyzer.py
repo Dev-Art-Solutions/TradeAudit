@@ -35,6 +35,7 @@ class AdvancedBreakdownResults:
     by_duration: Dict[str, PerformanceMetrics] = field(default_factory=dict)
     by_compliance: Dict[str, PerformanceMetrics] = field(default_factory=dict)
     by_month: Dict[str, PerformanceMetrics] = field(default_factory=dict)
+    by_risk_tier: Dict[str, PerformanceMetrics] = field(default_factory=dict)
 
 
 class BreakdownAnalyzer:
@@ -332,6 +333,39 @@ class BreakdownAnalyzer:
 
         return {k: PerformanceAnalyzer.analyze(month_map[k]) for k in sorted(month_map.keys())}
 
+    RISK_TIERS = [
+        "LOW_RISK_UNDER_0_5",
+        "STANDARD_RISK_0_5_TO_1_25",
+        "ELEVATED_RISK_1_25_TO_2_5",
+        "OVERLEVERAGED_OVER_2_5",
+        "UNKNOWN_RISK",
+    ]
+
+    @classmethod
+    def get_risk_tier(cls, trade: Trade) -> str:
+        """Categorize a trade into position risk % sizing tiers."""
+        rp = trade.risk_percentage
+        if rp is None or rp <= 0:
+            return "UNKNOWN_RISK"
+        if rp <= 0.5:
+            return "LOW_RISK_UNDER_0_5"
+        if rp <= 1.25:
+            return "STANDARD_RISK_0_5_TO_1_25"
+        if rp <= 2.5:
+            return "ELEVATED_RISK_1_25_TO_2_5"
+        return "OVERLEVERAGED_OVER_2_5"
+
+    @classmethod
+    def analyze_by_risk_tier(cls, trades: List[Trade]) -> Dict[str, PerformanceMetrics]:
+        """Group closed trades by position risk % sizing tier."""
+        tier_map: Dict[str, List[Trade]] = {tier: [] for tier in cls.RISK_TIERS}
+        closed_trades = [t for t in trades if t.status and t.status.upper() == "CLOSED"]
+
+        for t in closed_trades:
+            tier_map[cls.get_risk_tier(t)].append(t)
+
+        return {tier: PerformanceAnalyzer.analyze(tier_map[tier]) for tier in cls.RISK_TIERS}
+
     @classmethod
     def analyze_all(
         cls, trades: List[Trade], strategies: Optional[Dict[int, str]] = None
@@ -350,4 +384,5 @@ class BreakdownAnalyzer:
             by_duration=cls.analyze_by_duration(trades),
             by_compliance=cls.analyze_by_compliance(trades),
             by_month=cls.analyze_by_month(trades),
+            by_risk_tier=cls.analyze_by_risk_tier(trades),
         )

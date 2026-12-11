@@ -227,3 +227,17 @@ def test_analyze_by_month(sample_breakdown_trades):
     assert results["2024-02"].total_trades == 2
     assert results["2024-01"].net_profit == 50.0
     assert results["2024-02"].net_profit == 100.0
+
+
+def test_analyze_by_risk_tier(sample_breakdown_trades):
+    sample_breakdown_trades[0].risk_percentage = 0.4
+    sample_breakdown_trades[1].risk_percentage = 1.0
+    sample_breakdown_trades[2].risk_percentage = 2.0
+    sample_breakdown_trades[3].risk_percentage = 3.5
+
+    results = BreakdownAnalyzer.analyze_by_risk_tier(sample_breakdown_trades)
+    assert results["LOW_RISK_UNDER_0_5"].total_trades == 1
+    assert results["STANDARD_RISK_0_5_TO_1_25"].total_trades == 1
+    assert results["ELEVATED_RISK_1_25_TO_2_5"].total_trades == 1
+    assert results["OVERLEVERAGED_OVER_2_5"].total_trades == 1
+    assert results["UNKNOWN_RISK"].total_trades == 0

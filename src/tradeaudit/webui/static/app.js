@@ -2976,6 +2976,11 @@ const BREAKDOWN_DIM_LABELS = {
   PARTIAL: "⚠️ Partial Compliance",
   DEVIATION: "❌ Rule Violation / Deviation",
   UNCHECKED: "⚪ Unchecked / Discretionary",
+  LOW_RISK_UNDER_0_5: "🛡️ Low Risk (<= 0.5%)",
+  STANDARD_RISK_0_5_TO_1_25: "✅ Standard Risk (0.5% - 1.25%)",
+  ELEVATED_RISK_1_25_TO_2_5: "⚠️ Elevated Risk (1.25% - 2.5%)",
+  OVERLEVERAGED_OVER_2_5: "🚨 Overleveraged (> 2.5%)",
+  UNKNOWN_RISK: "⚪ Unknown Risk",
 };
 
 function formatBreakdownKey(key) {
@@ -3356,6 +3361,7 @@ async function viewBreakdowns() {
 
       <div class="bd-group cat-compliance">
         ${breakdownTable("By Strategy Compliance Status (Rules Adherence)", b.by_compliance, "cat-compliance-card")}
+        ${breakdownTable("By Position Risk Sizing Tier (% Risk per Trade)", b.by_risk_tier, "cat-risk-tier-card")}
       </div>
 
       <div class="bd-group cat-duration">

@@ -643,6 +643,30 @@ filters_applied:
                         f"| **{m_k}** | {m_m.total_trades} | {m_m.win_rate*100:.1f}% | ${m_m.net_profit:,.2f} | {m_m.net_r:+.2f}R | {m_m.expectancy_r:+.2f}R | {pf} |"
                     )
 
+        if getattr(b, "by_risk_tier", None):
+            active_tiers = {k: v for k, v in b.by_risk_tier.items() if v.total_trades > 0}
+            if active_tiers:
+                lines.extend([
+                    "",
+                    "### I. By Position Risk Sizing Tier",
+                    "",
+                    "| Risk Tier | Trades | Win Rate | Net P/L ($) | Net R | Expectancy (R) | Profit Factor |",
+                    "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |"
+                ])
+                tier_labels = {
+                    "LOW_RISK_UNDER_0_5": "🛡️ Low Risk (<= 0.5%)",
+                    "STANDARD_RISK_0_5_TO_1_25": "✅ Standard Risk (0.5% - 1.25%)",
+                    "ELEVATED_RISK_1_25_TO_2_5": "⚠️ Elevated Risk (1.25% - 2.5%)",
+                    "OVERLEVERAGED_OVER_2_5": "🚨 Overleveraged (> 2.5%)",
+                    "UNKNOWN_RISK": "⚪ Unknown Risk",
+                }
+                for t_k, t_m in active_tiers.items():
+                    pf = f"{t_m.profit_factor:.2f}" if t_m.profit_factor is not None else "N/A"
+                    lbl = tier_labels.get(t_k, t_k)
+                    lines.append(
+                        f"| **{lbl}** | {t_m.total_trades} | {t_m.win_rate*100:.1f}% | ${t_m.net_profit:,.2f} | {t_m.net_r:+.2f}R | {t_m.expectancy_r:+.2f}R | {pf} |"
+                    )
+
         return "\n".join(lines)
 
     def _build_deviations_section(

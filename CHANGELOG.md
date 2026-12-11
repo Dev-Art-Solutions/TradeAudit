@@ -4,6 +4,9 @@
 
 ### Added
 
+- Position Risk Sizing Tier Breakdown (`by_risk_tier`) in `BreakdownAnalyzer`, the Breakdowns view (`#breakdowns` under Rule Compliance), and generated Audit Reports (`_build_breakdown_sections`), categorizing trades across Low Risk (<= 0.5%), Standard Risk (0.5%-1.25%), Elevated Risk (1.25%-2.5%), Overleveraged (> 2.5%), and Unknown Risk to expose size-induced edge degradation.
+
+
 - Calendar Month Breakdown (`by_month`, `YYYY-MM`) in `BreakdownAnalyzer`, the Breakdowns view (`#breakdowns` under Time & Sessions), and generated Audit Reports (`_build_breakdown_sections`), providing month-by-month win rate, net P/L, net R, expectancy, and profit factor tracking.
 
 
