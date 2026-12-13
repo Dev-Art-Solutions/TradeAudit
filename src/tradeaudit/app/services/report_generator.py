@@ -476,6 +476,7 @@ filters_applied:
             f"| **Excess Kurtosis (R)** | `{f'{q.excess_kurtosis_r:.2f}' if q.excess_kurtosis_r is not None else 'N/A'}` | Tail heaviness vs. normal distribution (0 = normal) |",
             f"| **Tail Ratio** | `{f'{q.tail_ratio_r:.2f}' if q.tail_ratio_r is not None else 'N/A'}` | 95th percentile gain / absolute 5th percentile loss (above 1 = fatter right tail) |",
             f"| **K-Ratio & Equity R²** | `{f'{q.k_ratio:.2f}' if q.k_ratio is not None else 'N/A'}` (R²: `{f'{q.equity_r_squared:.3f}' if q.equity_r_squared is not None else 'N/A'}`) | Lars Kestner equity consistency & linear fit smoothness |",
+            f"| **Half-Split Edge Stability** | `{f'{q.first_half_expectancy_r:+.2f}R' if q.first_half_expectancy_r is not None else 'N/A'}` → `{f'{q.second_half_expectancy_r:+.2f}R' if q.second_half_expectancy_r is not None else 'N/A'}` | Shift: `{f'{q.edge_shift_r:+.2f}R' if q.edge_shift_r is not None else 'N/A'}` (WR: `{f'{q.first_half_win_rate:.1f}%' if q.first_half_win_rate is not None else 'N/A'}` → `{f'{q.second_half_win_rate:.1f}%' if q.second_half_win_rate is not None else 'N/A'}`) |",
             f"| **Historical VaR (95%)** | `{q.var_95_r:.2f}R` | 95% single-trade Value at Risk |",
             f"| **Expected Shortfall (CVaR 95%)** | `{q.cvar_95_r:.2f}R` | Average tail loss beyond 95% VaR |",
             f"| **Full Kelly Optimal Growth (f*)** | `{q.kelly_criterion_pct:.1f}%` | Theoretical optimal position sizing |",

@@ -4872,6 +4872,11 @@ function renderRiskAdjustedRatiosCard(q) {
   const tail = q.tail_ratio_r;
   const kRatio = q.k_ratio;
   const eqR2 = q.equity_r_squared;
+  const fhExp = q.first_half_expectancy_r;
+  const shExp = q.second_half_expectancy_r;
+  const edgeShift = q.edge_shift_r;
+  const fhWr = q.first_half_win_rate;
+  const shWr = q.second_half_win_rate;
 
   const edgeQuality = (sharpe !== null && sharpe >= 0.20)
     ? { tag: "⭐ Institutional Edge", cls: "win" }
@@ -4989,6 +4994,25 @@ function renderRiskAdjustedRatiosCard(q) {
           <div class="kpi-sub">Tail heaviness vs. normal (0 = normal)</div>
         </div>
       </div>
+      ${fhExp !== null && fhExp !== undefined ? `
+      <div class="grid grid-3 quant-ratios-grid" style="margin-top:12px;border-top:1px solid var(--border-subtle);padding-top:12px">
+        <div class="kpi">
+          <div class="kpi-label">1st Half Expectancy (R)</div>
+          <div class="kpi-value ${fhExp >= 0 ? 'win' : 'loss'}">${fhExp >= 0 ? '+' : ''}${fmtNum(fhExp, 3)} R</div>
+          <div class="kpi-sub">Win Rate: <b>${fmtNum(fhWr, 1)}%</b></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">2nd Half Expectancy (R)</div>
+          <div class="kpi-value ${shExp >= 0 ? 'win' : 'loss'}">${shExp >= 0 ? '+' : ''}${fmtNum(shExp, 3)} R</div>
+          <div class="kpi-sub">Win Rate: <b>${fmtNum(shWr, 1)}%</b></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Out-of-Sample Edge Shift</div>
+          <div class="kpi-value ${edgeShift >= 0 ? 'win' : 'loss'}">${edgeShift >= 0 ? '+' : ''}${fmtNum(edgeShift, 3)} R</div>
+          <div class="kpi-sub">${edgeShift >= 0.05 ? 'Edge improving in recent half' : edgeShift <= -0.05 ? '⚠️ Potential edge decay' : 'Stable edge across halves'}</div>
+        </div>
+      </div>
+      ` : ''}
       <div class="kpi-sub" style="margin-top:10px;font-size:11.5px">
         💡 <b>Half-Kelly Criterion</b> is standard among top hedge funds to protect against non-normal distributions and sequence risk while retaining ~75% of full Kelly growth rate.
       </div>

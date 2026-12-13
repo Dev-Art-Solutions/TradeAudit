@@ -240,6 +240,12 @@ def test_quant_research_risk_adjusted_ratios_and_kelly(analyzer, sample_winning_
     assert winning_master.k_ratio > 1.0
     assert winning_master.equity_r_squared is not None
     assert winning_master.equity_r_squared > 0.85
+    # 30 uniform-cycle trades: 1st half (15) == 2nd half (15) -> +0.8R, 60% WR, shift 0.0
+    assert winning_master.first_half_expectancy_r == 0.8
+    assert winning_master.second_half_expectancy_r == 0.8
+    assert winning_master.edge_shift_r == 0.0
+    assert winning_master.first_half_win_rate == 60.0
+    assert winning_master.second_half_win_rate == 60.0
 
     losing_master = analyzer.analyze_quant_research(
         sample_losing_trades,

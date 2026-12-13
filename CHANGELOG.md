@@ -4,6 +4,9 @@
 
 ### Added
 
+- Half-Split Edge Stability & Decay diagnostics (`first_half_expectancy_r`, `second_half_expectancy_r`, `edge_shift_r`, `first_half_win_rate`, `second_half_win_rate`) in `QuantResearchAnalyzer`, the Quant & Risk ratios card (`#quant`), and generated Audit Reports (`_build_quant_section`), comparing the first half vs. second half of trade history to detect edge decay or regime improvement.
+
+
 - Position Risk Sizing Tier Breakdown (`by_risk_tier`) in `BreakdownAnalyzer`, the Breakdowns view (`#breakdowns` under Rule Compliance), and generated Audit Reports (`_build_breakdown_sections`), categorizing trades across Low Risk (<= 0.5%), Standard Risk (0.5%-1.25%), Elevated Risk (1.25%-2.5%), Overleveraged (> 2.5%), and Unknown Risk to expose size-induced edge degradation.
 
 

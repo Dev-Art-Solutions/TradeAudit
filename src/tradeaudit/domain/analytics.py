@@ -266,6 +266,11 @@ class QuantResearchResult:
     tail_ratio_r: Optional[float] = None
     k_ratio: Optional[float] = None
     equity_r_squared: Optional[float] = None
+    first_half_expectancy_r: Optional[float] = None
+    second_half_expectancy_r: Optional[float] = None
+    edge_shift_r: Optional[float] = None
+    first_half_win_rate: Optional[float] = None
+    second_half_win_rate: Optional[float] = None
     ruin_matrix: Optional[RiskOfRuinMatrix] = None
 
 

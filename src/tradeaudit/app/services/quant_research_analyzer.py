@@ -704,6 +704,11 @@ class QuantResearchAnalyzer:
         tail_ratio_r = None
         k_ratio = None
         equity_r_squared = None
+        first_half_expectancy_r = None
+        second_half_expectancy_r = None
+        edge_shift_r = None
+        first_half_win_rate = None
+        second_half_win_rate = None
 
         if closed_with_r:
             r_vals = sorted([float(t.realized_r) for t in closed_with_r])
@@ -815,6 +820,17 @@ class QuantResearchAnalyzer:
                     if se_slope > 1e-12:
                         k_ratio = round(slope / (se_slope * math.sqrt(n_r)), 3)
 
+            # Half-Split Edge Stability (First Half vs Second Half of History)
+            if n_r >= 10:
+                mid_idx = n_r // 2
+                first_half = r_vals_chron[:mid_idx]
+                second_half = r_vals_chron[mid_idx:]
+                first_half_expectancy_r = round(sum(first_half) / len(first_half), 3)
+                second_half_expectancy_r = round(sum(second_half) / len(second_half), 3)
+                edge_shift_r = round(second_half_expectancy_r - first_half_expectancy_r, 3)
+                first_half_win_rate = round(sum(1 for r in first_half if r > 0) / len(first_half) * 100.0, 1)
+                second_half_win_rate = round(sum(1 for r in second_half if r > 0) / len(second_half) * 100.0, 1)
+
             # Kelly Criterion & Half-Kelly
             pos_r = [r for r in r_vals_chron if r > 0]
             if pos_r and neg_r:
@@ -861,6 +877,11 @@ class QuantResearchAnalyzer:
             tail_ratio_r=tail_ratio_r,
             k_ratio=k_ratio,
             equity_r_squared=equity_r_squared,
+            first_half_expectancy_r=first_half_expectancy_r,
+            second_half_expectancy_r=second_half_expectancy_r,
+            edge_shift_r=edge_shift_r,
+            first_half_win_rate=first_half_win_rate,
+            second_half_win_rate=second_half_win_rate,
             ruin_matrix=ruin_matrix
         )
 
