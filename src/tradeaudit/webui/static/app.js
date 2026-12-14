@@ -2981,6 +2981,11 @@ const BREAKDOWN_DIM_LABELS = {
   ELEVATED_RISK_1_25_TO_2_5: "⚠️ Elevated Risk (1.25% - 2.5%)",
   OVERLEVERAGED_OVER_2_5: "🚨 Overleveraged (> 2.5%)",
   UNKNOWN_RISK: "⚪ Unknown Risk",
+  LOW_RR_UNDER_1_5: "📉 Low R:R (< 1.5:1)",
+  BALANCED_RR_1_5_TO_2_5: "⚖️ Balanced R:R (1.5:1 - 2.5:1)",
+  HIGH_RR_2_5_TO_4_0: "🎯 High R:R (2.5:1 - 4.0:1)",
+  ASYMMETRIC_RR_OVER_4_0: "🚀 Asymmetric R:R (> 4.0:1)",
+  NO_TARGET_RR: "⚪ No TP / Unknown R:R",
 };
 
 function formatBreakdownKey(key) {
@@ -3357,6 +3362,7 @@ async function viewBreakdowns() {
 
       <div class="bd-group cat-strategy">
         ${breakdownTable("By Assigned Strategy", b.by_strategy)}
+        ${breakdownTable("By Planned R:R Setup Quality", b.by_planned_rr_tier, "cat-planned-rr-card")}
       </div>
 
       <div class="bd-group cat-compliance">

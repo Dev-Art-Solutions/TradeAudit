@@ -36,6 +36,7 @@ class AdvancedBreakdownResults:
     by_compliance: Dict[str, PerformanceMetrics] = field(default_factory=dict)
     by_month: Dict[str, PerformanceMetrics] = field(default_factory=dict)
     by_risk_tier: Dict[str, PerformanceMetrics] = field(default_factory=dict)
+    by_planned_rr_tier: Dict[str, PerformanceMetrics] = field(default_factory=dict)
 
 
 class BreakdownAnalyzer:
@@ -366,6 +367,39 @@ class BreakdownAnalyzer:
 
         return {tier: PerformanceAnalyzer.analyze(tier_map[tier]) for tier in cls.RISK_TIERS}
 
+    PLANNED_RR_TIERS = [
+        "LOW_RR_UNDER_1_5",
+        "BALANCED_RR_1_5_TO_2_5",
+        "HIGH_RR_2_5_TO_4_0",
+        "ASYMMETRIC_RR_OVER_4_0",
+        "NO_TARGET_RR",
+    ]
+
+    @classmethod
+    def get_planned_rr_tier(cls, trade: Trade) -> str:
+        """Categorize a trade by its planned Reward:Risk setup ratio."""
+        rr = trade.planned_rr
+        if rr is None or rr <= 0:
+            return "NO_TARGET_RR"
+        if rr < 1.5:
+            return "LOW_RR_UNDER_1_5"
+        if rr <= 2.5:
+            return "BALANCED_RR_1_5_TO_2_5"
+        if rr <= 4.0:
+            return "HIGH_RR_2_5_TO_4_0"
+        return "ASYMMETRIC_RR_OVER_4_0"
+
+    @classmethod
+    def analyze_by_planned_rr_tier(cls, trades: List[Trade]) -> Dict[str, PerformanceMetrics]:
+        """Group closed trades by planned R:R setup quality tier."""
+        rr_map: Dict[str, List[Trade]] = {tier: [] for tier in cls.PLANNED_RR_TIERS}
+        closed_trades = [t for t in trades if t.status and t.status.upper() == "CLOSED"]
+
+        for t in closed_trades:
+            rr_map[cls.get_planned_rr_tier(t)].append(t)
+
+        return {tier: PerformanceAnalyzer.analyze(rr_map[tier]) for tier in cls.PLANNED_RR_TIERS}
+
     @classmethod
     def analyze_all(
         cls, trades: List[Trade], strategies: Optional[Dict[int, str]] = None
@@ -385,4 +419,5 @@ class BreakdownAnalyzer:
             by_compliance=cls.analyze_by_compliance(trades),
             by_month=cls.analyze_by_month(trades),
             by_risk_tier=cls.analyze_by_risk_tier(trades),
+            by_planned_rr_tier=cls.analyze_by_planned_rr_tier(trades),
         )

@@ -668,6 +668,30 @@ filters_applied:
                         f"| **{lbl}** | {t_m.total_trades} | {t_m.win_rate*100:.1f}% | ${t_m.net_profit:,.2f} | {t_m.net_r:+.2f}R | {t_m.expectancy_r:+.2f}R | {pf} |"
                     )
 
+        if getattr(b, "by_planned_rr_tier", None):
+            active_rr = {k: v for k, v in b.by_planned_rr_tier.items() if v.total_trades > 0}
+            if active_rr:
+                lines.extend([
+                    "",
+                    "### J. By Planned R:R Setup Quality",
+                    "",
+                    "| Planned R:R Tier | Trades | Win Rate | Net P/L ($) | Net R | Expectancy (R) | Profit Factor |",
+                    "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |"
+                ])
+                rr_labels = {
+                    "LOW_RR_UNDER_1_5": "📉 Low R:R (< 1.5:1)",
+                    "BALANCED_RR_1_5_TO_2_5": "⚖️ Balanced R:R (1.5:1 - 2.5:1)",
+                    "HIGH_RR_2_5_TO_4_0": "🎯 High R:R (2.5:1 - 4.0:1)",
+                    "ASYMMETRIC_RR_OVER_4_0": "🚀 Asymmetric R:R (> 4.0:1)",
+                    "NO_TARGET_RR": "⚪ No TP / Unknown R:R",
+                }
+                for r_k, r_m in active_rr.items():
+                    pf = f"{r_m.profit_factor:.2f}" if r_m.profit_factor is not None else "N/A"
+                    lbl = rr_labels.get(r_k, r_k)
+                    lines.append(
+                        f"| **{lbl}** | {r_m.total_trades} | {r_m.win_rate*100:.1f}% | ${r_m.net_profit:,.2f} | {r_m.net_r:+.2f}R | {r_m.expectancy_r:+.2f}R | {pf} |"
+                    )
+
         return "\n".join(lines)
 
     def _build_deviations_section(

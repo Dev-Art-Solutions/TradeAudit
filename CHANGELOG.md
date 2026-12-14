@@ -4,6 +4,9 @@
 
 ### Added
 
+- Planned R:R Setup Quality Breakdown (`by_planned_rr_tier`) in `BreakdownAnalyzer`, the Breakdowns view (`#breakdowns` under Strategies), and generated Audit Reports (`_build_breakdown_sections`), grouping trades across Low (< 1.5:1), Balanced (1.5-2.5:1), High (2.5-4.0:1), Asymmetric (> 4.0:1), and No Target R:R tiers.
+
+
 - Half-Split Edge Stability & Decay diagnostics (`first_half_expectancy_r`, `second_half_expectancy_r`, `edge_shift_r`, `first_half_win_rate`, `second_half_win_rate`) in `QuantResearchAnalyzer`, the Quant & Risk ratios card (`#quant`), and generated Audit Reports (`_build_quant_section`), comparing the first half vs. second half of trade history to detect edge decay or regime improvement.
 
 

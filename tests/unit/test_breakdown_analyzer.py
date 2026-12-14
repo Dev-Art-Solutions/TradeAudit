@@ -241,3 +241,17 @@ def test_analyze_by_risk_tier(sample_breakdown_trades):
     assert results["ELEVATED_RISK_1_25_TO_2_5"].total_trades == 1
     assert results["OVERLEVERAGED_OVER_2_5"].total_trades == 1
     assert results["UNKNOWN_RISK"].total_trades == 0
+
+
+def test_analyze_by_planned_rr_tier(sample_breakdown_trades):
+    sample_breakdown_trades[0].planned_rr = 1.2
+    sample_breakdown_trades[1].planned_rr = 2.0
+    sample_breakdown_trades[2].planned_rr = 3.2
+    sample_breakdown_trades[3].planned_rr = 5.0
+
+    results = BreakdownAnalyzer.analyze_by_planned_rr_tier(sample_breakdown_trades)
+    assert results["LOW_RR_UNDER_1_5"].total_trades == 1
+    assert results["BALANCED_RR_1_5_TO_2_5"].total_trades == 1
+    assert results["HIGH_RR_2_5_TO_4_0"].total_trades == 1
+    assert results["ASYMMETRIC_RR_OVER_4_0"].total_trades == 1
+    assert results["NO_TARGET_RR"].total_trades == 0
