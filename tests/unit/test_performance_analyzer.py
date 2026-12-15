@@ -111,6 +111,9 @@ def test_drawdown_curve_r_and_monetary():
     assert metrics.recovery_factor == -0.5
     assert metrics.max_drawdown_duration_trades == 3
     assert metrics.max_drawdown_duration_days >= 0.0
+    # 4 trades: +100 (high), -50 (underwater), 0 (underwater), -100 (underwater) -> 75.0% underwater, 1 high
+    assert metrics.underwater_pct == 75.0
+    assert metrics.equity_highs_count == 1
 
     assert metrics.cumulative_r_series == [2.0, -1.0, 0.0, -2.0]
     assert metrics.drawdown_r_series == [0.0, 3.0, 2.0, 4.0]

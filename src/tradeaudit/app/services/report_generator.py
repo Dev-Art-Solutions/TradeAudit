@@ -253,6 +253,7 @@ filters_applied:
             f"| **Planned R:R & Win Capture** | `{f'{m.avg_planned_rr:.2f}:1' if m.avg_planned_rr is not None else 'N/A'}` (Capture: `{f'{m.winner_rr_capture_pct:.1f}%' if m.winner_rr_capture_pct is not None else 'N/A'}`) | Avg setup R:R & % of TP captured on winning trades |",
             f"| **Max Drawdown (R)** | `{m.max_drawdown_r:.2f}R` | Peak-to-trough drawdown in R |",
             f"| **Max Drawdown Duration** | `{m.max_drawdown_duration_trades} trades` ({m.max_drawdown_duration_days:.1f}d) | Peak-to-recovery horizon |",
+            f"| **Time Underwater & Equity Highs** | `{m.underwater_pct:.1f}%` underwater | `{m.equity_highs_count}` trades at new equity highs |",
             f"| **Max Drawdown ($)** | `${m.max_drawdown_monetary:,.2f}` | Peak-to-trough monetary drawdown |",
             f"| **Recovery Factor** | `{m.recovery_factor if m.recovery_factor is not None else 'N/A'}` | Net profit / absolute maximum monetary drawdown |",
             f"| **Calmar Ratio (R)** | `{f'{m.calmar_ratio:.2f}' if m.calmar_ratio is not None else 'N/A'}` | Net R / maximum peak-to-trough drawdown in R |",

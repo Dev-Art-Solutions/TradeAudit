@@ -175,6 +175,8 @@ class PerformanceAnalyzer:
         curr_dd_duration_trades = 0
         max_dd_duration_days = 0.0
         peak_time: Optional[datetime] = None
+        underwater_trades_count = 0
+        equity_highs_count = 0
 
         for t in closed_trades:
             curr_monetary += t.net_profit
@@ -184,10 +186,13 @@ class PerformanceAnalyzer:
             time_ref = t.close_time or t.open_time
 
             if cum_mon_rounded >= peak_monetary:
+                if cum_mon_rounded > 0:
+                    equity_highs_count += 1
                 peak_monetary = cum_mon_rounded
                 peak_time = time_ref
                 curr_dd_duration_trades = 0
             else:
+                underwater_trades_count += 1
                 curr_dd_duration_trades += 1
                 if curr_dd_duration_trades > max_dd_duration_trades:
                     max_dd_duration_trades = curr_dd_duration_trades
@@ -393,6 +398,8 @@ class PerformanceAnalyzer:
             worst_losing_streak_r=round(worst_losing_streak_r, 4),
             max_drawdown_duration_trades=max_dd_duration_trades,
             max_drawdown_duration_days=max_dd_duration_days,
+            underwater_pct=round((underwater_trades_count / total_trades) * 100.0, 1),
+            equity_highs_count=equity_highs_count,
             sqn=sqn,
             sqn_rating=sqn_rating,
             verdict=verdict,

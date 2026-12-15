@@ -4,6 +4,9 @@
 
 ### Added
 
+- Time Underwater Percentage (`underwater_pct`) and Equity Highs Count (`equity_highs_count`) in `PerformanceAnalyzer`, the Dashboard `Max Drawdown` card, and the generated Audit Report core KPI table, quantifying what share of closed trades were spent below peak equity versus setting new equity highs.
+
+
 - Planned R:R Setup Quality Breakdown (`by_planned_rr_tier`) in `BreakdownAnalyzer`, the Breakdowns view (`#breakdowns` under Strategies), and generated Audit Reports (`_build_breakdown_sections`), grouping trades across Low (< 1.5:1), Balanced (1.5-2.5:1), High (2.5-4.0:1), Asymmetric (> 4.0:1), and No Target R:R tiers.
 
 
