@@ -128,9 +128,25 @@ def test_duration_metrics_and_undefined_recovery_factor():
     assert metrics.avg_duration_minutes == 30.0
     assert metrics.median_duration_minutes == 30.0
     assert metrics.trades_with_duration == 1
+    assert metrics.avg_winner_duration_minutes == 30.0
+    assert metrics.avg_loser_duration_minutes is None
+    assert metrics.duration_asymmetry_ratio is None
     assert metrics.recovery_factor is None
     assert metrics.calmar_ratio is None
     assert metrics.gain_to_pain_ratio is None
+
+
+def test_winner_vs_loser_holding_duration_asymmetry():
+    t1 = create_sample_trade(profit=100.0, realized_r=1.0, close_minutes_offset=10)
+    t1.close_time = t1.open_time + timedelta(minutes=60)  # 60m winner
+
+    t2 = create_sample_trade(profit=-50.0, realized_r=-1.0, close_minutes_offset=100)
+    t2.close_time = t2.open_time + timedelta(minutes=20)  # 20m loser
+
+    metrics = PerformanceAnalyzer.analyze([t1, t2], min_sample_size=2)
+    assert metrics.avg_winner_duration_minutes == 60.0
+    assert metrics.avg_loser_duration_minutes == 20.0
+    assert metrics.duration_asymmetry_ratio == 3.0
 
 
 def test_streak_counters():

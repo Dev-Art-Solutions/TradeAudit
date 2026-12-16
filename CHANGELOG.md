@@ -4,6 +4,9 @@
 
 ### Added
 
+- Winner vs. Loser Holding Duration & Disposition Effect Ratio (`avg_winner_duration_minutes`, `avg_loser_duration_minutes`, `duration_asymmetry_ratio`) in `PerformanceAnalyzer`, the Dashboard `Recovery & Calmar` card, and the generated Audit Report core KPI table, exposing whether winners are held longer than losers (`>= 1.0x`) or cut early.
+
+
 - Time Underwater Percentage (`underwater_pct`) and Equity Highs Count (`equity_highs_count`) in `PerformanceAnalyzer`, the Dashboard `Max Drawdown` card, and the generated Audit Report core KPI table, quantifying what share of closed trades were spent below peak equity versus setting new equity highs.
 
 

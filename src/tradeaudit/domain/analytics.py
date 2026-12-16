@@ -78,6 +78,9 @@ class PerformanceMetrics:
     avg_duration_minutes: Optional[float] = None
     median_duration_minutes: Optional[float] = None
     trades_with_duration: int = 0
+    avg_winner_duration_minutes: Optional[float] = None
+    avg_loser_duration_minutes: Optional[float] = None
+    duration_asymmetry_ratio: Optional[float] = None
     max_consecutive_wins: int = 0
     max_consecutive_losses: int = 0
     worst_losing_streak_loss: float = 0.0

@@ -118,6 +118,27 @@ class PerformanceAnalyzer:
             for t in closed_trades
             if t.open_time is not None and t.close_time is not None and t.close_time >= t.open_time
         ]
+        winner_durations = [
+            (t.close_time - t.open_time).total_seconds() / 60.0
+            for t in winning_trades
+            if t.open_time is not None and t.close_time is not None and t.close_time >= t.open_time
+        ]
+        loser_durations = [
+            (t.close_time - t.open_time).total_seconds() / 60.0
+            for t in losing_trades
+            if t.open_time is not None and t.close_time is not None and t.close_time >= t.open_time
+        ]
+        avg_winner_duration_minutes = (
+            round(sum(winner_durations) / len(winner_durations), 2) if winner_durations else None
+        )
+        avg_loser_duration_minutes = (
+            round(sum(loser_durations) / len(loser_durations), 2) if loser_durations else None
+        )
+        duration_asymmetry_ratio: Optional[float] = (
+            round(avg_winner_duration_minutes / avg_loser_duration_minutes, 2)
+            if (avg_winner_duration_minutes is not None and avg_loser_duration_minutes is not None and avg_loser_duration_minutes > 0)
+            else None
+        )
 
         # R-Multiple metrics
         trades_with_r_list = [t for t in closed_trades if t.realized_r is not None]
@@ -392,6 +413,9 @@ class PerformanceAnalyzer:
             avg_duration_minutes=(round(sum(durations) / len(durations), 2) if durations else None),
             median_duration_minutes=(round(statistics.median(durations), 2) if durations else None),
             trades_with_duration=len(durations),
+            avg_winner_duration_minutes=avg_winner_duration_minutes,
+            avg_loser_duration_minutes=avg_loser_duration_minutes,
+            duration_asymmetry_ratio=duration_asymmetry_ratio,
             max_consecutive_wins=max_consecutive_wins,
             max_consecutive_losses=max_consecutive_losses,
             worst_losing_streak_loss=round(worst_losing_streak_loss, 2),
