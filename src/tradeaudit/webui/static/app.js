@@ -4872,6 +4872,8 @@ function renderRiskAdjustedRatiosCard(q) {
   const halfKelly = q.half_kelly_pct;
   const ulcer = q.ulcer_index_r;
   const martin = q.martin_ratio_r;
+  const serenity = q.serenity_ratio_r;
+  const retToCvar = q.expectancy_to_cvar_95;
   const gtp = q.gain_to_pain_ratio;
   const omega = q.omega_ratio_r;
   const skew = q.skewness_r;
@@ -4947,7 +4949,7 @@ function renderRiskAdjustedRatiosCard(q) {
           <div class="kpi-value ${martin !== null && martin > 0 ? 'win' : (martin !== null && martin < 0 ? 'loss' : '')}">
             ${martin !== null ? fmtNum(martin, 2) : '—'}
           </div>
-          <div class="kpi-sub">Net R / Ulcer Index (recovery efficiency)</div>
+          <div class="kpi-sub">Net R / Ulcer Index (Serenity: <b>${serenity !== null && serenity !== undefined ? fmtNum(serenity, 2) : '—'}</b>)</div>
         </div>
         <div class="kpi">
           <div class="kpi-label">Gain-to-Pain Ratio</div>
@@ -4961,7 +4963,7 @@ function renderRiskAdjustedRatiosCard(q) {
           <div class="kpi-value ${ulcer !== null && ulcer < 1.5 ? 'win' : (ulcer !== null && ulcer < 3.0 ? '' : 'warn')}">
             ${ulcer !== null ? (ulcer < 1.5 ? 'Low Stress' : ulcer < 3.0 ? 'Moderate' : 'High Stress') : '—'}
           </div>
-          <div class="kpi-sub">Peter Martin drawdown ulcer severity tier</div>
+          <div class="kpi-sub">Peter Martin tier · E[R]/|CVaR95|: <b>${retToCvar !== null && retToCvar !== undefined ? fmtNum(retToCvar, 2) : '—'}</b></div>
         </div>
       </div>
       <div class="grid grid-5 quant-ratios-grid" style="margin-top:12px;border-top:1px solid var(--border-subtle);padding-top:12px">

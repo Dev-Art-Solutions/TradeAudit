@@ -697,6 +697,8 @@ class QuantResearchAnalyzer:
         half_kelly_pct = None
         ulcer_index_r = None
         martin_ratio_r = None
+        serenity_ratio_r = None
+        expectancy_to_cvar_95 = None
         gain_to_pain_ratio = None
         omega_ratio_r = None
         skewness_r = None
@@ -768,6 +770,11 @@ class QuantResearchAnalyzer:
                     martin_ratio_r = round(net_r / ulcer_index_r, 3)
                 else:
                     martin_ratio_r = round(net_r, 3) if net_r > 0 else 0.0
+
+            if cvar_95 is not None and cvar_95 < -1e-4:
+                expectancy_to_cvar_95 = round(mean_r / abs(cvar_95), 3)
+                if ulcer_index_r is not None and ulcer_index_r > 1e-4:
+                    serenity_ratio_r = round(net_r / (ulcer_index_r * abs(cvar_95)), 3)
 
             # Jack Schwager Gain-to-Pain Ratio (Net Profit / Total Absolute Losses)
             losses_monetary = sum(abs(t.profit) for t in closed_with_r if t.profit and t.profit < 0)
@@ -870,6 +877,8 @@ class QuantResearchAnalyzer:
             half_kelly_pct=half_kelly_pct,
             ulcer_index_r=ulcer_index_r,
             martin_ratio_r=martin_ratio_r,
+            serenity_ratio_r=serenity_ratio_r,
+            expectancy_to_cvar_95=expectancy_to_cvar_95,
             gain_to_pain_ratio=gain_to_pain_ratio,
             omega_ratio_r=omega_ratio_r,
             skewness_r=skewness_r,

@@ -225,6 +225,9 @@ def test_quant_research_risk_adjusted_ratios_and_kelly(analyzer, sample_winning_
     assert winning_master.calmar_ratio_r > 0.0
     assert winning_master.ulcer_index_r is not None
     assert winning_master.martin_ratio_r is not None
+    assert winning_master.serenity_ratio_r is not None
+    assert winning_master.serenity_ratio_r > 0.0
+    assert winning_master.expectancy_to_cvar_95 == 0.8  # mean_r=0.8 / |cvar_95=-1.0|
     assert winning_master.gain_to_pain_ratio is not None
     assert winning_master.gain_to_pain_ratio > 0.0
     assert winning_master.kelly_criterion_pct == 40.0
@@ -261,6 +264,8 @@ def test_quant_research_risk_adjusted_ratios_and_kelly(analyzer, sample_winning_
     assert losing_master.half_kelly_pct == 0.0
     assert losing_master.k_ratio is not None
     assert losing_master.k_ratio < -1.0
+    assert losing_master.expectancy_to_cvar_95 is not None
+    assert losing_master.expectancy_to_cvar_95 < 0.0
 
 
 def test_quant_research_risk_of_ruin_matrix(analyzer, sample_winning_trades, sample_losing_trades):

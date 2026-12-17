@@ -264,6 +264,8 @@ class QuantResearchResult:
     half_kelly_pct: Optional[float] = None
     ulcer_index_r: Optional[float] = None
     martin_ratio_r: Optional[float] = None
+    serenity_ratio_r: Optional[float] = None
+    expectancy_to_cvar_95: Optional[float] = None
     gain_to_pain_ratio: Optional[float] = None
     omega_ratio_r: Optional[float] = None
     skewness_r: Optional[float] = None

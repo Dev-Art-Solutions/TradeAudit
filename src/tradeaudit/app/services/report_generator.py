@@ -472,6 +472,8 @@ filters_applied:
             f"| **Calmar Ratio (R)** | `{q.calmar_ratio_r:.2f}` | Total Net R / Historical Max DD R |",
             f"| **Ulcer Index (R)** | `{f'{q.ulcer_index_r:.2f}R' if q.ulcer_index_r is not None else 'N/A'}` | RMS depth & duration of drawdown stress |",
             f"| **Martin Ratio (UPI)** | `{f'{q.martin_ratio_r:.2f}' if q.martin_ratio_r is not None else 'N/A'}` | Net R / Ulcer Index (drawdown efficiency) |",
+            f"| **Serenity Ratio (R)** | `{f'{q.serenity_ratio_r:.2f}' if q.serenity_ratio_r is not None else 'N/A'}` | Net R / (Ulcer Index × |CVaR 95%|) — drawdown + tail risk |",
+            f"| **Expectancy / CVaR 95%** | `{f'{q.expectancy_to_cvar_95:.2f}' if q.expectancy_to_cvar_95 is not None else 'N/A'}` | Expected R return per unit of 95% tail loss |",
             f"| **Gain-to-Pain Ratio** | `{f'{q.gain_to_pain_ratio:.2f}' if q.gain_to_pain_ratio is not None else 'N/A'}` | Net profit / sum of absolute losses (Schwager) |",
             f"| **Omega Ratio (0R)** | `{f'{q.omega_ratio_r:.2f}' if q.omega_ratio_r is not None else 'N/A'}` | Sum of gains / sum of losses in R (threshold 0R) |",
             f"| **Skewness (R)** | `{f'{q.skewness_r:.2f}' if q.skewness_r is not None else 'N/A'}` | Positive = right tail of big winners; negative = fat loss tail |",

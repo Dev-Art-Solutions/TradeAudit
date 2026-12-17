@@ -4,6 +4,9 @@
 
 ### Added
 
+- Serenity Ratio (`serenity_ratio_r`) and Expectancy-to-Tail-Risk (`expectancy_to_cvar_95`) in `QuantResearchAnalyzer`, the Quant & Risk ratios card (`#quant`), and generated Audit Reports (`_build_quant_section`), combining drawdown path stress (Ulcer Index) and 95% Expected Shortfall (CVaR) into composite tail-risk efficiency ratios.
+
+
 - Winner vs. Loser Holding Duration & Disposition Effect Ratio (`avg_winner_duration_minutes`, `avg_loser_duration_minutes`, `duration_asymmetry_ratio`) in `PerformanceAnalyzer`, the Dashboard `Recovery & Calmar` card, and the generated Audit Report core KPI table, exposing whether winners are held longer than losers (`>= 1.0x`) or cut early.
 
 
