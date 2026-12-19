@@ -4,6 +4,9 @@
 
 ### Added
 
+- Statistical Significance hypothesis testing (`t_stat_r`, `p_value_r`) in `QuantResearchAnalyzer`, the Quant & Risk `Sharpe Ratio (R)` card (`#quant`), and generated Audit Reports (`_build_quant_section`), testing whether the observed mean R-multiple edge is statistically distinguishable from random noise (`p < 0.05`).
+
+
 - Serenity Ratio (`serenity_ratio_r`) and Expectancy-to-Tail-Risk (`expectancy_to_cvar_95`) in `QuantResearchAnalyzer`, the Quant & Risk ratios card (`#quant`), and generated Audit Reports (`_build_quant_section`), combining drawdown path stress (Ulcer Index) and 95% Expected Shortfall (CVaR) into composite tail-risk efficiency ratios.
 
 

@@ -258,6 +258,8 @@ class QuantResearchResult:
     var_99_r: Optional[float] = None
     cvar_99_r: Optional[float] = None
     sharpe_ratio_r: Optional[float] = None
+    t_stat_r: Optional[float] = None
+    p_value_r: Optional[float] = None
     sortino_ratio_r: Optional[float] = None
     calmar_ratio_r: Optional[float] = None
     kelly_criterion_pct: Optional[float] = None

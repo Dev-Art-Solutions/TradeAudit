@@ -4866,6 +4866,8 @@ async function renderQuantView() {
 function renderRiskAdjustedRatiosCard(q) {
   if (!q) return "";
   const sharpe = q.sharpe_ratio_r;
+  const tStat = q.t_stat_r;
+  const pVal = q.p_value_r;
   const sortino = q.sortino_ratio_r;
   const calmar = q.calmar_ratio_r;
   const kelly = q.kelly_criterion_pct;
@@ -4905,7 +4907,7 @@ function renderRiskAdjustedRatiosCard(q) {
           <div class="kpi-value ${sharpe !== null && sharpe > 0 ? 'win' : (sharpe !== null && sharpe < 0 ? 'loss' : '')}">
             ${sharpe !== null ? fmtNum(sharpe, 2) : '—'}
           </div>
-          <div class="kpi-sub">Mean R / StdDev R per trade</div>
+          <div class="kpi-sub">t-stat: <b>${tStat !== null && tStat !== undefined ? fmtNum(tStat, 2) : '—'}</b> · p=${pVal !== null && pVal !== undefined ? fmtNum(pVal, 4) : '—'}</div>
         </div>
         <div class="kpi">
           <div class="kpi-label">Sortino Ratio (R)</div>

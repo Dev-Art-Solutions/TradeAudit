@@ -219,6 +219,10 @@ def test_quant_research_risk_adjusted_ratios_and_kelly(analyzer, sample_winning_
 
     assert winning_master.sharpe_ratio_r is not None
     assert winning_master.sharpe_ratio_r > 0.4
+    assert winning_master.t_stat_r is not None
+    assert winning_master.t_stat_r > 2.0
+    assert winning_master.p_value_r is not None
+    assert winning_master.p_value_r < 0.05
     assert winning_master.sortino_ratio_r is not None
     assert winning_master.sortino_ratio_r > winning_master.sharpe_ratio_r
     assert winning_master.calmar_ratio_r is not None
@@ -258,6 +262,8 @@ def test_quant_research_risk_adjusted_ratios_and_kelly(analyzer, sample_winning_
 
     assert losing_master.sharpe_ratio_r is not None
     assert losing_master.sharpe_ratio_r < 0.0
+    assert losing_master.t_stat_r is not None
+    assert losing_master.t_stat_r < -2.0
     assert losing_master.gain_to_pain_ratio is not None
     assert losing_master.gain_to_pain_ratio <= 0.0
     assert losing_master.kelly_criterion_pct == 0.0

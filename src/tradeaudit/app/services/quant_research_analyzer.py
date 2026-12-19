@@ -691,6 +691,8 @@ class QuantResearchAnalyzer:
         var_99 = None
         cvar_99 = None
         sharpe_r = None
+        t_stat_r = None
+        p_value_r = None
         sortino_r = None
         calmar_r = None
         kelly_pct = None
@@ -729,10 +731,15 @@ class QuantResearchAnalyzer:
             r_vals_chron = [float(t.realized_r) for t in closed_with_r]
             mean_r = sum(r_vals_chron) / len(r_vals_chron)
 
-            # Sharpe Ratio (R-multiple based)
+            # Sharpe Ratio (R-multiple based) & Statistical Significance (t-stat / p-value)
             if len(r_vals_chron) >= 2:
                 std_r = statistics.stdev(r_vals_chron)
-                sharpe_r = round(mean_r / std_r, 3) if std_r > 1e-6 else 0.0
+                if std_r > 1e-6:
+                    sharpe_r = round(mean_r / std_r, 3)
+                    t_stat_r = round((mean_r / std_r) * math.sqrt(len(r_vals_chron)), 3)
+                    p_value_r = round(math.erfc(abs(t_stat_r) / math.sqrt(2.0)), 4)
+                else:
+                    sharpe_r = 0.0
             else:
                 sharpe_r = 0.0
 
@@ -871,6 +878,8 @@ class QuantResearchAnalyzer:
             var_99_r=var_99,
             cvar_99_r=cvar_99,
             sharpe_ratio_r=sharpe_r,
+            t_stat_r=t_stat_r,
+            p_value_r=p_value_r,
             sortino_ratio_r=sortino_r,
             calmar_ratio_r=calmar_r,
             kelly_criterion_pct=kelly_pct,

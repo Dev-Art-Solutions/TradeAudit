@@ -468,6 +468,7 @@ filters_applied:
             "| Institutional Metric | Value | Description |",
             "| :--- | :--- | :--- |",
             f"| **Sharpe Ratio (R)** | `{q.sharpe_ratio_r:.2f}` | Mean R / StdDev R per trade |",
+            f"| **Statistical Significance (t / p)** | `{f't={q.t_stat_r:.2f} (p={q.p_value_r:.4f})' if q.t_stat_r is not None and q.p_value_r is not None else 'N/A'}` | Hypothesis test of Mean R != 0 (p < 0.05 = statistically significant) |",
             f"| **Sortino Ratio (R)** | `{q.sortino_ratio_r:.2f}` | Downside risk adjusted deviation |",
             f"| **Calmar Ratio (R)** | `{q.calmar_ratio_r:.2f}` | Total Net R / Historical Max DD R |",
             f"| **Ulcer Index (R)** | `{f'{q.ulcer_index_r:.2f}R' if q.ulcer_index_r is not None else 'N/A'}` | RMS depth & duration of drawdown stress |",
