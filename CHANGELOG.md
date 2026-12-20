@@ -4,6 +4,9 @@
 
 ### Added
 
+- Top-3 Trades Profit Concentration (`top_3_trades_profit_share`, `net_profit_ex_top_3`) in `PerformanceAnalyzer`, the Dashboard `Streaks & Extremes` card, and generated Audit Reports (`_build_core_metrics_table`), checking whether portfolio profitability relies heavily on the top three outlier winners.
+
+
 - Statistical Significance hypothesis testing (`t_stat_r`, `p_value_r`) in `QuantResearchAnalyzer`, the Quant & Risk `Sharpe Ratio (R)` card (`#quant`), and generated Audit Reports (`_build_quant_section`), testing whether the observed mean R-multiple edge is statistically distinguishable from random noise (`p < 0.05`).
 
 

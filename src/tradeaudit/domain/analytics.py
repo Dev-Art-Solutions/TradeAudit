@@ -50,6 +50,8 @@ class PerformanceMetrics:
     expectancy_monetary: float = 0.0
     best_trade_profit_share: Optional[float] = None
     net_profit_ex_best: Optional[float] = None
+    top_3_trades_profit_share: Optional[float] = None
+    net_profit_ex_top_3: Optional[float] = None
     trading_days_count: int = 0
     profitable_days_pct: Optional[float] = None
     best_day_profit_share: Optional[float] = None

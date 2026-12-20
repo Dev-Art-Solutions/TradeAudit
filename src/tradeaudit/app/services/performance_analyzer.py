@@ -75,13 +75,19 @@ class PerformanceAnalyzer:
         avg_loss_monetary = round(gross_loss / loss_count, 2) if loss_count > 0 else 0.0
         expectancy_monetary = round(net_profit / total_trades, 2)
 
-        # Outlier dependence: how much of the edge rests on the single best trade
+        # Outlier dependence: how much of the edge rests on the single best / top-3 trades
         best_trade_profit_share: Optional[float] = None
         net_profit_ex_best: Optional[float] = None
+        top_3_trades_profit_share: Optional[float] = None
+        net_profit_ex_top_3: Optional[float] = None
         if win_count > 0 and gross_profit > 0:
-            best_profit = max(t.net_profit for t in winning_trades)
+            sorted_win_profits = sorted((t.net_profit for t in winning_trades), reverse=True)
+            best_profit = sorted_win_profits[0]
             best_trade_profit_share = round(best_profit / gross_profit * 100.0, 2)
             net_profit_ex_best = round(net_profit - best_profit, 2)
+            top_3_profit = sum(sorted_win_profits[:3])
+            top_3_trades_profit_share = round(top_3_profit / gross_profit * 100.0, 2)
+            net_profit_ex_top_3 = round(net_profit - top_3_profit, 2)
 
         # Daily consistency & Prop Firm concentration metrics
         daily_pnl_map: dict = {}
@@ -386,6 +392,8 @@ class PerformanceAnalyzer:
             expectancy_monetary=expectancy_monetary,
             best_trade_profit_share=best_trade_profit_share,
             net_profit_ex_best=net_profit_ex_best,
+            top_3_trades_profit_share=top_3_trades_profit_share,
+            net_profit_ex_top_3=net_profit_ex_top_3,
             trading_days_count=trading_days_count,
             profitable_days_pct=profitable_days_pct,
             best_day_profit_share=best_day_profit_share,

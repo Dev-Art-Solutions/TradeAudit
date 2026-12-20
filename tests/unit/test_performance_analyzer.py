@@ -279,17 +279,24 @@ def test_outlier_dependence_metrics():
     trades = [
         create_sample_trade(profit=100.0, realized_r=2.0, close_minutes_offset=1),
         create_sample_trade(profit=50.0, realized_r=1.0, close_minutes_offset=2),
-        create_sample_trade(profit=-30.0, realized_r=-1.0, close_minutes_offset=3),
+        create_sample_trade(profit=30.0, realized_r=0.5, close_minutes_offset=3),
+        create_sample_trade(profit=20.0, realized_r=0.4, close_minutes_offset=4),
+        create_sample_trade(profit=-30.0, realized_r=-1.0, close_minutes_offset=5),
     ]
-    metrics = PerformanceAnalyzer.analyze(trades, min_sample_size=3)
-    assert metrics.best_trade_profit_share == 66.67
-    assert metrics.net_profit_ex_best == 20.0
+    metrics = PerformanceAnalyzer.analyze(trades, min_sample_size=5)
+    # gross_profit = 200.0, net_profit = 170.0, top 3 = 100+50+30 = 180.0 (90.0%)
+    assert metrics.best_trade_profit_share == 50.0
+    assert metrics.net_profit_ex_best == 70.0
+    assert metrics.top_3_trades_profit_share == 90.0
+    assert metrics.net_profit_ex_top_3 == -10.0
 
     losing = PerformanceAnalyzer.analyze(
         [create_sample_trade(profit=-30.0, realized_r=-1.0)], min_sample_size=1
     )
     assert losing.best_trade_profit_share is None
     assert losing.net_profit_ex_best is None
+    assert losing.top_3_trades_profit_share is None
+    assert losing.net_profit_ex_top_3 is None
 
 
 def test_worst_losing_streak_cost_in_r():
