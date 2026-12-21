@@ -4,6 +4,9 @@
 
 ### Added
 
+- Non-parametric R-multiple center & spread metrics (`median_r`, `p25_r`, `p75_r`, `iqr_r`) in `QuantResearchAnalyzer`, the Quant & Risk ratios card (`#quant`), and generated Audit Reports (`_build_quant_section`), exposing typical trade outcomes and interquartile range unaffected by extreme outliers.
+
+
 - Top-3 Trades Profit Concentration (`top_3_trades_profit_share`, `net_profit_ex_top_3`) in `PerformanceAnalyzer`, the Dashboard `Streaks & Extremes` card, and generated Audit Reports (`_build_core_metrics_table`), checking whether portfolio profitability relies heavily on the top three outlier winners.
 
 

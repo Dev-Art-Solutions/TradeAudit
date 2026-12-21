@@ -483,6 +483,7 @@ filters_applied:
             f"| **Half-Split Edge Stability** | `{f'{q.first_half_expectancy_r:+.2f}R' if q.first_half_expectancy_r is not None else 'N/A'}` → `{f'{q.second_half_expectancy_r:+.2f}R' if q.second_half_expectancy_r is not None else 'N/A'}` | Shift: `{f'{q.edge_shift_r:+.2f}R' if q.edge_shift_r is not None else 'N/A'}` (WR: `{f'{q.first_half_win_rate:.1f}%' if q.first_half_win_rate is not None else 'N/A'}` → `{f'{q.second_half_win_rate:.1f}%' if q.second_half_win_rate is not None else 'N/A'}`) |",
             f"| **Historical VaR (95%)** | `{q.var_95_r:.2f}R` | 95% single-trade Value at Risk |",
             f"| **Expected Shortfall (CVaR 95%)** | `{q.cvar_95_r:.2f}R` | Average tail loss beyond 95% VaR |",
+            f"| **Median R & IQR (P25–P75)** | `{f'{q.median_r:+.2f}R' if q.median_r is not None else 'N/A'}` (IQR: `{f'{q.iqr_r:.2f}R' if q.iqr_r is not None else 'N/A'}`) | Typical trade outcome & middle 50% spread (`[{f'{q.p25_r:+.2f}R' if q.p25_r is not None else 'N/A'}, {f'{q.p75_r:+.2f}R' if q.p75_r is not None else 'N/A'}]`) |",
             f"| **Full Kelly Optimal Growth (f*)** | `{q.kelly_criterion_pct:.1f}%` | Theoretical optimal position sizing |",
             f"| **Recommended Half-Kelly** | `{q.half_kelly_pct:.1f}%` | Institutional safe sizing allocation |"
         ]

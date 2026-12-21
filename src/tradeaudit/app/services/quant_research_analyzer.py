@@ -690,6 +690,10 @@ class QuantResearchAnalyzer:
         cvar_95 = None
         var_99 = None
         cvar_99 = None
+        median_r = None
+        p25_r = None
+        p75_r = None
+        iqr_r = None
         sharpe_r = None
         t_stat_r = None
         p_value_r = None
@@ -722,6 +726,11 @@ class QuantResearchAnalyzer:
             cvar_95 = round(sum(cvar_95_vals) / len(cvar_95_vals), 3) if cvar_95_vals else var_95
             cvar_99_vals = [r for r in r_vals if r <= var_99]
             cvar_99 = round(sum(cvar_99_vals) / len(cvar_99_vals), 3) if cvar_99_vals else var_99
+
+            median_r = round(self._percentile(r_vals, 50.0), 3)
+            p25_r = round(self._percentile(r_vals, 25.0), 3)
+            p75_r = round(self._percentile(r_vals, 75.0), 3)
+            iqr_r = round(p75_r - p25_r, 3)
 
             # Tail Ratio: 95th percentile gain / absolute 5th percentile loss
             p95_r = self._percentile(r_vals, 95.0)
@@ -877,6 +886,10 @@ class QuantResearchAnalyzer:
             cvar_95_r=cvar_95,
             var_99_r=var_99,
             cvar_99_r=cvar_99,
+            median_r=median_r,
+            p25_r=p25_r,
+            p75_r=p75_r,
+            iqr_r=iqr_r,
             sharpe_ratio_r=sharpe_r,
             t_stat_r=t_stat_r,
             p_value_r=p_value_r,

@@ -4888,6 +4888,10 @@ function renderRiskAdjustedRatiosCard(q) {
   const edgeShift = q.edge_shift_r;
   const fhWr = q.first_half_win_rate;
   const shWr = q.second_half_win_rate;
+  const medianR = q.median_r;
+  const p25R = q.p25_r;
+  const p75R = q.p75_r;
+  const iqrR = q.iqr_r;
 
   const edgeQuality = (sharpe !== null && sharpe >= 0.20)
     ? { tag: "⭐ Institutional Edge", cls: "win" }
@@ -5022,6 +5026,11 @@ function renderRiskAdjustedRatiosCard(q) {
           <div class="kpi-value ${edgeShift >= 0 ? 'win' : 'loss'}">${edgeShift >= 0 ? '+' : ''}${fmtNum(edgeShift, 3)} R</div>
           <div class="kpi-sub">${edgeShift >= 0.05 ? 'Edge improving in recent half' : edgeShift <= -0.05 ? '⚠️ Potential edge decay' : 'Stable edge across halves'}</div>
         </div>
+      </div>
+      ` : ''}
+      ${medianR !== null && medianR !== undefined ? `
+      <div class="kpi-sub" style="margin-top:10px;font-size:12px">
+        📊 <b>Typical Trade (Non-Parametric):</b> Median R: <b class="${medianR >= 0 ? 'win' : 'loss'}">${medianR >= 0 ? '+' : ''}${fmtNum(medianR, 2)} R</b> · Interquartile Range (P25–P75): <b>[${fmtNum(p25R, 2)} R, ${fmtNum(p75R, 2)} R]</b> (IQR: ${fmtNum(iqrR, 2)} R)
       </div>
       ` : ''}
       <div class="kpi-sub" style="margin-top:10px;font-size:11.5px">

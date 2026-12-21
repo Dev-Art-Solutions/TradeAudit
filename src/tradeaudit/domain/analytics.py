@@ -259,6 +259,10 @@ class QuantResearchResult:
     cvar_95_r: Optional[float] = None
     var_99_r: Optional[float] = None
     cvar_99_r: Optional[float] = None
+    median_r: Optional[float] = None
+    p25_r: Optional[float] = None
+    p75_r: Optional[float] = None
+    iqr_r: Optional[float] = None
     sharpe_ratio_r: Optional[float] = None
     t_stat_r: Optional[float] = None
     p_value_r: Optional[float] = None

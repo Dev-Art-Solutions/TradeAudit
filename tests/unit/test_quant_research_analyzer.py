@@ -253,6 +253,10 @@ def test_quant_research_risk_adjusted_ratios_and_kelly(analyzer, sample_winning_
     assert winning_master.edge_shift_r == 0.0
     assert winning_master.first_half_win_rate == 60.0
     assert winning_master.second_half_win_rate == 60.0
+    assert winning_master.median_r == 2.0
+    assert winning_master.p25_r == -1.0
+    assert winning_master.p75_r == 2.0
+    assert winning_master.iqr_r == 3.0
 
     losing_master = analyzer.analyze_quant_research(
         sample_losing_trades,
