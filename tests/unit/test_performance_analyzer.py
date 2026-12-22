@@ -236,6 +236,9 @@ def test_daily_consistency_and_prop_firm_concentration():
     assert metrics.best_day_profit == 300.0
     assert metrics.worst_day_loss == -100.0
     assert metrics.avg_daily_pnl == 100.0
+    # 4 trades across 3 days: Day 1 has 2 trades, Day 2 has 1, Day 3 has 1 -> avg 1.33, peak 2
+    assert metrics.avg_trades_per_day == 1.33
+    assert metrics.max_trades_in_single_day == 2
 
 
 def test_planned_rr_and_winner_capture_efficiency():

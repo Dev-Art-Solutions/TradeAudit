@@ -91,17 +91,21 @@ class PerformanceAnalyzer:
 
         # Daily consistency & Prop Firm concentration metrics
         daily_pnl_map: dict = {}
+        daily_counts_map: dict = {}
         for t in closed_trades:
             dt_ref = t.close_time or t.open_time
             if dt_ref is not None:
                 d_key = dt_ref.date()
                 daily_pnl_map[d_key] = daily_pnl_map.get(d_key, 0.0) + t.net_profit
+                daily_counts_map[d_key] = daily_counts_map.get(d_key, 0) + 1
         trading_days_count = len(daily_pnl_map)
         profitable_days_pct: Optional[float] = None
         best_day_profit_share: Optional[float] = None
         best_day_profit: Optional[float] = None
         worst_day_loss: Optional[float] = None
         avg_daily_pnl: Optional[float] = None
+        avg_trades_per_day: Optional[float] = None
+        max_trades_in_single_day: int = 0
         if trading_days_count > 0:
             profitable_days = sum(1 for v in daily_pnl_map.values() if v > 0)
             profitable_days_pct = round((profitable_days / trading_days_count) * 100.0, 1)
@@ -110,6 +114,8 @@ class PerformanceAnalyzer:
             best_day_profit = round(max_day_pnl, 2)
             worst_day_loss = round(min_day_pnl, 2)
             avg_daily_pnl = round(net_profit / trading_days_count, 2)
+            avg_trades_per_day = round(sum(daily_counts_map.values()) / trading_days_count, 2)
+            max_trades_in_single_day = max(daily_counts_map.values())
             if net_profit > 0 and max_day_pnl > 0:
                 best_day_profit_share = round((max_day_pnl / net_profit) * 100.0, 1)
 
@@ -400,6 +406,8 @@ class PerformanceAnalyzer:
             best_day_profit=best_day_profit,
             worst_day_loss=worst_day_loss,
             avg_daily_pnl=avg_daily_pnl,
+            avg_trades_per_day=avg_trades_per_day,
+            max_trades_in_single_day=max_trades_in_single_day,
             sl_protection_rate=sl_protection_rate,
             unprotected_trades_count=unprotected_trades_count,
             oversized_losses_count=oversized_losses_count,

@@ -58,6 +58,8 @@ class PerformanceMetrics:
     best_day_profit: Optional[float] = None
     worst_day_loss: Optional[float] = None
     avg_daily_pnl: Optional[float] = None
+    avg_trades_per_day: Optional[float] = None
+    max_trades_in_single_day: int = 0
     sl_protection_rate: Optional[float] = None
     unprotected_trades_count: int = 0
     oversized_losses_count: int = 0

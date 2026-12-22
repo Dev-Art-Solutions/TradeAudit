@@ -267,6 +267,7 @@ filters_applied:
             f"| **Top-3 Trades Profit Concentration** | `{f'{m.top_3_trades_profit_share:.1f}%' if m.top_3_trades_profit_share is not None else 'N/A'}` | Net Profit ex-Top-3: `{f'${m.net_profit_ex_top_3:,.2f}' if m.net_profit_ex_top_3 is not None else 'N/A'}` |",
             f"| **Daily Consistency (Prop Rule)** | `{m.trading_days_count} days` (`{f'{m.profitable_days_pct:.1f}%' if m.profitable_days_pct is not None else 'N/A'}` green) | Best Day Share: `{f'{m.best_day_profit_share:.1f}%' if m.best_day_profit_share is not None else 'N/A'}` of Net Profit |",
             f"| **Best / Worst Trading Day** | `${f'{m.best_day_profit:+,.2f}' if m.best_day_profit is not None else 'N/A'}` / `${f'{m.worst_day_loss:+,.2f}' if m.worst_day_loss is not None else 'N/A'}` | Avg Daily P&L: `${f'{m.avg_daily_pnl:+,.2f}' if m.avg_daily_pnl is not None else 'N/A'}` |",
+            f"| **Daily Trade Frequency** | `{f'{m.avg_trades_per_day:.2f}' if m.avg_trades_per_day is not None else 'N/A'} trades/day` | Peak single-day executions: `{m.max_trades_in_single_day}` |",
             f"| **SL Protection & Tail Breaches** | `{f'{m.sl_protection_rate:.1f}%' if m.sl_protection_rate is not None else 'N/A'}` (`{m.unprotected_trades_count}` no-SL) | Oversized losses (<-1.25R): `{m.oversized_losses_count}` (`-${m.oversized_losses_cost:,.2f}`) |",
         ]
         if quality:

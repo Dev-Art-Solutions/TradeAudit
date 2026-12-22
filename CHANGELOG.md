@@ -4,6 +4,9 @@
 
 ### Added
 
+- Daily Trade Frequency & Peak Day Execution metrics (`avg_trades_per_day`, `max_trades_in_single_day`) in `PerformanceAnalyzer`, the Dashboard `Streaks & Extremes` card, and generated Audit Reports (`_build_core_metrics_table`), highlighting overtrading intensity and single-day execution spikes.
+
+
 - Non-parametric R-multiple center & spread metrics (`median_r`, `p25_r`, `p75_r`, `iqr_r`) in `QuantResearchAnalyzer`, the Quant & Risk ratios card (`#quant`), and generated Audit Reports (`_build_quant_section`), exposing typical trade outcomes and interquartile range unaffected by extreme outliers.
 
 
