@@ -4719,6 +4719,10 @@ async function renderQuantView() {
         <div><div class="kpi-label">Target (+${fmtNum(mc.target_r || 20, 0)}R) Achievement Prob</div><div class="kpi-value win">${fmtNum(mc.probability_of_target_r, 1)}%</div></div>
         <div><div class="kpi-label">Ruin (-${fmtNum(mc.ruin_threshold_r || 10, 0)}R) Threshold Prob</div><div class="kpi-value ${mc.probability_of_ruin_threshold > 5 ? 'loss' : 'win'}">${fmtNum(mc.probability_of_ruin_threshold, 1)}%</div></div>
       </div>
+      <div class="grid grid-2" style="margin-top:12px">
+        <div><div class="kpi-label">Profitable Horizon Prob (&gt;0R)</div><div class="kpi-value ${(mc.probability_of_profit || 0) >= 60 ? 'win' : ''}">${fmtNum(mc.probability_of_profit || 0, 1)}%</div></div>
+        <div><div class="kpi-label">Median Return / Max DD Ratio</div><div class="kpi-value ${(mc.median_return_to_mdd_ratio || 0) >= 1 ? 'win' : 'loss'}">${mc.median_return_to_mdd_ratio !== null && mc.median_return_to_mdd_ratio !== undefined ? fmtNum(mc.median_return_to_mdd_ratio, 2) + 'x' : '—'}</div></div>
+      </div>
       <div class="kpi-sub" style="margin-top:14px">${esc(ror.summary_verdict)}</div>
       <ul class="kpi-sub" style="margin-top:8px">${(ror.assumptions || []).map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
     </div>

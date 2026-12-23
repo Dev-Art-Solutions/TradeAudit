@@ -486,7 +486,8 @@ filters_applied:
             f"| **Expected Shortfall (CVaR 95%)** | `{q.cvar_95_r:.2f}R` | Average tail loss beyond 95% VaR |",
             f"| **Median R & IQR (P25–P75)** | `{f'{q.median_r:+.2f}R' if q.median_r is not None else 'N/A'}` (IQR: `{f'{q.iqr_r:.2f}R' if q.iqr_r is not None else 'N/A'}`) | Typical trade outcome & middle 50% spread (`[{f'{q.p25_r:+.2f}R' if q.p25_r is not None else 'N/A'}, {f'{q.p75_r:+.2f}R' if q.p75_r is not None else 'N/A'}]`) |",
             f"| **Full Kelly Optimal Growth (f*)** | `{q.kelly_criterion_pct:.1f}%` | Theoretical optimal position sizing |",
-            f"| **Recommended Half-Kelly** | `{q.half_kelly_pct:.1f}%` | Institutional safe sizing allocation |"
+            f"| **Recommended Half-Kelly** | `{q.half_kelly_pct:.1f}%` | Institutional safe sizing allocation |",
+            f"| **Monte Carlo Profit Prob (>0R)** | `{q.monte_carlo.probability_of_profit:.1f}%` | Horizon median Return / MDD: `{f'{q.monte_carlo.median_return_to_mdd_ratio:.2f}x' if q.monte_carlo.median_return_to_mdd_ratio is not None else 'N/A'}` |"
         ]
 
         if q.ruin_matrix:

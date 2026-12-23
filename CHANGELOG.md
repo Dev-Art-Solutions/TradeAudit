@@ -4,6 +4,9 @@
 
 ### Added
 
+- Monte Carlo Probability of Profit (`probability_of_profit`) and Median Return-to-Max-Drawdown Ratio (`median_return_to_mdd_ratio`) in `QuantResearchAnalyzer`, the Stress Testing & Risk of Ruin card (`#quant`), and generated Audit Reports (`_build_quant_section`).
+
+
 - Daily Trade Frequency & Peak Day Execution metrics (`avg_trades_per_day`, `max_trades_in_single_day`) in `PerformanceAnalyzer`, the Dashboard `Streaks & Extremes` card, and generated Audit Reports (`_build_core_metrics_table`), highlighting overtrading intensity and single-day execution spikes.
 
 

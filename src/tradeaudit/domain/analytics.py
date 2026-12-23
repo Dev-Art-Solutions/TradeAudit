@@ -160,6 +160,8 @@ class MonteCarloResult:
     max_drawdown_worst: float = 0.0
     probability_of_ruin_threshold: float = 0.0
     probability_of_target_r: float = 0.0
+    probability_of_profit: float = 0.0
+    median_return_to_mdd_ratio: Optional[float] = None
     worst_consecutive_losses_95th: int = 0
     ruin_threshold_r: float = 10.0
     target_r: float = 20.0

@@ -166,6 +166,13 @@ class QuantResearchAnalyzer:
         sorted_final_rs = sorted(sim_final_rs)
         sorted_max_dds = sorted(sim_max_dds)
         sorted_loss_streaks = sorted(sim_worst_losing_streaks)
+        final_r_median_val = round(self._percentile(sorted_final_rs, 50), 2)
+        max_dd_median_val = round(self._percentile(sorted_max_dds, 50), 2)
+        profit_paths_count = sum(1 for r in sim_final_rs if r > 0)
+        median_ret_mdd = (
+            round(final_r_median_val / max_dd_median_val, 2)
+            if max_dd_median_val > 1e-4 else None
+        )
 
         return MonteCarloResult(
             simulations_count=num_sims,
@@ -175,14 +182,16 @@ class QuantResearchAnalyzer:
             percentile_50th_r=p50_curve,
             percentile_75th_r=p75_curve,
             percentile_95th_r=p95_curve,
-            final_r_median=round(self._percentile(sorted_final_rs, 50), 2),
+            final_r_median=final_r_median_val,
             final_r_5th=round(self._percentile(sorted_final_rs, 5), 2),
             final_r_95th=round(self._percentile(sorted_final_rs, 95), 2),
-            max_drawdown_median=round(self._percentile(sorted_max_dds, 50), 2),
+            max_drawdown_median=max_dd_median_val,
             max_drawdown_95th=round(self._percentile(sorted_max_dds, 95), 2),
             max_drawdown_worst=round(max(sim_max_dds), 2),
             probability_of_ruin_threshold=round((ruin_hit_count / num_sims) * 100, 1),
             probability_of_target_r=round((target_hit_count / num_sims) * 100, 1),
+            probability_of_profit=round((profit_paths_count / num_sims) * 100, 1),
+            median_return_to_mdd_ratio=median_ret_mdd,
             worst_consecutive_losses_95th=int(self._percentile(sorted_loss_streaks, 95)),
             ruin_threshold_r=ruin_threshold_r,
             target_r=target_r,

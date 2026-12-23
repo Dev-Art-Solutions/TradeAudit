@@ -92,6 +92,9 @@ def test_monte_carlo_positive_expectancy_ordering(analyzer, sample_winning_trade
     assert res.final_r_median > 0.0
     assert res.percentile_5th_r[-1] <= res.percentile_25th_r[-1] <= res.percentile_50th_r[-1] <= res.percentile_75th_r[-1] <= res.percentile_95th_r[-1]
     assert res.probability_of_target_r > 50.0
+    assert res.probability_of_profit > 80.0
+    assert res.median_return_to_mdd_ratio is not None
+    assert res.median_return_to_mdd_ratio > 1.0
 
 
 def test_risk_of_ruin_insufficient_sample(analyzer):
