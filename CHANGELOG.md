@@ -4,6 +4,9 @@
 
 ### Added
 
+- R-Multiple Extremes & Dispersion (`best_trade_r`, `worst_trade_r`, `stdev_r`) in `PerformanceAnalyzer`, the Dashboard `Expectancy (R)` KPI card, and generated Audit Reports (`_build_core_metrics_table`), exposing single-trade R range and per-trade R standard deviation across the portfolio and every breakdown dimension.
+
+
 - Monte Carlo Probability of Profit (`probability_of_profit`) and Median Return-to-Max-Drawdown Ratio (`median_return_to_mdd_ratio`) in `QuantResearchAnalyzer`, the Stress Testing & Risk of Ruin card (`#quant`), and generated Audit Reports (`_build_quant_section`).
 
 

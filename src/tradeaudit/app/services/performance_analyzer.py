@@ -162,6 +162,10 @@ class PerformanceAnalyzer:
 
         avg_win_r = round(sum(winning_r_list) / len(winning_r_list), 4) if winning_r_list else 0.0
         avg_loss_r = round(sum(losing_r_list) / len(losing_r_list), 4) if losing_r_list else 0.0
+        all_r_vals = [t.realized_r for t in trades_with_r_list if t.realized_r is not None]
+        best_trade_r: Optional[float] = round(max(all_r_vals), 3) if all_r_vals else None
+        worst_trade_r: Optional[float] = round(min(all_r_vals), 3) if all_r_vals else None
+        stdev_r: Optional[float] = round(statistics.stdev(all_r_vals), 3) if len(all_r_vals) >= 2 else None
 
         if trades_with_r > 0:
             expectancy_r = round(net_r / trades_with_r, 4)
@@ -388,6 +392,9 @@ class PerformanceAnalyzer:
             avg_win_r=avg_win_r,
             avg_loss_r=avg_loss_r,
             avg_r=avg_r,
+            best_trade_r=best_trade_r,
+            worst_trade_r=worst_trade_r,
+            stdev_r=stdev_r,
             payoff_ratio=payoff_ratio,
             breakeven_win_rate=breakeven_win_rate,
             avg_planned_rr=avg_planned_rr,

@@ -34,6 +34,7 @@ def test_seeded_dashboard_has_portfolio_snapshot_and_accessible_nav(page, live_s
     assert page.is_visible("#underwater-ratio")
     assert page.is_visible("#duration-asymmetry")
     assert page.is_visible("#daily-frequency")
+    assert page.is_visible("#r-extremes")
     assert page.is_visible("#sl-discipline")
     assert page.get_attribute('.quality-row:first-child [role="progressbar"]', "aria-valuemax") == "100"
     assert page.is_visible(".evidence-strip")

@@ -249,6 +249,7 @@ filters_applied:
             f"| **System Quality Number (SQN)** | `{f'{m.sqn:.2f} ({m.sqn_rating})' if m.sqn is not None else 'N/A'}` | Van Tharp SQN statistical score |",
             f"| **Average Winner** | `{m.avg_win_r:+.2f}R` (${m.avg_win_monetary:,.2f}) | Win / Loss payoff ratio |",
             f"| **Average Loser** | `{m.avg_loss_r:+.2f}R` (${m.avg_loss_monetary:,.2f}) | Average risk realization |",
+            f"| **R-Multiple Extremes & StdDev** | `{f'{m.best_trade_r:+.2f}R' if m.best_trade_r is not None else 'N/A'}` / `{f'{m.worst_trade_r:+.2f}R' if m.worst_trade_r is not None else 'N/A'}` | Per-trade R dispersion (σ): `{f'{m.stdev_r:.2f}R' if m.stdev_r is not None else 'N/A'}` |",
             f"| **Payoff Ratio & BE Win Rate** | `{f'{m.payoff_ratio:.2f}:1' if m.payoff_ratio is not None else 'N/A'}` (BE: `{f'{m.breakeven_win_rate * 100:.1f}%' if m.breakeven_win_rate is not None else 'N/A'}`) | Avg Win / Avg Loss & minimum required WR |",
             f"| **Planned R:R & Win Capture** | `{f'{m.avg_planned_rr:.2f}:1' if m.avg_planned_rr is not None else 'N/A'}` (Capture: `{f'{m.winner_rr_capture_pct:.1f}%' if m.winner_rr_capture_pct is not None else 'N/A'}`) | Avg setup R:R & % of TP captured on winning trades |",
             f"| **Max Drawdown (R)** | `{m.max_drawdown_r:.2f}R` | Peak-to-trough drawdown in R |",

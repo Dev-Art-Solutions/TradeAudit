@@ -40,6 +40,9 @@ class PerformanceMetrics:
     avg_win_r: float = 0.0
     avg_loss_r: float = 0.0
     avg_r: float = 0.0
+    best_trade_r: Optional[float] = None
+    worst_trade_r: Optional[float] = None
+    stdev_r: Optional[float] = None
     payoff_ratio: Optional[float] = None
     breakeven_win_rate: Optional[float] = None
     avg_planned_rr: Optional[float] = None

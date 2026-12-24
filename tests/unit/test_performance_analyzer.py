@@ -93,6 +93,9 @@ def test_core_metrics_calculation():
     assert metrics.payoff_ratio == 2.5
     assert metrics.breakeven_win_rate == 0.2857
     assert metrics.gain_to_pain_ratio == 1.5
+    assert metrics.best_trade_r == 3.0
+    assert metrics.worst_trade_r == -1.0
+    assert metrics.stdev_r is not None and metrics.stdev_r > 0.0
 
 
 def test_drawdown_curve_r_and_monetary():
