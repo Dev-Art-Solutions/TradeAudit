@@ -2988,6 +2988,12 @@ const BREAKDOWN_DIM_LABELS = {
   HIGH_RR_2_5_TO_4_0: "🎯 High R:R (2.5:1 - 4.0:1)",
   ASYMMETRIC_RR_OVER_4_0: "🚀 Asymmetric R:R (> 4.0:1)",
   NO_TARGET_RR: "⚪ No TP / Unknown R:R",
+  CLEAN_EXECUTION: "✅ Clean (No Flags)",
+  POSSIBLE_REVENGE_TRADE: "🔥 Revenge Trading",
+  POSSIBLE_FOMO: "⚡ FOMO Entry",
+  OVERTRADING: "🔁 Overtrading",
+  RISK_ESCALATION: "📈 Risk Escalation",
+  SL_MOVED_AWAY: "🚨 SL Moved Away",
 };
 
 function formatBreakdownKey(key) {
@@ -3204,6 +3210,7 @@ function breakdownTable(title, dict, categoryClass = "") {
           <td class="mono">${payoff}</td>
           <td class="mono">${pf}</td>
           <td class="mono ${m.expectancy_r >= 0 ? "text-win" : "text-loss"}">${fmtNum(m.expectancy_r, 3)}R</td>
+          <td class="mono text-loss">${fmtNum(m.max_drawdown_r || 0, 2)}R</td>
           <td class="mono ${m.net_profit >= 0 ? "text-win" : "text-loss"}"><b>${fmtNum(m.net_profit)}</b></td>
         </tr>`;
     }).join("");
@@ -3214,7 +3221,7 @@ function breakdownTable(title, dict, categoryClass = "") {
       <div class="card-title">${title}</div>
       <div class="table-wrap" style="max-height:280px">
         <table>
-          <thead><tr><th>Category</th><th>Trades</th><th>Win Rate</th><th>Payoff (R:R)</th><th>Profit Factor</th><th>Expectancy</th><th>Net P/L</th></tr></thead>
+          <thead><tr><th>Category</th><th>Trades</th><th>Win Rate</th><th>Payoff (R:R)</th><th>Profit Factor</th><th>Expectancy</th><th>Max DD (R)</th><th>Net P/L</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
@@ -3394,6 +3401,7 @@ async function viewBreakdowns() {
 
       <div class="bd-group cat-emotion">
         ${breakdownTable("Psychological Emotion Tags", b.by_emotion)}
+        ${breakdownTable("By Automated Behavior Flag", b.by_behavior_flag, "cat-behavior-flag-card")}
       </div>
     </div>
   `;

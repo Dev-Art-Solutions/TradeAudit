@@ -4,6 +4,9 @@
 
 ### Added
 
+- Automated Behavior Flag Breakdown (`by_behavior_flag`) in `BreakdownAnalyzer`, `#breakdowns` (under Psychology & Emotion), and generated Audit Reports (`_build_breakdown_sections`), plus a `Max DD (R)` column across all multi-dimensional breakdown tables in the web UI.
+
+
 - R-Multiple Extremes & Dispersion (`best_trade_r`, `worst_trade_r`, `stdev_r`) in `PerformanceAnalyzer`, the Dashboard `Expectancy (R)` KPI card, and generated Audit Reports (`_build_core_metrics_table`), exposing single-trade R range and per-trade R standard deviation across the portfolio and every breakdown dimension.
 
 

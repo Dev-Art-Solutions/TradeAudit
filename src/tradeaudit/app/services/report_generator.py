@@ -700,6 +700,31 @@ filters_applied:
                         f"| **{lbl}** | {r_m.total_trades} | {r_m.win_rate*100:.1f}% | ${r_m.net_profit:,.2f} | {r_m.net_r:+.2f}R | {r_m.expectancy_r:+.2f}R | {pf} |"
                     )
 
+        if getattr(b, "by_behavior_flag", None):
+            active_flags = {k: v for k, v in b.by_behavior_flag.items() if v.total_trades > 0}
+            if active_flags:
+                lines.extend([
+                    "",
+                    "### K. By Automated Behavior Flag",
+                    "",
+                    "| Behavior Flag | Trades | Win Rate | Net P/L ($) | Net R | Expectancy (R) | Profit Factor |",
+                    "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |"
+                ])
+                flag_labels = {
+                    "CLEAN_EXECUTION": "✅ Clean (No Flags)",
+                    "POSSIBLE_REVENGE_TRADE": "🔥 Revenge Trading",
+                    "POSSIBLE_FOMO": "⚡ FOMO Entry",
+                    "OVERTRADING": "🔁 Overtrading",
+                    "RISK_ESCALATION": "📈 Risk Escalation",
+                    "SL_MOVED_AWAY": "🚨 SL Moved Away",
+                }
+                for f_k, f_m in active_flags.items():
+                    pf = f"{f_m.profit_factor:.2f}" if f_m.profit_factor is not None else "N/A"
+                    lbl = flag_labels.get(f_k, f_k)
+                    lines.append(
+                        f"| **{lbl}** | {f_m.total_trades} | {f_m.win_rate*100:.1f}% | ${f_m.net_profit:,.2f} | {f_m.net_r:+.2f}R | {f_m.expectancy_r:+.2f}R | {pf} |"
+                    )
+
         return "\n".join(lines)
 
     def _build_deviations_section(

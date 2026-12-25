@@ -255,3 +255,20 @@ def test_analyze_by_planned_rr_tier(sample_breakdown_trades):
     assert results["HIGH_RR_2_5_TO_4_0"].total_trades == 1
     assert results["ASYMMETRIC_RR_OVER_4_0"].total_trades == 1
     assert results["NO_TARGET_RR"].total_trades == 0
+
+
+def test_analyze_by_behavior_flag(sample_breakdown_trades):
+    from tradeaudit.domain.models import BehaviorFlag, BehaviorFlagType, ConfidenceLevel
+    sample_breakdown_trades[0].auto_behavior_flags = []
+    sample_breakdown_trades[1].auto_behavior_flags = [
+        BehaviorFlag(flag_type=BehaviorFlagType.POSSIBLE_FOMO, confidence=ConfidenceLevel.HIGH, reason="FOMO")
+    ]
+    sample_breakdown_trades[2].auto_behavior_flags = [
+        BehaviorFlag(flag_type=BehaviorFlagType.POSSIBLE_REVENGE_TRADE, confidence=ConfidenceLevel.HIGH, reason="Revenge")
+    ]
+    sample_breakdown_trades[3].auto_behavior_flags = []
+
+    results = BreakdownAnalyzer.analyze_by_behavior_flag(sample_breakdown_trades)
+    assert results["CLEAN_EXECUTION"].total_trades == 2
+    assert results["POSSIBLE_FOMO"].total_trades == 1
+    assert results["POSSIBLE_REVENGE_TRADE"].total_trades == 1

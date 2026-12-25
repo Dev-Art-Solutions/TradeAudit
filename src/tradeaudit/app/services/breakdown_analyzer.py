@@ -37,6 +37,7 @@ class AdvancedBreakdownResults:
     by_month: Dict[str, PerformanceMetrics] = field(default_factory=dict)
     by_risk_tier: Dict[str, PerformanceMetrics] = field(default_factory=dict)
     by_planned_rr_tier: Dict[str, PerformanceMetrics] = field(default_factory=dict)
+    by_behavior_flag: Dict[str, PerformanceMetrics] = field(default_factory=dict)
 
 
 class BreakdownAnalyzer:
@@ -401,6 +402,26 @@ class BreakdownAnalyzer:
         return {tier: PerformanceAnalyzer.analyze(rr_map[tier]) for tier in cls.PLANNED_RR_TIERS}
 
     @classmethod
+    def analyze_by_behavior_flag(cls, trades: List[Trade]) -> Dict[str, PerformanceMetrics]:
+        """Group closed trades by automated behavioral flag (or CLEAN_EXECUTION if unflagged)."""
+        flag_map: Dict[str, List[Trade]] = {}
+        closed_trades = [t for t in trades if t.status and t.status.upper() == "CLOSED"]
+
+        for t in closed_trades:
+            flags = getattr(t, "auto_behavior_flags", None) or []
+            if not flags:
+                flag_map.setdefault("CLEAN_EXECUTION", []).append(t)
+            else:
+                seen: set[str] = set()
+                for f in flags:
+                    f_val = f.flag_type.value if hasattr(f.flag_type, "value") else str(f.flag_type)
+                    if f_val not in seen:
+                        seen.add(f_val)
+                        flag_map.setdefault(f_val, []).append(t)
+
+        return {k: PerformanceAnalyzer.analyze(flag_map[k]) for k in sorted(flag_map.keys())}
+
+    @classmethod
     def analyze_all(
         cls, trades: List[Trade], strategies: Optional[Dict[int, str]] = None
     ) -> AdvancedBreakdownResults:
@@ -420,4 +441,5 @@ class BreakdownAnalyzer:
             by_month=cls.analyze_by_month(trades),
             by_risk_tier=cls.analyze_by_risk_tier(trades),
             by_planned_rr_tier=cls.analyze_by_planned_rr_tier(trades),
+            by_behavior_flag=cls.analyze_by_behavior_flag(trades),
         )
