@@ -121,6 +121,10 @@ def test_drawdown_curve_r_and_monetary():
     assert metrics.cumulative_r_series == [2.0, -1.0, 0.0, -2.0]
     assert metrics.drawdown_r_series == [0.0, 3.0, 2.0, 4.0]
     assert metrics.max_drawdown_r == 4.0
+    assert metrics.current_drawdown_r == 4.0
+    assert metrics.current_drawdown_monetary == 200.0
+    assert metrics.current_streak_count == -1
+    assert metrics.is_at_equity_high is False
     assert metrics.calmar_ratio == -0.5
     assert metrics.gain_to_pain_ratio == -0.4
 
@@ -161,6 +165,7 @@ def test_streak_counters():
 
     assert metrics.max_consecutive_wins == 3
     assert metrics.max_consecutive_losses == 4
+    assert metrics.current_streak_count == -4
     # Longest streak (4 x -5 = -20) is cheaper than the 2-loss streak (-10 + -20 = -30)
     assert metrics.worst_losing_streak_loss == 30.0
 

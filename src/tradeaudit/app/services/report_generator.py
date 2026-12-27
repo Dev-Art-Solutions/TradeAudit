@@ -256,6 +256,7 @@ filters_applied:
             f"| **Max Drawdown Duration** | `{m.max_drawdown_duration_trades} trades` ({m.max_drawdown_duration_days:.1f}d) | Peak-to-recovery horizon |",
             f"| **Time Underwater & Equity Highs** | `{m.underwater_pct:.1f}%` underwater | `{m.equity_highs_count}` trades at new equity highs |",
             f"| **Max Drawdown ($)** | `${m.max_drawdown_monetary:,.2f}` | Peak-to-trough monetary drawdown |",
+            f"| **Current Drawdown & Active Streak** | `{m.current_drawdown_r:.2f}R` (`${m.current_drawdown_monetary:,.2f}`) | {'🏆 At Equity High' if m.is_at_equity_high else 'Underwater'} · Streak: `{f'{m.current_streak_count}W' if m.current_streak_count > 0 else (f'{abs(m.current_streak_count)}L' if m.current_streak_count < 0 else '0')}` |",
             f"| **Recovery Factor** | `{m.recovery_factor if m.recovery_factor is not None else 'N/A'}` | Net profit / absolute maximum monetary drawdown |",
             f"| **Winner vs. Loser Hold Time** | `{f'{m.avg_winner_duration_minutes:.1f}m' if m.avg_winner_duration_minutes is not None else 'N/A'}` / `{f'{m.avg_loser_duration_minutes:.1f}m' if m.avg_loser_duration_minutes is not None else 'N/A'}` | Duration ratio: `{f'{m.duration_asymmetry_ratio:.2f}x' if m.duration_asymmetry_ratio is not None else 'N/A'}` (>= 1.0x = let winners run) |",
             f"| **Calmar Ratio (R)** | `{f'{m.calmar_ratio:.2f}' if m.calmar_ratio is not None else 'N/A'}` | Net R / maximum peak-to-trough drawdown in R |",

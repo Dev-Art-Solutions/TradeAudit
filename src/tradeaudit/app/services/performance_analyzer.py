@@ -421,6 +421,20 @@ class PerformanceAnalyzer:
             oversized_losses_cost=oversized_losses_cost,
             max_drawdown_r=round(max_drawdown_r, 4),
             max_drawdown_monetary=round(max_drawdown_monetary, 2),
+            current_drawdown_r=(drawdown_r_series[-1] if drawdown_r_series else 0.0),
+            current_drawdown_monetary=(
+                round(peak_monetary - cumulative_monetary_series[-1], 2)
+                if cumulative_monetary_series else 0.0
+            ),
+            current_streak_count=(
+                curr_consecutive_wins if curr_consecutive_wins > 0
+                else (-curr_consecutive_losses if curr_consecutive_losses > 0 else 0)
+            ),
+            is_at_equity_high=bool(
+                cumulative_monetary_series
+                and cumulative_monetary_series[-1] > 0
+                and round(peak_monetary - cumulative_monetary_series[-1], 2) == 0.0
+            ),
             recovery_factor=(
                 round(net_profit / max_drawdown_monetary, 4)
                 if max_drawdown_monetary > 0 else None

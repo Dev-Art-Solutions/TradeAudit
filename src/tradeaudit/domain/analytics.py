@@ -73,6 +73,10 @@ class PerformanceMetrics:
     oversized_losses_cost: float = 0.0
     max_drawdown_r: float = 0.0
     max_drawdown_monetary: float = 0.0
+    current_drawdown_r: float = 0.0
+    current_drawdown_monetary: float = 0.0
+    current_streak_count: int = 0
+    is_at_equity_high: bool = False
     max_drawdown_duration_trades: int = 0
     max_drawdown_duration_days: float = 0.0
     underwater_pct: float = 0.0

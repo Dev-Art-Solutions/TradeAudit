@@ -4,6 +4,9 @@
 
 ### Added
 
+- Current Drawdown & Active Streak State (`current_drawdown_r`, `current_drawdown_monetary`, `current_streak_count`, `is_at_equity_high`) in `PerformanceAnalyzer`, the Dashboard `Max Drawdown` card, and generated Audit Reports (`_build_core_metrics_table`), showing live drawdown distance from peak and active winning/losing streak at a glance.
+
+
 - Automated Behavior Flag Breakdown (`by_behavior_flag`) in `BreakdownAnalyzer`, `#breakdowns` (under Psychology & Emotion), and generated Audit Reports (`_build_breakdown_sections`), plus a `Max DD (R)` column across all multi-dimensional breakdown tables in the web UI.
 
 
