@@ -4,6 +4,9 @@
 
 ### Added
 
+- Win Rate Margin of Safety / Breakeven Cushion (`win_rate_cushion_pct`) in `PerformanceAnalyzer`, the Dashboard `Win Rate` KPI card, and generated Audit Reports (`_build_core_metrics_table`), quantifying the percentage-point buffer above or below mathematical breakeven win rate.
+
+
 - Current Drawdown & Active Streak State (`current_drawdown_r`, `current_drawdown_monetary`, `current_streak_count`, `is_at_equity_high`) in `PerformanceAnalyzer`, the Dashboard `Max Drawdown` card, and generated Audit Reports (`_build_core_metrics_table`), showing live drawdown distance from peak and active winning/losing streak at a glance.
 
 

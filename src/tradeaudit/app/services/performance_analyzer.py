@@ -121,9 +121,11 @@ class PerformanceAnalyzer:
 
         payoff_ratio: Optional[float] = None
         breakeven_win_rate: Optional[float] = None
+        win_rate_cushion_pct: Optional[float] = None
         if avg_loss_monetary > 0:
             payoff_ratio = round(avg_win_monetary / avg_loss_monetary, 2)
             breakeven_win_rate = round(1.0 / (1.0 + payoff_ratio), 4)
+            win_rate_cushion_pct = round((win_rate - breakeven_win_rate) * 100.0, 1)
 
         durations = [
             (t.close_time - t.open_time).total_seconds() / 60.0
@@ -397,6 +399,7 @@ class PerformanceAnalyzer:
             stdev_r=stdev_r,
             payoff_ratio=payoff_ratio,
             breakeven_win_rate=breakeven_win_rate,
+            win_rate_cushion_pct=win_rate_cushion_pct,
             avg_planned_rr=avg_planned_rr,
             winner_rr_capture_pct=winner_rr_capture_pct,
             trades_with_planned_rr=trades_with_planned_rr,
