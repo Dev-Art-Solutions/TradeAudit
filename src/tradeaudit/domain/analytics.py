@@ -148,6 +148,8 @@ class StrategyVsTraderComparison:
     bad_loss_drag_pct: float = 0.0
     emotional_trade_rate: float = 0.0
     calm_vs_emotional_expectancy_gap_r: Optional[float] = None
+    compliant_vs_deviation_expectancy_gap_r: Optional[float] = None
+    unassigned_trades_count: int = 0
 
 
 @dataclass

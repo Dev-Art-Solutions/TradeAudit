@@ -301,7 +301,7 @@ filters_applied:
             "",
             f"**Execution Diagnostic**: {diag}",
             "",
-            f"> **💸 Cost of Deviations**: `{c.deviation_cost_r:+.2f}R` (`${c.deviation_cost_monetary:+,.2f}`) · **Emotional Trade Rate**: `{c.emotional_trade_rate:.1f}%`{f' · **Calm vs Emotional Expectancy Gap**: `{c.calm_vs_emotional_expectancy_gap_r:+.2f}R`' if c.calm_vs_emotional_expectancy_gap_r is not None else ''}",
+            f"> **💸 Cost of Deviations**: `{c.deviation_cost_r:+.2f}R` (`${c.deviation_cost_monetary:+,.2f}`) · **Emotional Trade Rate**: `{c.emotional_trade_rate:.1f}%`{f' · **Calm vs Emotional Expectancy Gap**: `{c.calm_vs_emotional_expectancy_gap_r:+.2f}R`' if c.calm_vs_emotional_expectancy_gap_r is not None else ''}{f' · **Rule Edge Gap**: `{c.compliant_vs_deviation_expectancy_gap_r:+.2f}R/trade`' if c.compliant_vs_deviation_expectancy_gap_r is not None else ''}{f' · **Unassigned**: `{c.unassigned_trades_count}`' if c.unassigned_trades_count else ''}",
             "> *(Difference in performance between pure rule compliance and actual realized outcome)*",
             "",
             "| Execution Subset | Trades | Win Rate | Net P/L ($) | Net R | Expectancy (R) | Profit Factor | Max DD (R) |",

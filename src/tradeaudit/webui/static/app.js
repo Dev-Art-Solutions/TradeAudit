@@ -2699,7 +2699,7 @@ async function viewStrategyVsTrader() {
           <div class="svt-score-val ${disciplineScore >= 80 ? "win" : disciplineScore >= 60 ? "" : "loss"}">
             ${disciplineScore.toFixed(0)}%
           </div>
-          <div class="svt-score-sub">${compliantCount} of ${assignedTotal} audited trades compliant</div>
+          <div class="svt-score-sub">${compliantCount} of ${assignedTotal} audited trades compliant${c.unassigned_trades_count ? ` · ${c.unassigned_trades_count} unassigned` : ''}</div>
         </div>
         <div class="svt-progress-bar">
           <div class="svt-progress-fill ${disciplineScore >= 80 ? "bg-win" : disciplineScore >= 60 ? "bg-warn" : "bg-loss"}" style="width: ${Math.min(100, Math.max(5, disciplineScore))}%"></div>
@@ -2712,7 +2712,7 @@ async function viewStrategyVsTrader() {
           ${fmtNum(c.deviation_cost_r, 2)} R
         </div>
         <div class="kpi-sub">
-          Monetary drag: <b class="${c.deviation_cost_monetary > 0 ? "loss" : "win"}">${fmtNum(c.deviation_cost_monetary)}</b>
+          Monetary drag: <b class="${c.deviation_cost_monetary > 0 ? "loss" : "win"}">${fmtNum(c.deviation_cost_monetary)}</b>${c.compliant_vs_deviation_expectancy_gap_r !== null && c.compliant_vs_deviation_expectancy_gap_r !== undefined ? ` · Rule Edge Gap: <b class="${c.compliant_vs_deviation_expectancy_gap_r >= 0 ? 'win' : 'loss'}">${c.compliant_vs_deviation_expectancy_gap_r >= 0 ? '+' : ''}${fmtNum(c.compliant_vs_deviation_expectancy_gap_r, 2)} R</b>` : ''}
         </div>
       </div>
 

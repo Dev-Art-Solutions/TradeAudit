@@ -4,6 +4,9 @@
 
 ### Added
 
+- Compliant vs. Deviation Expectancy Gap (`compliant_vs_deviation_expectancy_gap_r`) and Unassigned Trades Count (`unassigned_trades_count`) in `StrategyTraderComparator`, the Strategy vs. Trader hero strip (`#strategy-vs-trader`), and generated Audit Reports (`_build_strategy_trader_section`), quantifying the per-trade R advantage of following strategy rules over discretionary deviations.
+
+
 - Win Rate Margin of Safety / Breakeven Cushion (`win_rate_cushion_pct`) in `PerformanceAnalyzer`, the Dashboard `Win Rate` KPI card, and generated Audit Reports (`_build_core_metrics_table`), quantifying the percentage-point buffer above or below mathematical breakeven win rate.
 
 

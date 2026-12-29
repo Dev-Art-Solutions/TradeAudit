@@ -22,6 +22,8 @@ def test_empty_trades_list():
     assert comparison.calm_performance.total_trades == 0
     assert comparison.emotional_trade_rate == 0.0
     assert comparison.calm_vs_emotional_expectancy_gap_r is None
+    assert comparison.compliant_vs_deviation_expectancy_gap_r is None
+    assert comparison.unassigned_trades_count == 0
 
 
 def test_strategy_vs_trader_comparison_subsets():
@@ -107,6 +109,9 @@ def test_strategy_vs_trader_comparison_subsets():
     assert comparison.calm_performance.total_trades == 3
     assert comparison.emotional_trade_rate == 25.0
     assert comparison.calm_vs_emotional_expectancy_gap_r == 2.6667
+    # Compliant avg R = (2 - 1)/2 = +0.5R; Deviation avg R = (-2 + 1)/2 = -0.5R -> gap +1.0R
+    assert comparison.compliant_vs_deviation_expectancy_gap_r == 1.0
+    assert comparison.unassigned_trades_count == 0
 
 
 
@@ -152,6 +157,8 @@ def test_no_strategy_assigned_does_not_fabricate_deviation_cost():
     assert comparison.calm_performance.total_trades == 2
     assert comparison.emotional_trade_rate == 0.0
     assert comparison.calm_vs_emotional_expectancy_gap_r is None
+    assert comparison.compliant_vs_deviation_expectancy_gap_r is None
+    assert comparison.unassigned_trades_count == 2
     assert comparison.deviation_cost_monetary == 0.0
     assert comparison.quality_verdict == "NO_STRATEGY_ASSIGNED"
 

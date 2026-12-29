@@ -57,6 +57,8 @@ class StrategyTraderComparator:
                 bad_loss_drag_pct=0.0,
                 emotional_trade_rate=0.0,
                 calm_vs_emotional_expectancy_gap_r=None,
+                compliant_vs_deviation_expectancy_gap_r=None,
+                unassigned_trades_count=0,
             )
 
         # Categorize trade subsets
@@ -220,6 +222,12 @@ class StrategyTraderComparator:
             if (calm_perf.trades_with_r > 0 and emotional_perf.trades_with_r > 0)
             else None
         )
+        unassigned_trades_count = max(0, len(closed_trades) - assigned_total)
+        compliant_vs_deviation_expectancy_gap_r = (
+            round(compliant_perf.expectancy_r - deviation_perf.expectancy_r, 4)
+            if (compliant_perf.trades_with_r > 0 and deviation_perf.trades_with_r > 0)
+            else None
+        )
 
         return StrategyVsTraderComparison(
             total_performance=total_perf,
@@ -242,4 +250,6 @@ class StrategyTraderComparator:
             bad_loss_drag_pct=bad_loss_drag_pct,
             emotional_trade_rate=emotional_trade_rate,
             calm_vs_emotional_expectancy_gap_r=calm_vs_emotional_expectancy_gap_r,
+            compliant_vs_deviation_expectancy_gap_r=compliant_vs_deviation_expectancy_gap_r,
+            unassigned_trades_count=unassigned_trades_count,
         )
