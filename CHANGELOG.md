@@ -4,6 +4,9 @@
 
 ### Added
 
+- Lot Size / Volume Tier Breakdown (`by_volume_tier`) in `BreakdownAnalyzer`, `#breakdowns` (under Symbol & Direction), and generated Audit Reports (`_build_breakdown_sections`), categorizing trades across Micro (<= 0.05 lots), Mini (0.05-0.25 lots), Standard (0.25-1.00 lots), and Heavy (> 1.00 lots) tiers.
+
+
 - Compliant vs. Deviation Expectancy Gap (`compliant_vs_deviation_expectancy_gap_r`) and Unassigned Trades Count (`unassigned_trades_count`) in `StrategyTraderComparator`, the Strategy vs. Trader hero strip (`#strategy-vs-trader`), and generated Audit Reports (`_build_strategy_trader_section`), quantifying the per-trade R advantage of following strategy rules over discretionary deviations.
 
 

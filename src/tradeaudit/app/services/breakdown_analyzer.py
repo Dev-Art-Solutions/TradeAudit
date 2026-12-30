@@ -38,6 +38,7 @@ class AdvancedBreakdownResults:
     by_risk_tier: Dict[str, PerformanceMetrics] = field(default_factory=dict)
     by_planned_rr_tier: Dict[str, PerformanceMetrics] = field(default_factory=dict)
     by_behavior_flag: Dict[str, PerformanceMetrics] = field(default_factory=dict)
+    by_volume_tier: Dict[str, PerformanceMetrics] = field(default_factory=dict)
 
 
 class BreakdownAnalyzer:
@@ -421,6 +422,39 @@ class BreakdownAnalyzer:
 
         return {k: PerformanceAnalyzer.analyze(flag_map[k]) for k in sorted(flag_map.keys())}
 
+    VOLUME_TIERS = [
+        "MICRO_UNDER_0_05",
+        "MINI_0_05_TO_0_25",
+        "STANDARD_0_25_TO_1_0",
+        "HEAVY_OVER_1_0",
+        "UNKNOWN_VOLUME",
+    ]
+
+    @classmethod
+    def get_volume_tier(cls, trade: Trade) -> str:
+        """Categorize a trade by position lot size / volume tier."""
+        vol = trade.volume
+        if vol is None or vol <= 0:
+            return "UNKNOWN_VOLUME"
+        if vol <= 0.05:
+            return "MICRO_UNDER_0_05"
+        if vol <= 0.25:
+            return "MINI_0_05_TO_0_25"
+        if vol <= 1.0:
+            return "STANDARD_0_25_TO_1_0"
+        return "HEAVY_OVER_1_0"
+
+    @classmethod
+    def analyze_by_volume_tier(cls, trades: List[Trade]) -> Dict[str, PerformanceMetrics]:
+        """Group closed trades by position lot size tier."""
+        vol_map: Dict[str, List[Trade]] = {tier: [] for tier in cls.VOLUME_TIERS}
+        closed_trades = [t for t in trades if t.status and t.status.upper() == "CLOSED"]
+
+        for t in closed_trades:
+            vol_map[cls.get_volume_tier(t)].append(t)
+
+        return {tier: PerformanceAnalyzer.analyze(vol_map[tier]) for tier in cls.VOLUME_TIERS}
+
     @classmethod
     def analyze_all(
         cls, trades: List[Trade], strategies: Optional[Dict[int, str]] = None
@@ -442,4 +476,5 @@ class BreakdownAnalyzer:
             by_risk_tier=cls.analyze_by_risk_tier(trades),
             by_planned_rr_tier=cls.analyze_by_planned_rr_tier(trades),
             by_behavior_flag=cls.analyze_by_behavior_flag(trades),
+            by_volume_tier=cls.analyze_by_volume_tier(trades),
         )

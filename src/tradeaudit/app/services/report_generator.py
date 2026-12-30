@@ -726,6 +726,30 @@ filters_applied:
                         f"| **{lbl}** | {f_m.total_trades} | {f_m.win_rate*100:.1f}% | ${f_m.net_profit:,.2f} | {f_m.net_r:+.2f}R | {f_m.expectancy_r:+.2f}R | {pf} |"
                     )
 
+        if getattr(b, "by_volume_tier", None):
+            active_vols = {k: v for k, v in b.by_volume_tier.items() if v.total_trades > 0}
+            if active_vols:
+                lines.extend([
+                    "",
+                    "### L. By Lot Size / Volume Tier",
+                    "",
+                    "| Volume Tier | Trades | Win Rate | Net P/L ($) | Net R | Expectancy (R) | Profit Factor |",
+                    "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |"
+                ])
+                vol_labels = {
+                    "MICRO_UNDER_0_05": "🔹 Micro (<= 0.05 lots)",
+                    "MINI_0_05_TO_0_25": "🔸 Mini (0.05 - 0.25 lots)",
+                    "STANDARD_0_25_TO_1_0": "💠 Standard (0.25 - 1.00 lots)",
+                    "HEAVY_OVER_1_0": "🐋 Heavy (> 1.00 lots)",
+                    "UNKNOWN_VOLUME": "⚪ Unknown Volume",
+                }
+                for v_k, v_m in active_vols.items():
+                    pf = f"{v_m.profit_factor:.2f}" if v_m.profit_factor is not None else "N/A"
+                    lbl = vol_labels.get(v_k, v_k)
+                    lines.append(
+                        f"| **{lbl}** | {v_m.total_trades} | {v_m.win_rate*100:.1f}% | ${v_m.net_profit:,.2f} | {v_m.net_r:+.2f}R | {v_m.expectancy_r:+.2f}R | {pf} |"
+                    )
+
         return "\n".join(lines)
 
     def _build_deviations_section(

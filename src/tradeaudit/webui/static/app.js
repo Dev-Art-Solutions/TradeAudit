@@ -2995,6 +2995,11 @@ const BREAKDOWN_DIM_LABELS = {
   OVERTRADING: "🔁 Overtrading",
   RISK_ESCALATION: "📈 Risk Escalation",
   SL_MOVED_AWAY: "🚨 SL Moved Away",
+  MICRO_UNDER_0_05: "🔹 Micro (<= 0.05 lots)",
+  MINI_0_05_TO_0_25: "🔸 Mini (0.05 - 0.25 lots)",
+  STANDARD_0_25_TO_1_0: "💠 Standard (0.25 - 1.00 lots)",
+  HEAVY_OVER_1_0: "🐋 Heavy (> 1.00 lots)",
+  UNKNOWN_VOLUME: "⚪ Unknown Volume",
 };
 
 function formatBreakdownKey(key) {
@@ -3368,6 +3373,7 @@ async function viewBreakdowns() {
       <div class="bd-group cat-instrument">
         ${breakdownTable("By Symbol", b.by_symbol)}
         ${breakdownTable("By Direction (BUY vs SELL)", b.by_direction)}
+        ${breakdownTable("By Lot Size / Volume Tier", b.by_volume_tier, "cat-volume-tier-card")}
       </div>
 
       <div class="bd-group cat-strategy">

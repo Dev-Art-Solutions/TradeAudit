@@ -272,3 +272,17 @@ def test_analyze_by_behavior_flag(sample_breakdown_trades):
     assert results["CLEAN_EXECUTION"].total_trades == 2
     assert results["POSSIBLE_FOMO"].total_trades == 1
     assert results["POSSIBLE_REVENGE_TRADE"].total_trades == 1
+
+
+def test_analyze_by_volume_tier(sample_breakdown_trades):
+    sample_breakdown_trades[0].volume = 0.03
+    sample_breakdown_trades[1].volume = 0.15
+    sample_breakdown_trades[2].volume = 0.50
+    sample_breakdown_trades[3].volume = 2.00
+
+    results = BreakdownAnalyzer.analyze_by_volume_tier(sample_breakdown_trades)
+    assert results["MICRO_UNDER_0_05"].total_trades == 1
+    assert results["MINI_0_05_TO_0_25"].total_trades == 1
+    assert results["STANDARD_0_25_TO_1_0"].total_trades == 1
+    assert results["HEAVY_OVER_1_0"].total_trades == 1
+    assert results["UNKNOWN_VOLUME"].total_trades == 0
