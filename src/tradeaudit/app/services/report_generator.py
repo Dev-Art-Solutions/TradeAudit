@@ -750,6 +750,22 @@ filters_applied:
                         f"| **{lbl}** | {v_m.total_trades} | {v_m.win_rate*100:.1f}% | ${v_m.net_profit:,.2f} | {v_m.net_r:+.2f}R | {v_m.expectancy_r:+.2f}R | {pf} |"
                     )
 
+        if getattr(b, "by_violation_rule", None):
+            active_rules = {k: v for k, v in b.by_violation_rule.items() if v.total_trades > 0}
+            if active_rules:
+                lines.extend([
+                    "",
+                    "### M. By Violated Strategy Rule",
+                    "",
+                    "| Rule / Violation | Trades | Win Rate | Net P/L ($) | Net R | Expectancy (R) | Profit Factor |",
+                    "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |"
+                ])
+                for r_k, r_m in active_rules.items():
+                    pf = f"{r_m.profit_factor:.2f}" if r_m.profit_factor is not None else "N/A"
+                    lines.append(
+                        f"| **{r_k}** | {r_m.total_trades} | {r_m.win_rate*100:.1f}% | ${r_m.net_profit:,.2f} | {r_m.net_r:+.2f}R | {r_m.expectancy_r:+.2f}R | {pf} |"
+                    )
+
         return "\n".join(lines)
 
     def _build_deviations_section(

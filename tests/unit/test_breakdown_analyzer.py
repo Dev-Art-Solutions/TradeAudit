@@ -286,3 +286,27 @@ def test_analyze_by_volume_tier(sample_breakdown_trades):
     assert results["STANDARD_0_25_TO_1_0"].total_trades == 1
     assert results["HEAVY_OVER_1_0"].total_trades == 1
     assert results["UNKNOWN_VOLUME"].total_trades == 0
+
+
+def test_analyze_by_violation_rule(sample_breakdown_trades):
+    import json
+    sample_breakdown_trades[0].compliance_status = "COMPLIANT"
+    sample_breakdown_trades[1].compliance_status = "DEVIATION"
+    sample_breakdown_trades[1].compliance_details = json.dumps({
+        "passed": ["SL_REQUIRED"],
+        "violations": [{"rule": "MAX_RISK_PERCENT", "message": "Too high"}]
+    })
+    sample_breakdown_trades[2].compliance_status = "DEVIATION"
+    sample_breakdown_trades[2].compliance_details = json.dumps({
+        "passed": [],
+        "violations": [
+            {"rule": "MAX_RISK_PERCENT", "message": "Too high"},
+            {"rule": "MIN_RR", "message": "Low RR"}
+        ]
+    })
+    sample_breakdown_trades[3].compliance_status = "UNCHECKED"
+
+    results = BreakdownAnalyzer.analyze_by_violation_rule(sample_breakdown_trades)
+    assert results["NO_VIOLATIONS"].total_trades == 1
+    assert results["MAX_RISK_PERCENT"].total_trades == 2
+    assert results["MIN_RR"].total_trades == 1

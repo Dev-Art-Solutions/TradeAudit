@@ -14,6 +14,7 @@ Provides detailed performance breakdowns across multiple trade attributes:
 from typing import List, Dict, Optional
 from datetime import datetime
 from dataclasses import dataclass, field
+import json
 
 from tradeaudit.domain.models import Trade
 from tradeaudit.domain.analytics import PerformanceMetrics
@@ -39,6 +40,7 @@ class AdvancedBreakdownResults:
     by_planned_rr_tier: Dict[str, PerformanceMetrics] = field(default_factory=dict)
     by_behavior_flag: Dict[str, PerformanceMetrics] = field(default_factory=dict)
     by_volume_tier: Dict[str, PerformanceMetrics] = field(default_factory=dict)
+    by_violation_rule: Dict[str, PerformanceMetrics] = field(default_factory=dict)
 
 
 class BreakdownAnalyzer:
@@ -456,6 +458,34 @@ class BreakdownAnalyzer:
         return {tier: PerformanceAnalyzer.analyze(vol_map[tier]) for tier in cls.VOLUME_TIERS}
 
     @classmethod
+    def analyze_by_violation_rule(cls, trades: List[Trade]) -> Dict[str, PerformanceMetrics]:
+        """Group closed trades by specific violated strategy rule from compliance_details."""
+        rule_map: Dict[str, List[Trade]] = {}
+        closed_trades = [t for t in trades if t.status and t.status.upper() == "CLOSED"]
+
+        for t in closed_trades:
+            rules_hit: set[str] = set()
+            if getattr(t, "compliance_details", None):
+                try:
+                    parsed = json.loads(t.compliance_details)
+                    for v in parsed.get("violations", []) or []:
+                        r_name = v.get("rule")
+                        if r_name:
+                            rules_hit.add(str(r_name).upper().strip())
+                except (ValueError, TypeError, AttributeError):
+                    pass
+
+            if rules_hit:
+                for r_name in rules_hit:
+                    rule_map.setdefault(r_name, []).append(t)
+            elif (t.compliance_status or "").upper() in ("DEVIATION", "PARTIAL"):
+                rule_map.setdefault("MANUAL_OR_OTHER_DEVIATION", []).append(t)
+            elif (t.compliance_status or "").upper() == "COMPLIANT":
+                rule_map.setdefault("NO_VIOLATIONS", []).append(t)
+
+        return {k: PerformanceAnalyzer.analyze(rule_map[k]) for k in sorted(rule_map.keys())}
+
+    @classmethod
     def analyze_all(
         cls, trades: List[Trade], strategies: Optional[Dict[int, str]] = None
     ) -> AdvancedBreakdownResults:
@@ -477,4 +507,5 @@ class BreakdownAnalyzer:
             by_planned_rr_tier=cls.analyze_by_planned_rr_tier(trades),
             by_behavior_flag=cls.analyze_by_behavior_flag(trades),
             by_volume_tier=cls.analyze_by_volume_tier(trades),
+            by_violation_rule=cls.analyze_by_violation_rule(trades),
         )

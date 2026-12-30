@@ -3000,6 +3000,16 @@ const BREAKDOWN_DIM_LABELS = {
   STANDARD_0_25_TO_1_0: "💠 Standard (0.25 - 1.00 lots)",
   HEAVY_OVER_1_0: "🐋 Heavy (> 1.00 lots)",
   UNKNOWN_VOLUME: "⚪ Unknown Volume",
+  NO_VIOLATIONS: "✅ No Rule Violations",
+  MANUAL_OR_OTHER_DEVIATION: "⚠️ Manual / Other Deviation",
+  MAX_RISK_PERCENT: "🚨 Max Risk % Exceeded",
+  MIN_RR: "📉 Min R:R Violated",
+  SL_REQUIRED: "🛡️ Missing Stop-Loss",
+  TP_REQUIRED: "🎯 Missing Take-Profit",
+  ALLOWED_SESSION: "🕐 Outside Allowed Session",
+  MAX_TRADES_PER_DAY: "🔁 Max Daily Trades Exceeded",
+  ALLOWED_SYMBOLS: "🚫 Disallowed Symbol",
+  ALLOWED_DIRECTIONS: "↔️ Disallowed Direction",
 };
 
 function formatBreakdownKey(key) {
@@ -3383,6 +3393,7 @@ async function viewBreakdowns() {
 
       <div class="bd-group cat-compliance">
         ${breakdownTable("By Strategy Compliance Status (Rules Adherence)", b.by_compliance, "cat-compliance-card")}
+        ${breakdownTable("By Violated Strategy Rule", b.by_violation_rule, "cat-violation-rule-card")}
         ${breakdownTable("By Position Risk Sizing Tier (% Risk per Trade)", b.by_risk_tier, "cat-risk-tier-card")}
       </div>
 

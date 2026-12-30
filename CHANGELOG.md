@@ -4,6 +4,9 @@
 
 ### Added
 
+- Rule-by-Rule Strategy Violation Breakdown (`by_violation_rule`) in `BreakdownAnalyzer`, `#breakdowns` (under Rule Compliance), and generated Audit Reports (`_build_breakdown_sections`), quantifying the exact P&L, Win Rate, and Expectancy impact of each individual violated rule (`MAX_RISK_PERCENT`, `MIN_RR`, `SL_REQUIRED`, `MAX_TRADES_PER_DAY`, etc.).
+
+
 - Lot Size / Volume Tier Breakdown (`by_volume_tier`) in `BreakdownAnalyzer`, `#breakdowns` (under Symbol & Direction), and generated Audit Reports (`_build_breakdown_sections`), categorizing trades across Micro (<= 0.05 lots), Mini (0.05-0.25 lots), Standard (0.25-1.00 lots), and Heavy (> 1.00 lots) tiers.
 
 
