@@ -166,6 +166,8 @@ class MonteCarloResult:
     percentile_95th_r: List[float] = field(default_factory=list)
     final_r_median: float = 0.0
     final_r_5th: float = 0.0
+    final_r_25th: float = 0.0
+    final_r_75th: float = 0.0
     final_r_95th: float = 0.0
     max_drawdown_median: float = 0.0
     max_drawdown_95th: float = 0.0

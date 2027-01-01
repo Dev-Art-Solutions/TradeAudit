@@ -4,6 +4,9 @@
 
 ### Added
 
+- Monte Carlo 25th–75th Interquartile Outcome Band (`final_r_25th`, `final_r_75th`) in `QuantResearchAnalyzer`, the Stress Testing & Risk of Ruin card (`#quant`), and generated Audit Reports (`_build_quant_section`), highlighting the realistic 50% probability range at the end of the simulated horizon.
+
+
 - Best Winning Streak Gain (`best_winning_streak_profit`, `best_winning_streak_r`) in `PerformanceAnalyzer`, the Dashboard `Streaks & Extremes` card, and generated Audit Reports (`_build_core_metrics_table`), pairing peak winning streak magnitude directly against worst losing streak cost.
 
 

@@ -184,6 +184,8 @@ class QuantResearchAnalyzer:
             percentile_95th_r=p95_curve,
             final_r_median=final_r_median_val,
             final_r_5th=round(self._percentile(sorted_final_rs, 5), 2),
+            final_r_25th=round(self._percentile(sorted_final_rs, 25), 2),
+            final_r_75th=round(self._percentile(sorted_final_rs, 75), 2),
             final_r_95th=round(self._percentile(sorted_final_rs, 95), 2),
             max_drawdown_median=max_dd_median_val,
             max_drawdown_95th=round(self._percentile(sorted_max_dds, 95), 2),

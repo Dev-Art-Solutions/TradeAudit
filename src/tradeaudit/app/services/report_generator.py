@@ -490,7 +490,8 @@ filters_applied:
             f"| **Median R & IQR (P25–P75)** | `{f'{q.median_r:+.2f}R' if q.median_r is not None else 'N/A'}` (IQR: `{f'{q.iqr_r:.2f}R' if q.iqr_r is not None else 'N/A'}`) | Typical trade outcome & middle 50% spread (`[{f'{q.p25_r:+.2f}R' if q.p25_r is not None else 'N/A'}, {f'{q.p75_r:+.2f}R' if q.p75_r is not None else 'N/A'}]`) |",
             f"| **Full Kelly Optimal Growth (f*)** | `{q.kelly_criterion_pct:.1f}%` | Theoretical optimal position sizing |",
             f"| **Recommended Half-Kelly** | `{q.half_kelly_pct:.1f}%` | Institutional safe sizing allocation |",
-            f"| **Monte Carlo Profit Prob (>0R)** | `{q.monte_carlo.probability_of_profit:.1f}%` | Horizon median Return / MDD: `{f'{q.monte_carlo.median_return_to_mdd_ratio:.2f}x' if q.monte_carlo.median_return_to_mdd_ratio is not None else 'N/A'}` |"
+            f"| **Monte Carlo Profit Prob (>0R)** | `{q.monte_carlo.probability_of_profit:.1f}%` | Horizon median Return / MDD: `{f'{q.monte_carlo.median_return_to_mdd_ratio:.2f}x' if q.monte_carlo.median_return_to_mdd_ratio is not None else 'N/A'}` |",
+            f"| **Monte Carlo 50% Band (P25–P75)** | `[{q.monte_carlo.final_r_25th:+.1f}R, {q.monte_carlo.final_r_75th:+.1f}R]` | Median: `{q.monte_carlo.final_r_median:+.1f}R` (5th–95th: `[{q.monte_carlo.final_r_5th:+.1f}R, {q.monte_carlo.final_r_95th:+.1f}R]`) |"
         ]
 
         if q.ruin_matrix:
