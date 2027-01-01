@@ -263,11 +263,15 @@ class PerformanceAnalyzer:
         max_consecutive_losses = 0
         curr_consecutive_losses = 0
 
-        # Capital cost of the most expensive consecutive losing streak
+        # Capital cost of the most expensive consecutive losing streak & gain of best winning streak
         curr_streak_loss_monetary = 0.0
         curr_streak_loss_r = 0.0
         worst_losing_streak_loss = 0.0
         worst_losing_streak_r = 0.0
+        curr_streak_win_monetary = 0.0
+        curr_streak_win_r = 0.0
+        best_winning_streak_profit = 0.0
+        best_winning_streak_r = 0.0
 
         for t in closed_trades:
             if t.net_profit > 0:
@@ -277,11 +281,20 @@ class PerformanceAnalyzer:
                 curr_consecutive_losses = 0
                 curr_streak_loss_monetary = 0.0
                 curr_streak_loss_r = 0.0
+                curr_streak_win_monetary += t.net_profit
+                if t.realized_r is not None:
+                    curr_streak_win_r += t.realized_r
+                if curr_streak_win_monetary > best_winning_streak_profit:
+                    best_winning_streak_profit = curr_streak_win_monetary
+                if curr_streak_win_r > best_winning_streak_r:
+                    best_winning_streak_r = curr_streak_win_r
             elif t.net_profit < 0:
                 curr_consecutive_losses += 1
                 if curr_consecutive_losses > max_consecutive_losses:
                     max_consecutive_losses = curr_consecutive_losses
                 curr_consecutive_wins = 0
+                curr_streak_win_monetary = 0.0
+                curr_streak_win_r = 0.0
                 curr_streak_loss_monetary += abs(t.net_profit)
                 if t.realized_r is not None:
                     curr_streak_loss_r += abs(t.realized_r)
@@ -294,6 +307,8 @@ class PerformanceAnalyzer:
                 curr_consecutive_losses = 0
                 curr_streak_loss_monetary = 0.0
                 curr_streak_loss_r = 0.0
+                curr_streak_win_monetary = 0.0
+                curr_streak_win_r = 0.0
 
         avg_r = round(net_r / trades_with_r, 4) if trades_with_r > 0 else 0.0
 
@@ -460,6 +475,8 @@ class PerformanceAnalyzer:
             max_consecutive_losses=max_consecutive_losses,
             worst_losing_streak_loss=round(worst_losing_streak_loss, 2),
             worst_losing_streak_r=round(worst_losing_streak_r, 4),
+            best_winning_streak_profit=round(best_winning_streak_profit, 2),
+            best_winning_streak_r=round(best_winning_streak_r, 4),
             max_drawdown_duration_trades=max_dd_duration_trades,
             max_drawdown_duration_days=max_dd_duration_days,
             underwater_pct=round((underwater_trades_count / total_trades) * 100.0, 1),

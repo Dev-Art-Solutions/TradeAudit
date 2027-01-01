@@ -264,6 +264,7 @@ filters_applied:
             f"| **Trade Duration** | `{m.avg_duration_minutes if m.avg_duration_minutes is not None else 'N/A'} min avg` | {m.trades_with_duration}/{m.total_trades} closed trades have valid timestamps |",
             f"| **Consecutive Streaks** | `{m.max_consecutive_wins} Wins` / `{m.max_consecutive_losses} Losses` | Max streak duration |",
             f"| **Worst Losing Streak Cost** | `-{m.worst_losing_streak_loss:,.2f}` / `-{m.worst_losing_streak_r:.2f}R` | Largest cumulative loss across one consecutive losing streak |",
+            f"| **Best Winning Streak Gain** | `+{m.best_winning_streak_profit:,.2f}` / `+{m.best_winning_streak_r:.2f}R` | Largest cumulative gain across one consecutive winning streak |",
             f"| **Best Trade Share of Gross Profit** | `{f'{m.best_trade_profit_share:.1f}%' if m.best_trade_profit_share is not None else 'N/A'}` | Outlier dependence: share of all winnings from the single best trade |",
             f"| **Net Profit Excluding Best Trade** | `{f'{m.net_profit_ex_best:,.2f}' if m.net_profit_ex_best is not None else 'N/A'}` | Edge robustness check without the luckiest trade |",
             f"| **Top-3 Trades Profit Concentration** | `{f'{m.top_3_trades_profit_share:.1f}%' if m.top_3_trades_profit_share is not None else 'N/A'}` | Net Profit ex-Top-3: `{f'${m.net_profit_ex_top_3:,.2f}' if m.net_profit_ex_top_3 is not None else 'N/A'}` |",

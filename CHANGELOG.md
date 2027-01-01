@@ -4,6 +4,9 @@
 
 ### Added
 
+- Best Winning Streak Gain (`best_winning_streak_profit`, `best_winning_streak_r`) in `PerformanceAnalyzer`, the Dashboard `Streaks & Extremes` card, and generated Audit Reports (`_build_core_metrics_table`), pairing peak winning streak magnitude directly against worst losing streak cost.
+
+
 - Rule-by-Rule Strategy Violation Breakdown (`by_violation_rule`) in `BreakdownAnalyzer`, `#breakdowns` (under Rule Compliance), and generated Audit Reports (`_build_breakdown_sections`), quantifying the exact P&L, Win Rate, and Expectancy impact of each individual violated rule (`MAX_RISK_PERCENT`, `MIN_RR`, `SL_REQUIRED`, `MAX_TRADES_PER_DAY`, etc.).
 
 

@@ -169,6 +169,7 @@ def test_streak_counters():
     assert metrics.current_streak_count == -4
     # Longest streak (4 x -5 = -20) is cheaper than the 2-loss streak (-10 + -20 = -30)
     assert metrics.worst_losing_streak_loss == 30.0
+    assert metrics.best_winning_streak_profit == 60.0  # 10 + 20 + 30
 
 
 def test_sl_protection_and_oversized_losses():

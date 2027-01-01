@@ -36,6 +36,7 @@ def test_seeded_dashboard_has_portfolio_snapshot_and_accessible_nav(page, live_s
     assert page.is_visible("#daily-frequency")
     assert page.is_visible("#r-extremes")
     assert page.is_visible("#current-dd-state")
+    assert page.is_visible("#best-winning-streak")
     assert page.is_visible("text=Win Rate")
     assert page.is_visible("#sl-discipline")
     assert page.get_attribute('.quality-row:first-child [role="progressbar"]', "aria-valuemax") == "100"
